@@ -224,6 +224,18 @@ There is no NOT: the SDK has no builder for it.
 
 Neither attribute needs to be indexed.
 
+### Why key ranges and not the node's cursor
+
+A scan pages by entity key: each page asks for keys after the last one it saw. An entity written while the scan runs cannot shift the pages, so nothing is counted twice or missed, and separate key ranges can be read in parallel.
+
+The node also returns a `cursor` with every page and accepts an `atBlock` option. Neither is in the SDK. On Rabdi, on 8 December 2026:
+
+- A cursor is 16 bytes: a fingerprint of the query, block and selection, then an offset. It returns the same rows as `offset` does.
+- It is valid only at the block it was issued for. Used one block later, the node answers "cursor belongs to a different query, block or select".
+- Pinning that block with `atBlock` fails too, with "state for this block is not retained", even for the block before the current one.
+
+A page-through by cursor therefore has about two seconds to finish, and a scan of 23,000 entities takes 14 to 18.
+
 ## Events
 
 `recent_events` takes `key`, `owner`, `types`, `minutes` (1 to 30) and `limit`. It returns events newest first, with the block, an estimated time and the transaction of each.

@@ -20,6 +20,11 @@ type Range = { from?: string; before?: string; lastKey?: string; done: boolean }
  * A read of every entity a filter matches, which may take more than one tool call. It pages by
  * key, not by offset: each page asks for keys after the last one seen, so an entity written while
  * the scan runs cannot shift the pages and be counted twice or missed.
+ *
+ * The node also returns a `cursor` with each page, and takes an `atBlock`. Neither is in the SDK,
+ * and neither can carry a scan: a cursor is an offset tied to the block it was issued at, and the
+ * node keeps state for the current block only, so both stop working about two seconds later
+ * ("state for this block is not retained", seen on Rabdi on 8 Dec 2026).
  */
 export type Scan<T> = {
   id: string
