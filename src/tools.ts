@@ -46,7 +46,15 @@ export type ToolContext = {
   hasAccessKey: boolean
   /** Made on first use, and kept so block times are read once per server. */
   clock?: BlockClock
+  /** How long one group_count may keep paging, in milliseconds. Defaults to {@link SCAN_BUDGET_MS}. */
+  scanBudgetMs?: number
 }
+
+/** Entities group_count reads when not told otherwise, and the most it ever will. */
+export const DEFAULT_SCAN = 2000
+export const MAX_SCAN = 10000
+/** Clients give up on a tool call after about a minute, so a scan stops well before that. */
+export const SCAN_BUDGET_MS = 40_000
 
 function clockOf(context: ToolContext): BlockClock {
   context.clock ??= new BlockClock(context.reader)
@@ -147,6 +155,23 @@ export const inputs = {
       .optional()
       .describe("How many matching entities to inspect, 1-100. Default 50."),
   },
+  group_count: {
+    ...filterShape,
+    by: z
+      .string()
+      .describe("What to group on: an attribute name, or $owner or $creator. It need not be filterable."),
+    top: z.number().int().min(1).max(200).optional().describe("Groups to return, largest first. Default 20."),
+    max_scan: z
+      .number()
+      .int()
+      .min(1)
+      .max(MAX_SCAN)
+      .optional()
+      .describe(
+        "Most entities to read, 1-10000. Default 2000. Each 100 is one request to the node, so " +
+          "raise it only when the answer has to be complete.",
+      ),
+  },
   chain_status: {},
 }
 
@@ -237,6 +262,125 @@ export async function describeAttributes(
     sampled: page.entities.length,
     ...(page.count !== undefined && { total_matching: page.count.toString() }),
     block_number: page.blockNumber.toString(),
+  }
+}
+
+const GROUPABLE_FIELDS = ["$owner", "$creator"]
+
+function groupOf(value: unknown): { value: string; type?: string } {
+  if (value === undefined || value === null) return { value: "(not set)" }
+  if (typeof value === "object" && "type" in value && "value" in value) {
+    const typed = value as { type: string; value: unknown }
+    // Two blobs are almost never equal, and one can be 128 KB: not something to group on.
+    if (typed.type === "bytes") return { value: "(bytes)", type: "bytes" }
+    return { value: String(typed.value), type: typed.type }
+  }
+  return { value: String(value) }
+}
+
+/** Entities per parallel reader, and the most readers one scan runs. */
+const SHARD_TARGET = 500
+const MAX_SHARDS = 8
+const KEY_SPACE = 2n ** 256n
+
+/**
+ * Splits the key space into `count` equal ranges. Keys are hashes, so matches spread evenly over
+ * them and each range holds about the same number.
+ */
+export function keyRanges(count: number): { from?: string; before?: string }[] {
+  const bound = (i: number) => `0x${((KEY_SPACE * BigInt(i)) / BigInt(count)).toString(16).padStart(64, "0")}`
+  return Array.from({ length: count }, (_, i) => ({
+    ...(i > 0 && { from: bound(i) }),
+    ...(i < count - 1 && { before: bound(i + 1) }),
+  }))
+}
+
+/**
+ * Counts matching entities per value of one field. Arkiv has no GROUP BY, so this reads the
+ * matches itself, only the one field, and stops at a cap.
+ *
+ * It pages by key, not by offset: each page asks for keys after the last one seen, so an entity
+ * written while the scan runs cannot shift the pages and be counted twice or missed. A large scan
+ * reads several key ranges at once, since one page takes the node about a second.
+ */
+export async function groupCount(context: ToolContext, input: Input<"group_count">) {
+  const { by } = input
+  if (by.startsWith("$") && !GROUPABLE_FIELDS.includes(by)) {
+    throw new InputError(`Cannot group by ${by}. Use an attribute, or ${GROUPABLE_FIELDS.join(" or ")}.`)
+  }
+  const maxScan = input.max_scan ?? DEFAULT_SCAN
+  const deadline = Date.now() + (context.scanBudgetMs ?? SCAN_BUDGET_MS)
+
+  const first = await context.reader.query(buildExpression(input), {
+    select: { $key: true },
+    limit: 1,
+    count: true,
+  })
+  if (first.count === undefined) throw new Error("The node returned no count.")
+  const total = first.count
+  const toRead = Number(total < BigInt(maxScan) ? total : BigInt(maxScan))
+
+  const groups = new Map<string, { value: string; type?: string; count: number }>()
+  let scanned = 0
+  let claimed = 0
+  let outOfTime = false
+
+  const readRange = async (range: { from?: string; before?: string }): Promise<boolean> => {
+    let lastKey: string | undefined
+    while (true) {
+      const limit = Math.min(MAX_LIMIT, maxScan - claimed)
+      if (limit <= 0) return false
+      if (Date.now() >= deadline) {
+        outOfTime = true
+        return false
+      }
+      claimed += limit
+      const where = [...(input.where ?? [])]
+      if (lastKey !== undefined) where.push({ attribute: "$key", op: "gt", value: lastKey })
+      else if (range.from) where.push({ attribute: "$key", op: "gte", value: range.from })
+      if (range.before) where.push({ attribute: "$key", op: "lt", value: range.before })
+
+      const page = await context.reader.query(buildExpression({ ...input, where }), {
+        select: { $key: true, [by]: true },
+        orderBy: buildOrder({ attribute: "$key" }),
+        limit,
+      })
+      claimed -= limit - page.entities.length
+      for (const entity of page.entities as Record<string, unknown>[]) {
+        const group = groupOf(entity[by])
+        const id = `${group.type ?? ""}:${group.value}`
+        const entry = groups.get(id) ?? { ...group, count: 0 }
+        entry.count += 1
+        groups.set(id, entry)
+        lastKey = entity.$key as string
+      }
+      scanned += page.entities.length
+      // A page shorter than was asked for is the range's last. A full page proves nothing.
+      if (page.entities.length < limit) return true
+    }
+  }
+
+  const shards = Math.max(1, Math.min(MAX_SHARDS, Math.ceil(toRead / SHARD_TARGET)))
+  const finished = toRead === 0 ? [true] : await Promise.all(keyRanges(shards).map(readRange))
+
+  const ranked = [...groups.values()].sort(
+    (a, b) => b.count - a.count || a.value.localeCompare(b.value),
+  )
+  const complete = finished.every(Boolean) || BigInt(scanned) >= total
+  return {
+    by,
+    groups: ranked.slice(0, input.top ?? 20),
+    distinct_values: ranked.length,
+    scanned,
+    total_matching: total.toString(),
+    complete,
+    block_number: first.blockNumber.toString(),
+    ...(!complete && {
+      note:
+        `Stopped after ${scanned} of ${total} entities (${outOfTime ? "time limit" : "max_scan"}). ` +
+        "The counts cover only those, so they are a partial tally, not the totals. Narrow the " +
+        "filter or raise max_scan for a complete answer.",
+    }),
   }
 }
 

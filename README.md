@@ -4,7 +4,7 @@ A read-only [MCP](https://modelcontextprotocol.io) server that lets AI agents qu
 
 It has no wallet and cannot sign or send a transaction. It reads the Rabdi testnet through `@arkiv-network/sdk` 1.x.
 
-> Status: early. The five tools below work against Rabdi; the package is not on npm yet.
+> Status: early. The six tools below work against Rabdi; the package is not on npm yet.
 
 ## Tools
 
@@ -14,6 +14,7 @@ It has no wallet and cannot sign or send a transaction. It reads the Rabdi testn
 | `get_entity` | Read one live entity by key. |
 | `count_entities` | Count what a filter matches without fetching it. |
 | `describe_attributes` | List attribute names, types and whether each is filterable, from a sample of matching entities. No values are fetched. |
+| `group_count` | Count matches per value of one attribute, largest first: "which provider has the most failures". Arkiv has no GROUP BY, so the server pages through the matches itself, up to a cap, and says when the tally is partial. |
 | `chain_status` | The chain, its current block and block time, and whether an access key is set. |
 
 Things the server handles so the agent does not have to:

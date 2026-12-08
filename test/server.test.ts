@@ -50,7 +50,7 @@ async function connect(reader: ArkivReader, accessKey?: string) {
 }
 
 describe("server", () => {
-  test("offers five tools, all marked read-only", async () => {
+  test("offers six tools, all marked read-only", async () => {
     const { client } = await connect(fakeReader().reader)
     const { tools } = await client.listTools()
     expect(tools.map((tool) => tool.name).sort()).toEqual([
@@ -58,6 +58,7 @@ describe("server", () => {
       "count_entities",
       "describe_attributes",
       "get_entity",
+      "group_count",
       "query_entities",
     ])
     for (const tool of tools) {

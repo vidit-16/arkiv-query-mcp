@@ -4,6 +4,7 @@ import {
   countEntities,
   describeAttributes,
   getEntity,
+  groupCount,
   inputs,
   queryEntities,
   type ToolContext,
@@ -64,7 +65,8 @@ export function createServer(context: ToolContext, accessKey?: string): McpServe
       description:
         "Find Arkiv entities by schema, owner, creator or attribute conditions, and return one " +
         "page of up to 100. Returns the block the page was read at, and next_offset when the " +
-        "page was full.",
+        "page was full. Rows cannot be sorted by creation time; to get recent ones, sort by an " +
+        "attribute that holds a time. To count per value, use group_count.",
       inputSchema: inputs.query_entities,
       annotations: READ_ONLY,
     },
@@ -106,6 +108,21 @@ export function createServer(context: ToolContext, accessKey?: string): McpServe
       annotations: READ_ONLY,
     },
     (input) => run(() => describeAttributes(context, input), accessKey),
+  )
+
+  server.registerTool(
+    "group_count",
+    {
+      title: "Count by value",
+      description:
+        "Count matching entities per value of one attribute (or per $owner / $creator), largest " +
+        "first: the answer to 'which X has the most Y'. Arkiv has no GROUP BY, so the server " +
+        "reads the matches itself. Use this instead of paging through query_entities. Check " +
+        "'complete': when false the counts cover only part of the matches.",
+      inputSchema: inputs.group_count,
+      annotations: READ_ONLY,
+    },
+    (input) => run(() => groupCount(context, input), accessKey),
   )
 
   server.registerTool(
