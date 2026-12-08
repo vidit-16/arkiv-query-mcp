@@ -236,6 +236,8 @@ The node also returns a `cursor` with every page and accepts an `atBlock` option
 
 A page-through by cursor therefore has about two seconds to finish, and a scan of 23,000 entities takes 14 to 18.
 
+Arkiv tracks this in [Arkiv-Network/arkiv#289](https://github.com/Arkiv-Network/arkiv/issues/289), where a maintainer says the cursor is not implemented yet. Once it is, reading a scan at one pinned block would be worth switching to: it gives a true snapshot, which paging by key cannot.
+
 ## Events
 
 `recent_events` takes `key`, `owner`, `types`, `minutes` (1 to 30) and `limit`. It returns events newest first, with the block, an estimated time and the transaction of each.

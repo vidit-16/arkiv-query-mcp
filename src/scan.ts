@@ -24,7 +24,9 @@ type Range = { from?: string; before?: string; lastKey?: string; done: boolean }
  * The node also returns a `cursor` with each page, and takes an `atBlock`. Neither is in the SDK,
  * and neither can carry a scan: a cursor is an offset tied to the block it was issued at, and the
  * node keeps state for the current block only, so both stop working about two seconds later
- * ("state for this block is not retained", seen on Rabdi on 8 Dec 2026).
+ * ("state for this block is not retained", seen on Rabdi on 8 Dec 2026). Arkiv tracks it in
+ * https://github.com/Arkiv-Network/arkiv/issues/289; when that lands, a scan at one pinned block
+ * would be a true snapshot and worth switching to.
  */
 export type Scan<T> = {
   id: string
