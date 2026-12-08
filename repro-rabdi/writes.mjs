@@ -1,9 +1,17 @@
-// Re-checks on Rabdi with SDK 1.0.1 that need a funded wallet. NOT RUN YET: the test wallets had
-// 0 tGLM on Rabdi on 8 Dec 2026. Fund one at https://hub.arkiv.network/faucet, then:
+// Re-checks on Rabdi with SDK 1.0.1 that need a funded wallet. Fund one at
+// https://hub.arkiv.network/faucet, then:
 //
 //   node --env-file=../mohar/.env repro-rabdi/writes.mjs
 //
-// Signs with WITNESS_A_KEY and creates one-hour entities under project = "mohar-repro".
+// Signs with WITNESS_A_KEY and creates entities under project = "mohar-repro".
+//
+// Results on 9 Dec 2026:
+//   3. extendEntity with fromDays(14) on an entity that already had 14 days gained 4 blocks, so it
+//      still sets a lifetime from now and does not add. The SDK now documents this.
+//   5. Patching a readonly entity is rejected, and the error says it can still be extended,
+//      transferred or deleted. Its owner deleted it. Documented behaviour now, with a clear message.
+//   9. A batch of 1 or 2 creates of 39 KB each went through. A batch of 4 (156 KB) failed with
+//      "Execution error without revert data": nothing in the error mentions size.
 import { createPublicClient, createWalletClient, ExpirationTime } from "@arkiv-network/sdk"
 import { rabdi } from "@arkiv-network/sdk/chains"
 import { bytes, defineSchema, str } from "@arkiv-network/sdk/schema"
