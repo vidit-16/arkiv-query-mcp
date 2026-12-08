@@ -4,6 +4,15 @@
   "description": "Read-only MCP server that lets AI agents query entities on Arkiv. No wallet, no signing.",
   "type": "module",
   "license": "MIT",
+  "author": "Vidit Choudhary",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vidit-16/arkiv-query-mcp.git"
+  },
+  "homepage": "https://github.com/vidit-16/arkiv-query-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/vidit-16/arkiv-query-mcp/issues"
+  },
   "bin": {
     "arkiv-query-mcp": "dist/index.js"
   },
@@ -16,17 +25,22 @@
     "node": ">=22.10.0"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "clean": "node scripts/clean.mjs",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --exclude test/live.test.ts",
     "test:live": "vitest run test/live.test.ts",
+    "smoke": "node scripts/smoke.mjs",
     "start": "node dist/index.js",
-    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+    "prepublishOnly": "npm run typecheck && npm test && npm run build && npm run smoke"
   },
   "keywords": [
     "arkiv",
     "mcp",
+    "mcp-server",
     "model-context-protocol",
+    "ai-agents",
+    "claude",
     "web3",
     "database"
   ],

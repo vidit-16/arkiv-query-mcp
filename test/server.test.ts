@@ -26,6 +26,9 @@ function fakeReader(overrides: Partial<ArkivReader> = {}) {
     async getBlockTiming() {
       return { currentBlock: 10n, currentBlockTime: 1_700_000_000, blockDuration: 2 }
     },
+    async getLogs() {
+      return []
+    },
     ...overrides,
   }
   return { reader, calls }
@@ -50,16 +53,18 @@ async function connect(reader: ArkivReader, accessKey?: string) {
 }
 
 describe("server", () => {
-  test("offers six tools, all marked read-only", async () => {
+  test("offers eight tools, all marked read-only", async () => {
     const { client } = await connect(fakeReader().reader)
     const { tools } = await client.listTools()
     expect(tools.map((tool) => tool.name).sort()).toEqual([
+      "aggregate",
       "chain_status",
       "count_entities",
       "describe_attributes",
       "get_entity",
       "group_count",
       "query_entities",
+      "recent_events",
     ])
     for (const tool of tools) {
       expect(tool.annotations?.readOnlyHint).toBe(true)
@@ -104,6 +109,25 @@ describe("server", () => {
       total: "3",
       next_offset: 3,
     })
+  })
+
+  test("any_of reaches the node as an OR, through the tool's own input checks", async () => {
+    const { reader, calls } = fakeReader()
+    const { call } = await connect(reader)
+    const result = await call("count_entities", {
+      schema: "posts",
+      any_of: [
+        { attribute: "state", op: "eq", value: "open" },
+        [
+          { attribute: "state", op: "eq", value: "closed" },
+          { attribute: "score", op: "gte", type: "i32", value: 5 },
+        ],
+      ],
+    })
+    expect(result.isError).toBe(false)
+    expect(calls[0]?.query).toBe(
+      "arkiv.schema = str('posts') AND (state = str('open') OR state = str('closed') AND score >= i32(5))",
+    )
   })
 
   test("query_entities defaults to everything, 20 a page, and no next_offset on a short page", async () => {
@@ -216,6 +240,27 @@ describe("server", () => {
     expect(result.isError).toBe(true)
     expect(result.text).toMatch(/Rate limited/)
     expect(result.text).toMatch(/do not retry at once/)
+    expect(result.text).not.toMatch(/resets in/)
+  })
+
+  test("a rate limit says when it resets, when the node told us", async () => {
+    const { reader } = fakeReader({
+      async query() {
+        throw new Error("HTTP request failed. Status: 429 ANON_COST_LIMITED")
+      },
+    })
+    const context: ToolContext = {
+      reader,
+      chain: { id: 1, name: "Test" },
+      hasAccessKey: false,
+      rateLimit: { resetsAt: Date.now() + 46.5 * 60_000 },
+    }
+    const [clientSide, serverSide] = InMemoryTransport.createLinkedPair()
+    await createServer(context).connect(serverSide)
+    const client = new Client({ name: "test", version: "0" })
+    await client.connect(clientSide)
+    const result = await client.callTool({ name: "count_entities", arguments: { schema: "posts" } })
+    expect((result.content as { text: string }[])[0]?.text).toMatch(/resets in about 47 minutes/)
   })
 
   test("the access key never reaches the model, in errors or in results", async () => {
@@ -239,6 +284,10 @@ describe("server", () => {
 })
 
 describe("redact", () => {
+  test("hides every secret it is given", () => {
+    expect(redact("key-1 at https://node.example/p", ["key-1", "https://node.example/p"])).toBe("*** at ***")
+  })
+
   test("leaves text alone when there is no key", () => {
     expect(redact("nothing to hide", "")).toBe("nothing to hide")
     expect(redact("nothing to hide", undefined)).toBe("nothing to hide")

@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest"
-import { type ArkivReader, groupCount, keyRanges, type ToolContext } from "../src/tools.js"
+import { keyRanges } from "../src/scan.js"
+import { aggregate, type ArkivReader, groupCount, type ToolContext } from "../src/tools.js"
 
 const keyOf = (n: number) => `0x${n.toString(16).padStart(64, "0")}`
 
@@ -156,5 +157,148 @@ describe("group_count", () => {
       total_matching: "0",
       complete: true,
     })
+  })
+})
+
+describe("resuming a scan", () => {
+  const rows = () => Array.from({ length: 450 }, (_, i) => ({ end: str(i < 300 ? "x" : "y") }))
+
+  test("a partial result carries a resume id, and resuming adds to the same tally", async () => {
+    const { context, queries } = node(rows())
+    const first = await groupCount(context, { schema: "rentals", by: "end", max_scan: 200 })
+    expect(first).toMatchObject({ scanned: 200, complete: false, groups: [{ value: "x", count: 200 }] })
+    expect(first.note).toContain(`resume: "${first.resume}"`)
+
+    const second = await groupCount(context, { resume: first.resume, max_scan: 200 })
+    expect(second).toMatchObject({ scanned: 400, complete: false, resume: first.resume })
+
+    const last = await groupCount(context, { resume: first.resume })
+    expect(last).toEqual({
+      by: "end",
+      groups: [
+        { value: "x", type: "str", count: 300 },
+        { value: "y", type: "str", count: 150 },
+      ],
+      distinct_values: 2,
+      scanned: 450,
+      total_matching: "450",
+      complete: true,
+      block_number: "77",
+    })
+    // The matches were counted once, at the start, and no page was read twice.
+    expect(queries.filter((q) => q.options.count)).toHaveLength(1)
+    expect(queries.filter((q) => !q.options.count).map((q) => q.options.limit)).toEqual([100, 100, 100, 100, 100])
+  })
+
+  test("a finished scan cannot be resumed, nor an unknown one, nor one from another tool", async () => {
+    const { context } = node(rows())
+    const done = await groupCount(context, { schema: "rentals", by: "end" })
+    expect(done.resume).toBeUndefined()
+    await expect(groupCount(context, { resume: "nope" })).rejects.toThrow(/No unfinished scan "nope"/)
+
+    const partial = await groupCount(context, { schema: "rentals", by: "end", max_scan: 100 })
+    await expect(aggregate(context, { resume: partial.resume })).rejects.toThrow(/belongs to group_count/)
+  })
+
+  test("a node failure part-way keeps what was read; one before anything was read is an error", async () => {
+    const { context } = node(rows())
+    const inner = context.reader.query.bind(context.reader)
+    let calls = 0
+    let broken = true
+    context.reader.query = async (...args) => {
+      if (broken && ++calls > 3) throw new Error("429 Too Many Requests")
+      return inner(...args)
+    }
+    const first = await groupCount(context, { schema: "rentals", by: "end" })
+    expect(first).toMatchObject({ scanned: 200, complete: false })
+    expect(first.note).toMatch(/rate limited by the node; wait before resuming/)
+
+    await expect(groupCount(context, { resume: first.resume })).rejects.toThrow(/429/)
+    broken = false
+    expect(await groupCount(context, { resume: first.resume })).toMatchObject({ scanned: 450, complete: true })
+  })
+
+  test("group_count without by or resume says what is missing", async () => {
+    await expect(groupCount(node([]).context, { schema: "s" })).rejects.toThrow(/needs "by"/)
+  })
+})
+
+describe("aggregate", () => {
+  const dec = (value: string) => ({ type: "dec", value })
+  const rentals = [
+    { provider: str("a"), price: dec("0.1") },
+    { provider: str("a"), price: dec("0.2") },
+    { provider: str("b"), price: dec("5") },
+    { provider: str("b"), price: { type: "u64", value: 1n } },
+    { provider: str("c"), price: { type: "i32", value: -2 } },
+    { provider: str("c") },
+    { provider: str("c"), price: str("free") },
+  ]
+
+  test("sums exactly, where floats would not", async () => {
+    const result = await aggregate(node(rentals.slice(0, 2)).context, { schema: "r", of: "price" })
+    // 0.1 + 0.2 is 0.30000000000000004 in floating point.
+    expect(result).toEqual({
+      of: "price",
+      overall: { count: 2, sum: "0.3", avg: "0.15", min: "0.1", max: "0.2" },
+      scanned: 2,
+      total_matching: "2",
+      complete: true,
+      block_number: "77",
+    })
+  })
+
+  test("breaks figures down per group, mixes numeric types, and reports what had no number", async () => {
+    const { context, queries } = node(rentals)
+    const result = await aggregate(context, { schema: "r", of: "price", by: "provider" })
+    expect(queries[1]?.options.select).toEqual({ $key: true, price: true, provider: true })
+    expect(result).toMatchObject({
+      overall: { count: 5, sum: "4.3", avg: "0.86", min: "-2", max: "5" },
+      by: "provider",
+      sorted_by: "sum",
+      groups: [
+        { value: "b", type: "str", count: 2, sum: "6", avg: "3", min: "1", max: "5" },
+        { value: "a", type: "str", count: 2, sum: "0.3", avg: "0.15", min: "0.1", max: "0.2" },
+        { value: "c", type: "str", count: 1, sum: "-2", avg: "-2", min: "-2", max: "-2" },
+      ],
+      distinct_values: 3,
+      without_value: 2,
+      complete: true,
+    })
+  })
+
+  test("sort and top choose which groups come back", async () => {
+    const { context } = node(rentals)
+    const byMin = await aggregate(context, { schema: "r", of: "price", by: "provider", sort: "min", top: 1 })
+    expect(byMin.groups).toMatchObject([{ value: "b", min: "1" }])
+    expect(byMin.distinct_values).toBe(3)
+    const byAvg = await aggregate(context, { schema: "r", of: "price", by: "provider", sort: "avg" })
+    expect(byAvg.groups?.map((group) => group.value)).toEqual(["b", "a", "c"])
+  })
+
+  test("large and long numbers stay exact", async () => {
+    const big = 2n ** 255n
+    const result = await aggregate(
+      node([{ n: { type: "u256", value: big } }, { n: { type: "u256", value: big } }, { n: dec("0.000000000000000001") }]).context,
+      { schema: "r", of: "n" },
+    )
+    expect(result.overall).toMatchObject({ sum: `${2n ** 256n}.000000000000000001`, max: big.toString() })
+  })
+
+  test("nothing numeric gives a count of zero, and a partial scan can be resumed", async () => {
+    expect((await aggregate(node([{ price: str("x") }]).context, { schema: "r", of: "price" })).overall).toEqual({ count: 0 })
+
+    const { context } = node(Array.from({ length: 250 }, () => ({ price: dec("1.5") })))
+    const first = await aggregate(context, { schema: "r", of: "price", max_scan: 100 })
+    expect(first).toMatchObject({ overall: { count: 100, sum: "150" }, complete: false })
+    const rest = await aggregate(context, { resume: first.resume })
+    expect(rest).toMatchObject({ overall: { count: 250, sum: "375", avg: "1.5" }, complete: true })
+  })
+
+  test("refuses a missing or system field", async () => {
+    const { context } = node([])
+    await expect(aggregate(context, { schema: "r" })).rejects.toThrow(/needs "of"/)
+    await expect(aggregate(context, { schema: "r", of: "$expiresAt" })).rejects.toThrow(/not an attribute/)
+    await expect(aggregate(context, { schema: "r", of: "n", by: "$key" })).rejects.toThrow(/Cannot group by/)
   })
 })

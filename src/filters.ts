@@ -12,6 +12,7 @@ import {
   lt,
   lte,
   type OrderTerm,
+  or,
   startsWith,
 } from "@arkiv-network/sdk/query"
 import { addr, bool, dec, i32, key, str, u64, u256 } from "@arkiv-network/sdk/schema"
@@ -49,6 +50,11 @@ export type FilterInput = {
   schema?: string | undefined
   /** Conditions that must all hold. */
   where?: Condition[] | undefined
+  /**
+   * Alternatives, of which at least one must hold. An alternative is one condition, or a list of
+   * conditions that must all hold together.
+   */
+  any_of?: (Condition | Condition[])[] | undefined
   owner?: string | undefined
   creator?: string | undefined
 }
@@ -160,8 +166,16 @@ export function conditionToExpression(condition: Condition): Expression {
   }
 }
 
+function alternative(item: Condition | Condition[]): Expression {
+  if (!Array.isArray(item)) return conditionToExpression(item)
+  if (item.length === 0) throw new InputError('An "any_of" alternative cannot be an empty list.')
+  const parts = item.map(conditionToExpression)
+  return parts.length === 1 ? (parts[0] as Expression) : and(...parts)
+}
+
 /**
- * Builds the query expression for a filter. Every part must hold.
+ * Builds the query expression for a filter. Every part must hold; `any_of` is one part, and holds
+ * when any of its alternatives does.
  *
  * @throws {InputError} If the filter is empty: the query language cannot match every entity.
  */
@@ -173,10 +187,14 @@ export function buildExpression(filter: FilterInput): Expression {
     parts.push(eq("$creator", typed("addr", filter.creator, "$creator")))
   }
   for (const condition of filter.where ?? []) parts.push(conditionToExpression(condition))
+  const alternatives = (filter.any_of ?? []).map(alternative)
+  if (alternatives.length === 1) parts.push(alternatives[0] as Expression)
+  else if (alternatives.length > 1) parts.push(or(...alternatives))
 
   if (parts.length === 0) {
     throw new InputError(
-      'A query needs at least one filter: "schema", "owner", "creator" or a "where" condition. ' +
+      'A query needs at least one filter: "schema", "owner", "creator", a "where" condition or ' +
+        '"any_of". ' +
         "Arkiv cannot list every entity on the chain.",
     )
   }

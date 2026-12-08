@@ -3,12 +3,15 @@ import { rabdi } from "@arkiv-network/sdk/chains"
 import { http } from "viem"
 import { describe, expect, test } from "vitest"
 import {
+  aggregate,
   type ArkivReader,
   chainStatus,
   countEntities,
   describeAttributes,
   getEntity,
+  groupCount,
   queryEntities,
+  recentEvents,
   type ToolContext,
 } from "../src/tools.js"
 
@@ -77,5 +80,80 @@ describe("against Rabdi", () => {
   test("a selection returns only what was asked for", async () => {
     const page = await queryEntities(context, { ...anyTagged, select: ["$key", "$expiresAt"], limit: 1 })
     expect(Object.keys((page.entities as object[])[0]!).sort()).toEqual(["$expiresAt", "$key"])
+  })
+
+  // The rest read a public schema of benchmark rentals that is on Rabdi at the time of writing.
+  const RENTALS = "golem.reputation.rental.v1"
+  const ended = (value: string) => ({ attribute: "end", op: "eq" as const, value })
+
+  test("group_count reads a whole schema of tens of thousands, and its groups add up", async () => {
+    const result = await groupCount(context, { schema: RENTALS, by: "end", max_scan: 100_000 })
+    expect(result.complete).toBe(true)
+    expect(result.scanned).toBeGreaterThan(10_000)
+    expect(result.scanned).toBeGreaterThanOrEqual(Number(result.total_matching))
+    expect(result.groups.reduce((sum, group) => sum + group.count, 0)).toBe(result.scanned)
+
+    // OR over the two commonest values matches as many as the two counted apart.
+    const [a, b] = result.groups
+    const either = await countEntities(context, { schema: RENTALS, any_of: [ended(a!.value), ended(b!.value)] })
+    expect(Number(either.total)).toBeGreaterThanOrEqual(a!.count + b!.count)
+    expect(Number(either.total)).toBeLessThan(a!.count + b!.count + 500)
+  }, 60_000)
+
+  test("in any_of, conditions listed together bind tighter than the OR", async () => {
+    const plain = await countEntities(context, { schema: RENTALS, where: [ended("start_failed")] })
+    const mixed = await countEntities(context, {
+      schema: RENTALS,
+      any_of: [[ended("no-such-ending"), { attribute: "provider", op: "exists" }], ended("start_failed")],
+    })
+    expect(Number(plain.total)).toBeGreaterThan(0)
+    expect(Math.abs(Number(mixed.total) - Number(plain.total))).toBeLessThan(50)
+  })
+
+  test("a stopped scan resumes to the same answer as one read in a single call", async () => {
+    const filter = { schema: RENTALS, where: [ended("start_failed")] }
+    const whole = await groupCount(context, { ...filter, by: "provider", top: 3, max_scan: 100_000 })
+    const first = await groupCount(context, { ...filter, by: "provider", top: 3, max_scan: 1500 })
+    expect(first).toMatchObject({ scanned: 1500, complete: false })
+    const rest = await groupCount(context, { resume: first.resume, top: 3, max_scan: 100_000 })
+    expect(rest.complete).toBe(true)
+    expect(Math.abs(rest.scanned - whole.scanned)).toBeLessThan(50)
+    expect(rest.groups[0]!.value).toBe(whole.groups[0]!.value)
+  }, 60_000)
+
+  test("aggregate adds up a decimal attribute, per provider", async () => {
+    const result = await aggregate(context, {
+      schema: RENTALS,
+      where: [ended("start_failed")],
+      of: "glm_first_hour",
+      by: "provider",
+      top: 5,
+      max_scan: 100_000,
+    })
+    expect(result.complete).toBe(true)
+    const overall = result.overall as { count: number; sum: string; avg: string; min: string; max: string }
+    expect(overall.count + (result.without_value ?? 0)).toBe(result.scanned)
+    expect(Number(overall.min)).toBeLessThanOrEqual(Number(overall.avg))
+    expect(Number(overall.avg)).toBeLessThanOrEqual(Number(overall.max))
+    const top = result.groups!
+    expect(top).toHaveLength(5)
+    expect(Number(top[0]!.sum)).toBeGreaterThanOrEqual(Number(top[1]!.sum))
+    expect(top.reduce((sum, group) => sum + Number(group.sum), 0)).toBeLessThanOrEqual(Number(overall.sum))
+  }, 60_000)
+
+  test("recent_events reads the last half hour, and a key filter narrows it", async () => {
+    const all = await recentEvents(context, {})
+    expect(all.window_minutes).toBe(30)
+    expect(Number(all.to_block) - Number(all.from_block)).toBe(900)
+    expect(Object.values(all.by_type).reduce((sum, count) => sum + count, 0)).toBe(all.total_in_window)
+
+    const [newest] = all.events
+    // A testnet can be quiet for half an hour; then there is nothing more to check.
+    if (newest === undefined) return
+    expect(Math.abs(Date.parse(newest.time_estimate) - Date.now())).toBeLessThan(40 * 60_000)
+    const one = await recentEvents(context, { key: newest.entity_key as string })
+    expect(one.total_in_window).toBeGreaterThan(0)
+    expect(one.total_in_window).toBeLessThanOrEqual(all.total_in_window + 20)
+    expect(one.events.every((event) => event.entity_key === newest.entity_key)).toBe(true)
   })
 })

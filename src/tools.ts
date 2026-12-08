@@ -1,3 +1,4 @@
+import { ENTITY_EVENTS_ABI } from "@arkiv-network/sdk"
 import type { Expression, OrderTerm } from "@arkiv-network/sdk/query"
 import { z } from "zod"
 import {
@@ -8,11 +9,12 @@ import {
   OPERATORS,
   VALUE_TYPES,
 } from "./filters.js"
+import { fromUnits, mean, NUMERIC_TYPES, toUnits } from "./decimal.js"
 import { BYTES_MODES, type BytesMode, toJson } from "./format.js"
+import { advance, NODE_PAGE, type Outcome, resumeScan, type Scan, startScan } from "./scan.js"
 import { BlockClock, withTimes } from "./time.js"
 
-/** The node's largest page. */
-export const MAX_LIMIT = 100
+export const MAX_LIMIT = NODE_PAGE
 export const DEFAULT_LIMIT = 20
 
 /**
@@ -37,6 +39,16 @@ export type ArkivReader = {
     currentBlockTime: number
     blockDuration: number
   }>
+  getLogs(args: Record<string, unknown>): Promise<EventLog[]>
+}
+
+/** One decoded log from the Arkiv operation address. */
+export type EventLog = {
+  eventName: string
+  args: Record<string, unknown>
+  blockNumber: bigint | null
+  transactionHash: string | null
+  logIndex: number | null
 }
 
 export type ToolContext = {
@@ -44,17 +56,23 @@ export type ToolContext = {
   chain: { id: number; name: string; explorer?: string | undefined }
   /** Whether requests carry an access key. Without one the public endpoint rate limits hard. */
   hasAccessKey: boolean
+  /** True for a local node or a custom RPC URL, where Arkiv's access key and limits do not apply. */
+  ownEndpoint?: boolean
   /** Made on first use, and kept so block times are read once per server. */
   clock?: BlockClock
-  /** How long one group_count may keep paging, in milliseconds. Defaults to {@link SCAN_BUDGET_MS}. */
+  /** How long one call may keep reading a scan, in milliseconds. Defaults to SCAN_BUDGET_MS. */
   scanBudgetMs?: number
+  /** When the node last said its rate limit resets, as a time in milliseconds. */
+  rateLimit?: { resetsAt?: number }
+  /** Scans a call left unfinished, by the id a later call resumes them with. */
+  scans?: Map<string, Scan<unknown>>
 }
 
-/** Entities group_count reads when not told otherwise, and the most it ever will. */
-export const DEFAULT_SCAN = 2000
-export const MAX_SCAN = 10000
-/** Clients give up on a tool call after about a minute, so a scan stops well before that. */
-export const SCAN_BUDGET_MS = 40_000
+/** Entities one group_count or aggregate call reads when not told otherwise, and the most it will. */
+export const DEFAULT_SCAN = 10_000
+/** Without an access key the node allows about 1000 queries an hour, so the default is smaller. */
+export const DEFAULT_SCAN_NO_KEY = 2_000
+export const MAX_SCAN = 100_000
 
 function clockOf(context: ToolContext): BlockClock {
   context.clock ??= new BlockClock(context.reader)
@@ -93,6 +111,14 @@ const filterShape = {
     .array(condition)
     .optional()
     .describe("Conditions that must all hold. Only indexed attributes can be filtered on."),
+  any_of: z
+    .array(z.union([condition, z.array(condition).min(1)]))
+    .optional()
+    .describe(
+      "OR: alternatives of which at least one must hold, on top of everything else in the " +
+        "filter. Each alternative is one condition, or a list of conditions that must all hold " +
+        'together. E.g. two conditions on "end" match entities with either value.',
+    ),
   owner: z.string().optional().describe("Only entities owned by this address."),
   creator: z.string().optional().describe("Only entities created by this address."),
 }
@@ -104,6 +130,37 @@ const bytesMode = z
     'How bytes attributes come back: "preview" (default, decoded text cut to 1000 characters), ' +
       '"full", or "omit" (size only).',
   )
+
+const scanShape = {
+  max_scan: z
+    .number()
+    .int()
+    .min(1)
+    .max(MAX_SCAN)
+    .optional()
+    .describe(
+      "Most entities to read in this call, 1-100000. Default 10000, or 2000 when no access key " +
+        "is set. Each 100 is one request to the node.",
+    ),
+  resume: z
+    .string()
+    .optional()
+    .describe(
+      "The resume id from a result that was not complete. Continues that scan and returns the " +
+        "figures for everything read so far. Send it with no filter: the scan keeps its own.",
+    ),
+}
+
+export const AGGREGATE_SORTS = ["sum", "avg", "min", "max", "count"] as const
+
+export const EVENT_TYPES = [
+  "EntityCreated",
+  "EntityPatched",
+  "ExpiryExtended",
+  "OwnershipTransferred",
+  "EntityDeleted",
+] as const
+export const MAX_EVENT_MINUTES = 30
 
 export const inputs = {
   query_entities: {
@@ -159,18 +216,42 @@ export const inputs = {
     ...filterShape,
     by: z
       .string()
+      .optional()
       .describe("What to group on: an attribute name, or $owner or $creator. It need not be filterable."),
     top: z.number().int().min(1).max(200).optional().describe("Groups to return, largest first. Default 20."),
-    max_scan: z
-      .number()
-      .int()
-      .min(1)
-      .max(MAX_SCAN)
+    ...scanShape,
+  },
+  aggregate: {
+    ...filterShape,
+    of: z
+      .string()
       .optional()
-      .describe(
-        "Most entities to read, 1-10000. Default 2000. Each 100 is one request to the node, so " +
-          "raise it only when the answer has to be complete.",
-      ),
+      .describe("The numeric attribute to add up (i32, u64, u256 or dec). It need not be filterable."),
+    by: z
+      .string()
+      .optional()
+      .describe("Optional: also break the figures down per value of this attribute, $owner or $creator."),
+    sort: z
+      .enum(AGGREGATE_SORTS)
+      .optional()
+      .describe("With by: which figure ranks the groups, largest first. Default sum."),
+    top: z.number().int().min(1).max(200).optional().describe("With by: groups to return. Default 20."),
+    ...scanShape,
+  },
+  recent_events: {
+    key: z.string().optional().describe("Only events for this entity key."),
+    owner: z
+      .string()
+      .optional()
+      .describe("Only events for entities this address owns, or ownership transfers to or from it."),
+    types: z.array(z.enum(EVENT_TYPES)).optional().describe("Only these event types. Default all."),
+    minutes: z
+      .number()
+      .min(1)
+      .max(MAX_EVENT_MINUTES)
+      .optional()
+      .describe("How far back to look, 1-30. Default 30, which is as far as the node keeps events."),
+    limit: z.number().int().min(1).max(200).optional().describe("Events to return, newest first. Default 50."),
   },
   chain_status: {},
 }
@@ -267,6 +348,12 @@ export async function describeAttributes(
 
 const GROUPABLE_FIELDS = ["$owner", "$creator"]
 
+function checkGroupable(by: string): void {
+  if (by.startsWith("$") && !GROUPABLE_FIELDS.includes(by)) {
+    throw new InputError(`Cannot group by ${by}. Use an attribute, or ${GROUPABLE_FIELDS.join(" or ")}.`)
+  }
+}
+
 function groupOf(value: unknown): { value: string; type?: string } {
   if (value === undefined || value === null) return { value: "(not set)" }
   if (typeof value === "object" && "type" in value && "value" in value) {
@@ -278,109 +365,157 @@ function groupOf(value: unknown): { value: string; type?: string } {
   return { value: String(value) }
 }
 
-/** Entities per parallel reader, and the most readers one scan runs. */
-const SHARD_TARGET = 500
-const MAX_SHARDS = 8
-const KEY_SPACE = 2n ** 256n
+const groupId = (group: { value: string; type?: string }) => `${group.type ?? ""}:${group.value}`
 
-/**
- * Splits the key space into `count` equal ranges. Keys are hashes, so matches spread evenly over
- * them and each range holds about the same number.
- */
-export function keyRanges(count: number): { from?: string; before?: string }[] {
-  const bound = (i: number) => `0x${((KEY_SPACE * BigInt(i)) / BigInt(count)).toString(16).padStart(64, "0")}`
-  return Array.from({ length: count }, (_, i) => ({
-    ...(i > 0 && { from: bound(i) }),
-    ...(i < count - 1 && { before: bound(i + 1) }),
-  }))
+function filterOf(input: FilterInput): FilterInput {
+  return { schema: input.schema, where: input.where, any_of: input.any_of, owner: input.owner, creator: input.creator }
 }
+
+const defaultScan = (context: ToolContext) =>
+  context.hasAccessKey || context.ownEndpoint ? DEFAULT_SCAN : DEFAULT_SCAN_NO_KEY
+
+/** What every scanning tool reports about how far it got. */
+function progress(scan: Scan<unknown>, outcome: Outcome) {
+  return {
+    scanned: scan.scanned,
+    total_matching: scan.total.toString(),
+    complete: outcome.complete,
+    block_number: scan.blockNumber.toString(),
+    ...(!outcome.complete && {
+      resume: scan.id,
+      note:
+        `Stopped after ${scan.scanned} of ${scan.total} entities (${outcome.reason}). The figures ` +
+        "cover only those, so they are a partial tally, not the totals. To continue, call again " +
+        `with only resume: "${scan.id}".`,
+    }),
+  }
+}
+
+type Tally = { by: string; groups: Map<string, { value: string; type?: string; count: number }> }
 
 /**
  * Counts matching entities per value of one field. Arkiv has no GROUP BY, so this reads the
- * matches itself, only the one field, and stops at a cap.
- *
- * It pages by key, not by offset: each page asks for keys after the last one seen, so an entity
- * written while the scan runs cannot shift the pages and be counted twice or missed. A large scan
- * reads several key ranges at once, since one page takes the node about a second.
+ * matches itself, only the one field. A scan too large for one call stops with a resume id.
  */
 export async function groupCount(context: ToolContext, input: Input<"group_count">) {
-  const { by } = input
-  if (by.startsWith("$") && !GROUPABLE_FIELDS.includes(by)) {
-    throw new InputError(`Cannot group by ${by}. Use an attribute, or ${GROUPABLE_FIELDS.join(" or ")}.`)
+  let scan: Scan<Tally>
+  if (input.resume !== undefined) {
+    scan = resumeScan(context, "group_count", input.resume)
+  } else {
+    if (input.by === undefined) throw new InputError('group_count needs "by": the attribute to group on.')
+    checkGroupable(input.by)
+    scan = await startScan(context, "group_count", filterOf(input), [input.by], {
+      by: input.by,
+      groups: new Map(),
+    })
   }
-  const maxScan = input.max_scan ?? DEFAULT_SCAN
-  const deadline = Date.now() + (context.scanBudgetMs ?? SCAN_BUDGET_MS)
-
-  const first = await context.reader.query(buildExpression(input), {
-    select: { $key: true },
-    limit: 1,
-    count: true,
+  const { by, groups } = scan.data
+  const outcome = await advance(context, scan, input.max_scan ?? defaultScan(context), (row) => {
+    const group = groupOf(row[by])
+    const entry = groups.get(groupId(group)) ?? { ...group, count: 0 }
+    entry.count += 1
+    groups.set(groupId(group), entry)
   })
-  if (first.count === undefined) throw new Error("The node returned no count.")
-  const total = first.count
-  const toRead = Number(total < BigInt(maxScan) ? total : BigInt(maxScan))
-
-  const groups = new Map<string, { value: string; type?: string; count: number }>()
-  let scanned = 0
-  let claimed = 0
-  let outOfTime = false
-
-  const readRange = async (range: { from?: string; before?: string }): Promise<boolean> => {
-    let lastKey: string | undefined
-    while (true) {
-      const limit = Math.min(MAX_LIMIT, maxScan - claimed)
-      if (limit <= 0) return false
-      if (Date.now() >= deadline) {
-        outOfTime = true
-        return false
-      }
-      claimed += limit
-      const where = [...(input.where ?? [])]
-      if (lastKey !== undefined) where.push({ attribute: "$key", op: "gt", value: lastKey })
-      else if (range.from) where.push({ attribute: "$key", op: "gte", value: range.from })
-      if (range.before) where.push({ attribute: "$key", op: "lt", value: range.before })
-
-      const page = await context.reader.query(buildExpression({ ...input, where }), {
-        select: { $key: true, [by]: true },
-        orderBy: buildOrder({ attribute: "$key" }),
-        limit,
-      })
-      claimed -= limit - page.entities.length
-      for (const entity of page.entities as Record<string, unknown>[]) {
-        const group = groupOf(entity[by])
-        const id = `${group.type ?? ""}:${group.value}`
-        const entry = groups.get(id) ?? { ...group, count: 0 }
-        entry.count += 1
-        groups.set(id, entry)
-        lastKey = entity.$key as string
-      }
-      scanned += page.entities.length
-      // A page shorter than was asked for is the range's last. A full page proves nothing.
-      if (page.entities.length < limit) return true
-    }
-  }
-
-  const shards = Math.max(1, Math.min(MAX_SHARDS, Math.ceil(toRead / SHARD_TARGET)))
-  const finished = toRead === 0 ? [true] : await Promise.all(keyRanges(shards).map(readRange))
-
-  const ranked = [...groups.values()].sort(
-    (a, b) => b.count - a.count || a.value.localeCompare(b.value),
-  )
-  const complete = finished.every(Boolean) || BigInt(scanned) >= total
+  const ranked = [...groups.values()].sort((a, b) => b.count - a.count || a.value.localeCompare(b.value))
+  const { scanned, total_matching, complete, block_number, ...rest } = progress(scan, outcome)
   return {
     by,
     groups: ranked.slice(0, input.top ?? 20),
     distinct_values: ranked.length,
     scanned,
-    total_matching: total.toString(),
+    total_matching,
     complete,
-    block_number: first.blockNumber.toString(),
-    ...(!complete && {
-      note:
-        `Stopped after ${scanned} of ${total} entities (${outOfTime ? "time limit" : "max_scan"}). ` +
-        "The counts cover only those, so they are a partial tally, not the totals. Narrow the " +
-        "filter or raise max_scan for a complete answer.",
+    block_number,
+    ...rest,
+  }
+}
+
+type Figures = { count: number; sum: bigint; min: bigint; max: bigint }
+type Sums = {
+  of: string
+  by: string | undefined
+  overall: Figures | undefined
+  groups: Map<string, { value: string; type?: string; figures: Figures }>
+  /** Entities where the attribute was unset or not a number. */
+  withoutValue: number
+}
+
+function add(figures: Figures | undefined, units: bigint): Figures {
+  if (figures === undefined) return { count: 1, sum: units, min: units, max: units }
+  figures.count += 1
+  figures.sum += units
+  if (units < figures.min) figures.min = units
+  if (units > figures.max) figures.max = units
+  return figures
+}
+
+function report(figures: Figures) {
+  return {
+    count: figures.count,
+    sum: fromUnits(figures.sum),
+    avg: fromUnits(mean(figures.sum, figures.count)),
+    min: fromUnits(figures.min),
+    max: fromUnits(figures.max),
+  }
+}
+
+/**
+ * Sum, average, smallest and largest of one numeric attribute over the matches, overall and
+ * optionally per value of another field. Exact: no floating point.
+ */
+export async function aggregate(context: ToolContext, input: Input<"aggregate">) {
+  let scan: Scan<Sums>
+  if (input.resume !== undefined) {
+    scan = resumeScan(context, "aggregate", input.resume)
+  } else {
+    if (input.of === undefined) throw new InputError('aggregate needs "of": the numeric attribute.')
+    if (input.of.startsWith("$")) throw new InputError(`${input.of} is not an attribute.`)
+    if (input.by !== undefined) checkGroupable(input.by)
+    const fields = input.by === undefined ? [input.of] : [input.of, input.by]
+    scan = await startScan(context, "aggregate", filterOf(input), fields, {
+      of: input.of,
+      by: input.by,
+      overall: undefined,
+      groups: new Map(),
+      withoutValue: 0,
+    })
+  }
+  const sums = scan.data
+  const outcome = await advance(context, scan, input.max_scan ?? defaultScan(context), (row) => {
+    const units = toUnits(row[sums.of])
+    if (units === undefined) {
+      sums.withoutValue += 1
+      return
+    }
+    sums.overall = add(sums.overall, units)
+    if (sums.by === undefined) return
+    const group = groupOf(row[sums.by])
+    const entry = sums.groups.get(groupId(group))
+    if (entry) add(entry.figures, units)
+    else sums.groups.set(groupId(group), { ...group, figures: add(undefined, units) })
+  })
+
+  const sort = input.sort ?? "sum"
+  const rank = (figures: Figures) =>
+    sort === "count" ? BigInt(figures.count) : sort === "avg" ? mean(figures.sum, figures.count) : figures[sort]
+  const ranked = [...sums.groups.values()].sort((a, b) => {
+    const [x, y] = [rank(a.figures), rank(b.figures)]
+    return x === y ? a.value.localeCompare(b.value) : x < y ? 1 : -1
+  })
+  return {
+    of: sums.of,
+    overall: sums.overall ? report(sums.overall) : { count: 0 },
+    ...(sums.by !== undefined && {
+      by: sums.by,
+      sorted_by: sort,
+      groups: ranked.slice(0, input.top ?? 20).map(({ figures, ...group }) => ({ ...group, ...report(figures) })),
+      distinct_values: ranked.length,
     }),
+    ...(sums.withoutValue > 0 && {
+      without_value: sums.withoutValue,
+      without_value_note: `Entities where "${sums.of}" is unset or not one of ${NUMERIC_TYPES.join(", ")}; left out of every figure.`,
+    }),
+    ...progress(scan, outcome),
   }
 }
 
@@ -393,6 +528,122 @@ export async function chainStatus(context: ToolContext) {
     current_block: timing.currentBlock.toString(),
     current_block_time: new Date(timing.currentBlockTime * 1000).toISOString(),
     block_duration_seconds: timing.blockDuration,
-    access_key: context.hasAccessKey ? "configured" : "none (public endpoint, heavily rate limited)",
+    access_key: context.hasAccessKey
+      ? "configured"
+      : context.ownEndpoint
+        ? "not used (own endpoint)"
+        : "none (public endpoint, heavily rate limited)",
+  }
+}
+
+/** Where every entity event is emitted from. The SDK watches this address but does not export it. */
+const ARKIV_ADDRESS = "0x4400000000000000000000000000000000000044"
+
+/**
+ * How far back recent_events will look. On Rabdi the node serves logs for about the last 1000
+ * blocks; older ranges fail, or come back empty with no error. Staying inside 900 keeps every
+ * answer one the node really has.
+ */
+export const EVENT_WINDOW_BLOCKS = 900
+
+const eventAbi = (type: string) => ENTITY_EVENTS_ABI.find((item) => item.name === type)
+
+function describeEvent(log: EventLog, timeOf: (block: bigint) => string) {
+  const { args } = log
+  const block = log.blockNumber as bigint
+  return {
+    type: log.eventName,
+    entity_key: args.entityKey,
+    ...(args.owner !== undefined && { owner: args.owner }),
+    ...(args.previousOwner !== undefined && { previous_owner: args.previousOwner }),
+    ...(args.newOwner !== undefined && { new_owner: args.newOwner }),
+    ...(args.expiresAt !== undefined && { expires_at_block: String(args.expiresAt) }),
+    block: block.toString(),
+    time_estimate: timeOf(block),
+    transaction: log.transactionHash,
+  }
+}
+
+/**
+ * What was created, changed, extended, transferred or deleted in the last few minutes. The node
+ * keeps only a short window of events, so this is recent activity, not an entity's history.
+ */
+export async function recentEvents(context: ToolContext, input: Input<"recent_events">) {
+  if (input.key !== undefined && !/^0x[0-9a-fA-F]{64}$/.test(input.key)) {
+    throw new InputError("An entity key is 0x followed by 64 hex characters.")
+  }
+  if (input.owner !== undefined && !/^0x[0-9a-fA-F]{40}$/.test(input.owner)) {
+    throw new InputError("An owner is an address: 0x followed by 40 hex characters.")
+  }
+  const types = input.types?.length ? [...new Set(input.types)] : [...EVENT_TYPES]
+  const limit = input.limit ?? 50
+  const timing = await context.reader.getBlockTiming()
+  const head = timing.currentBlock
+  const wanted = Math.ceil(((input.minutes ?? MAX_EVENT_MINUTES) * 60) / timing.blockDuration)
+
+  const read = async (blocks: number): Promise<{ logs: EventLog[]; from: bigint }> => {
+    const from = head > BigInt(blocks) ? head - BigInt(blocks) : 0n
+    const range = { address: ARKIV_ADDRESS, fromBlock: from, toBlock: head }
+    if (input.key === undefined && input.owner === undefined && types.length === EVENT_TYPES.length) {
+      return { logs: await context.reader.getLogs({ ...range, events: ENTITY_EVENTS_ABI }), from }
+    }
+    // Key and owner are indexed, so the node filters on them, one event type per request.
+    const calls = types.flatMap((type) => {
+      const key = input.key !== undefined && { entityKey: input.key }
+      const owners =
+        input.owner === undefined
+          ? [{}]
+          : type === "OwnershipTransferred"
+            ? [{ previousOwner: input.owner }, { newOwner: input.owner }]
+            : [{ owner: input.owner }]
+      return owners.map((owner) =>
+        context.reader.getLogs({ ...range, event: eventAbi(type), args: { ...key, ...owner } }),
+      )
+    })
+    return { logs: (await Promise.all(calls)).flat(), from }
+  }
+
+  let result: { logs: EventLog[]; from: bigint }
+  const blocks = Math.min(EVENT_WINDOW_BLOCKS, wanted)
+  try {
+    result = await read(blocks)
+  } catch (error) {
+    // The node's window moves; when it has shrunk under us, half of it is still there.
+    if (!(error instanceof Error) || !/NotImplemented|segment_range/i.test(error.message)) throw error
+    result = await read(Math.ceil(blocks / 2))
+  }
+
+  const seen = new Set<string>()
+  const logs = result.logs
+    .filter((log) => {
+      if (log.blockNumber === null || log.logIndex === null) return false
+      const id = `${log.blockNumber}:${log.logIndex}`
+      if (seen.has(id)) return false
+      seen.add(id)
+      return true
+    })
+    .sort((a, b) =>
+      a.blockNumber === b.blockNumber
+        ? (b.logIndex as number) - (a.logIndex as number)
+        : (b.blockNumber as bigint) > (a.blockNumber as bigint)
+          ? 1
+          : -1,
+    )
+  const byType: Record<string, number> = {}
+  for (const log of logs) byType[log.eventName] = (byType[log.eventName] ?? 0) + 1
+  const timeOf = (block: bigint) =>
+    new Date((timing.currentBlockTime - Number(head - block) * timing.blockDuration) * 1000).toISOString()
+
+  return {
+    events: logs.slice(0, limit).map((log) => describeEvent(log, timeOf)),
+    returned: Math.min(limit, logs.length),
+    total_in_window: logs.length,
+    by_type: byType,
+    from_block: result.from.toString(),
+    to_block: head.toString(),
+    window_minutes: Math.round((Number(head - result.from) * timing.blockDuration) / 60),
+    ...(logs.length > limit && {
+      note: `Showing the newest ${limit} of ${logs.length}. Narrow by key, owner, types or minutes to see the rest.`,
+    }),
   }
 }

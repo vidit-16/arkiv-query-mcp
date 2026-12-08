@@ -114,3 +114,33 @@ describe("buildOrder", () => {
     expect(() => buildOrder({ attribute: "$createdAt" })).toThrow(/cannot be sorted on/)
   })
 })
+
+describe("any_of", () => {
+  const open = { attribute: "state", op: "eq" as const, value: "open" }
+  const closed = { attribute: "state", op: "eq" as const, value: "closed" }
+
+  test("alternatives are joined with OR, inside the rest of the filter", () => {
+    expect(String(buildExpression({ schema: "posts", any_of: [open, closed] }))).toBe(
+      "arkiv.schema = str('posts') AND (state = str('open') OR state = str('closed'))",
+    )
+  })
+
+  test("an alternative can be several conditions that hold together", () => {
+    const expression = buildExpression({
+      any_of: [open, [closed, { attribute: "score", op: "gt", type: "i32", value: 3 }]],
+    })
+    expect(String(expression)).toBe("state = str('open') OR state = str('closed') AND score > i32(3)")
+  })
+
+  test("on its own it counts as a filter, and one alternative needs no OR", () => {
+    expect(String(buildExpression({ any_of: [open] }))).toBe("state = str('open')")
+    expect(String(buildExpression({ schema: "posts", any_of: [[open]] }))).toBe(
+      "arkiv.schema = str('posts') AND state = str('open')",
+    )
+  })
+
+  test("an empty alternative is refused, and an empty list is no filter", () => {
+    expect(() => buildExpression({ any_of: [[]] })).toThrow(InputError)
+    expect(() => buildExpression({ any_of: [] })).toThrow(/at least one filter/)
+  })
+})
