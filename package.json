@@ -1,6 +1,7 @@
 {
   "name": "arkiv-query-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "mcpName": "io.github.vidit-16/arkiv-query-mcp",
   "description": "Read-only MCP server that lets AI agents query entities on Arkiv. No wallet, no signing.",
   "type": "module",
   "license": "MIT",

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.vidit-16/arkiv-query-mcp",
+  "title": "Arkiv Query",
+  "description": "Read-only MCP server that lets AI agents query entities on Arkiv. No wallet, no signing.",
+  "repository": {
+    "url": "https://github.com/vidit-16/arkiv-query-mcp",
+    "source": "github"
+  },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "arkiv-query-mcp",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "ARKIV_ACCESS_KEY",
+          "description": "Rabdi access key. Optional; without it the rate-limited public endpoint is used.",
+          "format": "string",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "ARKIV_NETWORK",
+          "description": "rabdi (default) or localhost.",
+          "format": "string",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "ARKIV_RPC_URL",
+          "description": "An RPC endpoint to use instead of the chain's own.",
+          "format": "string",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
