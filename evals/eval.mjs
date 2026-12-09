@@ -134,8 +134,16 @@ function prepareArm(arm) {
   return {
     args,
     folder(id) {
-      const work = join(scratch, "runs", run, arm, id)
-      rmSync(work, { recursive: true, force: true })
+      // A redone question gets an empty folder. On Windows a folder from an interrupted run can
+      // stay locked for a while, so then the agent works in a fresh one beside it instead.
+      let work = join(scratch, "runs", run, arm, id)
+      for (let attempt = 2; existsSync(work); attempt++) {
+        try {
+          rmSync(work, { recursive: true, force: true })
+        } catch {
+          work = join(scratch, "runs", run, arm, `${id}-${attempt}`)
+        }
+      }
       mkdirSync(work, { recursive: true })
       for (const file of ["package.json", "package-lock.json"]) cpSync(join(install, file), join(work, file))
       symlinkSync(join(install, "node_modules"), join(work, "node_modules"), "junction")
