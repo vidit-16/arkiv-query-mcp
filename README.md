@@ -264,7 +264,7 @@ npm run build
 npm run smoke       # starts the built server as a client would and lists its tools
 ```
 
-CI runs all but the live tests on Node 22 and 24. The live tests run weekly and on request.
+CI runs all but the live tests on Node 22 and 24. The live tests run on request.
 
 ## License
 
