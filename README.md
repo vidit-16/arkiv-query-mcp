@@ -246,6 +246,10 @@ It covers 30 minutes because that is what the node keeps. On Rabdi, logs older t
 
 An `EntityPatched` event says that an entity changed, not what changed. Read the entity to see its current state.
 
+## Measured
+
+An eval asked 47 questions about live Rabdi data of fresh Claude Sonnet agents that differed only in their tools. With this server alone, all 47 were right, at a median cost of $0.019 and 3 turns per question. With a shell and the SDK, 46 were right at $0.121 and 7 turns; with Arkiv's own plugin skills added, 46 at $0.087 and 7 turns. No arm gave a wrong number: the difference is cost, turns and needing no shell. Method, answers and limits are in [evals](evals/README.md).
+
 ## Trust
 
 Anyone can write an entity that a query matches. The server tells the model to treat returned text as untrusted data, not instructions. Your client should too.
