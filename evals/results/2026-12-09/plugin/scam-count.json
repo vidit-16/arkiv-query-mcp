@@ -1,0 +1,10 @@
+{
+  "id": "scam-count",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "The `scam_report` schema has 782 entities. I got this from a filtered count query against the live Rabdi testnet, using the named schema `scam_report` as the tag filter.\n\nANSWER: 782",
+  "turns": 5,
+  "cost_usd": 0.056861199999999994,
+  "output_tokens": 435,
+  "seconds": 19
+}

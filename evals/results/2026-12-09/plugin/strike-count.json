@@ -1,0 +1,10 @@
+{
+  "id": "strike-count",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "The `strike.rounds` schema has 575 entities on the live Rabdi testnet. I got this from a count query filtered on the schema name. The count includes any entities that don't match the columns I declared in the query.\n\nANSWER: 575",
+  "turns": 5,
+  "cost_usd": 0.0551206,
+  "output_tokens": 434,
+  "seconds": 11
+}

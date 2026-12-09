@@ -1,0 +1,10 @@
+{
+  "id": "rental-entity-end",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "The entity's `end` attribute is the string `start_failed`. I read it with `getEntity` on the Rabdi testnet. The entity's JSON `data` payload also has `outcome.end` set to `start_failed`, so the two agree.\n\nANSWER: start_failed",
+  "turns": 3,
+  "cost_usd": 0.0483885,
+  "output_tokens": 372,
+  "seconds": 12
+}

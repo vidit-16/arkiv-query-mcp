@@ -1,0 +1,10 @@
+{
+  "id": "scam-count",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "There are **782** entities tagged `arkiv.schema = 'scam_report'` on the Rabdi testnet, as of block 1699749.\n\nI got that from the node's count for the query, and paging through all the results returned the same 782 rows. All of them have the same attributes: `address`, `arkiv.schema`, `category`, `reason` and `source`.\n\nA schema here is only a name tag, so any account can write entities under it. Of the 782, 771 were created by `0x53ea8b990876e7c3b20bb81aed8d050288da2843`, and the other 11 came from eight other accounts. If you only want the main publisher's reports, the figure is 771. I answered with 782 because your question covers the whole schema.\n\nANSWER: 782",
+  "turns": 5,
+  "cost_usd": 0.0911444,
+  "output_tokens": 1260,
+  "seconds": 27
+}

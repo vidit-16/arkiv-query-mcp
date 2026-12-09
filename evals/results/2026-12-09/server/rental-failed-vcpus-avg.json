@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed-vcpus-avg",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "The average vcpus of `golem.reputation.rental.v1` rentals with `end = start_failed` is **6.06**.\n\nI read all 4,827 matching entities at around block 1,690,600 on the live testnet. Their vcpus sum to 29,258, so the average is 6.0613. Each entity is a distinct rental, and all were written by the same creator (`0x770ed82D9145790c0d3e4Dd1876D08c6eFD08Cd4`), so there are no duplicates or third-party records skewing the figure.\n\nANSWER: 6.06",
+  "turns": 5,
+  "cost_usd": 0.0285319,
+  "output_tokens": 912,
+  "seconds": 23
+}

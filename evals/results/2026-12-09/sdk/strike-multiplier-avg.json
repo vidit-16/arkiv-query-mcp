@@ -1,0 +1,10 @@
+{
+  "id": "strike-multiplier-avg",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "The average multiplier of `box` rounds in `strike.rounds` is **1.672** (unrounded, about 1.671756).\n\n- **Data:** I read all 575 entities tagged `arkiv.schema = \"strike.rounds\"`, which matches the node's own count. Of these, 450 have mode `box` and 125 have mode `binomo`.\n- **Consistency:** every multiplier is a decimal value, and the 450 box rounds have 450 distinct `betId`s, so there are no duplicates. They range from 1.04 to 4.15.\n- **Source:** all 575 were created and are owned by the same address, `0x0F05DF479Fcb23b2281e28813Fb47e57e47d1Bb7`, so no other writer's entities are mixed in.\n\nThis reflects the testnet as read on 2026-12-09. New rounds would change the figure.\n\nANSWER: 1.672",
+  "turns": 6,
+  "cost_usd": 0.17725249999999998,
+  "output_tokens": 1874,
+  "seconds": 46
+}

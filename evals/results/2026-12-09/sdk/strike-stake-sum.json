@@ -1,0 +1,10 @@
+{
+  "id": "strike-stake-sum",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "The total of `stake` across all 575 rounds in `strike.rounds` is 151.1500001, or **151.1500** to 4 decimal places.\n\nI read these from the live testnet by selecting entities tagged `arkiv.schema = \"strike.rounds\"`, paging by key until none were left, and adding the values as exact decimals.\n\n- **Data checks:** all 575 entities have a `dec` stake, a distinct `betId`, and the same creator and owner (`0x0F05DF479Fcb23b2281e28813Fb47e57e47d1Bb7`).\n- **Mixed currencies:** 573 rounds are in USDC and 2 are in EURC. The total adds the raw `stake` numbers with no currency conversion.\n\nANSWER: 151.1500",
+  "turns": 6,
+  "cost_usd": 0.1728555,
+  "output_tokens": 1862,
+  "seconds": 59
+}

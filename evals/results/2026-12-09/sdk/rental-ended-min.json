@@ -1,0 +1,10 @@
+{
+  "id": "rental-ended-min",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "The smallest `ended_at` in `golem.reputation.rental.v1` is **1796577628** (a Unix timestamp in seconds), as of block 1699535 (`0x19eecf`).\n\n- **Scope:** 23,466 entities carry `arkiv.schema = 'golem.reputation.rental.v1'`. All of them store `ended_at` as a `u64`.\n- **Check:** sorting by `ended_at` ascending on the node and paging through every entity to take the minimum gave the same value.\n- **Publisher:** all of these entities were created by `0x770ed82d9145790c0d3e4dd1876d08c6efd08cd4`, so no other account's writes affect the result.\n\nThis reflects the entities live on the testnet now. The minimum could change if older entities expire or new ones are written with earlier values.\n\nANSWER: 1796577628",
+  "turns": 8,
+  "cost_usd": 0.11498069999999999,
+  "output_tokens": 2324,
+  "seconds": 171
+}

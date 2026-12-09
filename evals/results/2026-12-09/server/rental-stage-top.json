@@ -1,0 +1,10 @@
+{
+  "id": "rental-stage-top",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "In `golem.reputation.rental.v1`, the most common `stage` is `started`. I counted all 23,466 matching entities, read at block 1690447:\n\n| stage | count |\n|---|---|\n| started | 8,874 |\n| benchmarked | 8,224 |\n| worked | 6,313 |\n| agreement | 55 |\n\nThese counts cover entities live at that block, so expired or deleted ones are not included.\n\nANSWER: started",
+  "turns": 2,
+  "cost_usd": 0.0107357,
+  "output_tokens": 288,
+  "seconds": 20
+}

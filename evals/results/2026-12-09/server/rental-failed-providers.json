@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed-providers",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "**418 providers** have at least one rental in `golem.reputation.rental.v1` that ended as `start_failed`.\n\nI filtered on `end = start_failed` and counted the distinct `provider` values across all 4,827 matching rentals. The scan was complete, read at block 1690482. All 23,466 entities in the schema come from a single creator, so no third-party writes are mixed into the count.\n\nANSWER: 418",
+  "turns": 4,
+  "cost_usd": 0.022201500000000002,
+  "output_tokens": 631,
+  "seconds": 26
+}

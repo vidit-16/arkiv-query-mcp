@@ -1,0 +1,10 @@
+{
+  "id": "strike-payout-top-wallet",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "The wallet with the highest total payout in `strike.rounds` is `0x8e7C981385Af8c44BFf470C4756386f00F638963`, with 38.43 USDC. The next highest is `0xa01FbfC8aF9e3CF1c93912C5Aa69D38d4b5d1C27`, with 12.815 across USDC and EURC combined.\n\nI read all 575 records at the latest block and summed the `payout` field for each `wallet`:\n\n- All records were created by the same address, so no outside writer's entries are mixed in.\n- No `betId` appears twice.\n- Only two records are in EURC, and the winner is the same whether or not you add them to the USDC totals.\n\nANSWER: 0x8e7C981385Af8c44BFf470C4756386f00F638963",
+  "turns": 9,
+  "cost_usd": 0.11785059999999999,
+  "output_tokens": 2149,
+  "seconds": 57
+}

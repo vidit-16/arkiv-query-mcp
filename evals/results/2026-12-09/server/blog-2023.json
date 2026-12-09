@@ -1,0 +1,10 @@
+{
+  "id": "blog-2023",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "There are 21 `golem_blog_post_v1` entities with `published_at` inside 2023 UTC, as of block 1690818 on the testnet.\n\n- **Range used:** `published_at` from 1672531200000 (2023-01-01 00:00:00.000 UTC) to 1704067199999 (2023-12-31 23:59:59.999 UTC), both inclusive.\n- **Coverage:** all 960 entities in the schema store `published_at` as a `u64`, so none were missed because of a different type.\n- **Source:** all 960 were created by the same address, `0x41Db1c14c8f23774Bc8319da4998b70a7E9B891f`.\n\nANSWER: 21",
+  "turns": 5,
+  "cost_usd": 0.020994399999999996,
+  "output_tokens": 756,
+  "seconds": 21
+}

@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-max",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "I queried every `golem.reputation.rental.v1` entity sorted by `glm_first_hour` descending. A follow-up check confirmed nothing is larger than the top value of 1.23.\n\nThe check was a filter for `glm_first_hour > 1.23`. It returned no entities, so the sort is numeric and the maximum is 1.23. The query was a single call on an indexed decimal column, with no entities skipped.\n\nANSWER: 1.23",
+  "turns": 7,
+  "cost_usd": 0.0971034,
+  "output_tokens": 1099,
+  "seconds": 32
+}

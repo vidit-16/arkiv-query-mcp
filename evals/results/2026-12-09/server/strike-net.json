@@ -1,0 +1,10 @@
+{
+  "id": "strike-net",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "Total payout minus total stake across all 575 `strike.rounds` entities is **-76.2100**, so payouts fell short of stakes.\n\n| Figure | Value |\n|---|---|\n| Total payout | 74.94 |\n| Total stake | 151.1500001 |\n| Difference | -76.2100001 |\n\nThe scan covered every matching entity (read around block 1690721), and all of them come from a single creator, `0x0F05DF479Fcb23b2281e28813Fb47e57e47d1Bb7`.\n\nThe rounds use two currencies: 573 are in USDC and 2 are in EURC. Since you asked for all rounds, I added the amounts together at face value without any exchange-rate conversion.\n\nANSWER: -76.2100",
+  "turns": 6,
+  "cost_usd": 0.0263074,
+  "output_tokens": 832,
+  "seconds": 15
+}

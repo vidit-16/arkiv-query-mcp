@@ -1,0 +1,10 @@
+{
+  "id": "scam-address-absent",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "The address 0x000000000000000000000000000000000000dEaD is not reported in `scam_report`.\n\nI filtered `scam_report` entities on the indexed `address` column for that address. The query returned 0 matches and a count of 0. As a control, I ran the same query with a known reported address (0x252A8Bd2319d8A555b872990601221B3a2053Bce) and it returned 1 match, so the filter works.\n\nANSWER: false",
+  "turns": 9,
+  "cost_usd": 0.0898965,
+  "output_tokens": 1364,
+  "seconds": 40
+}

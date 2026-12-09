@@ -1,0 +1,10 @@
+{
+  "id": "scam-count",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "There are **782** entities in the `scam_report` schema on the Arkiv Rabdi testnet, as of block 1690760. This counts every live entity tagged with that schema, from any creator.\n\nANSWER: 782",
+  "turns": 2,
+  "cost_usd": 0.0086365,
+  "output_tokens": 177,
+  "seconds": 7
+}

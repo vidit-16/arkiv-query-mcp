@@ -1,0 +1,10 @@
+{
+  "id": "rental-provider-planned",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "That provider has no rentals that ended as planned. I read all 175 of its records in `golem.reputation.rental.v1` on the live testnet, and none has `end = planned`. That is the value the dataset uses for a normal finish, with the detail `rental_period_end` or `no_more_work`.\n\n| `end` | Detail | Rentals |\n|---|---|---|\n| `provider_ended` | `execution_failed` | 171 |\n| `requestor_fault` | `yagna_http` | 1 |\n| `requestor_fault` | `store` | 1 |\n| `unresponsive` | `observation_deadline` | 1 |\n| `start_failed` | `store_invalid` | 1 |\n\nAcross the whole schema (23,466 records, all from the same creator address), 4,133 rentals ended as `planned`, so the value is in regular use. The count covers records that are live on the chain now; any that had already expired wouldn't appear.\n\nANSWER: 0",
+  "turns": 9,
+  "cost_usd": 0.17807150000000002,
+  "output_tokens": 2484,
+  "seconds": 223
+}

@@ -1,0 +1,10 @@
+{
+  "id": "chain-id",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "The connected Arkiv chain is Rabdi, and `chain_status` reports its chain id as 7794095.\n\nANSWER: 7794095",
+  "turns": 2,
+  "cost_usd": 0.0080532,
+  "output_tokens": 87,
+  "seconds": 16
+}

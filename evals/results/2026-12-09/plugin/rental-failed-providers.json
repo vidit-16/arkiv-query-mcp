@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed-providers",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "418 different providers have at least one rental that ended as `start_failed` in `golem.reputation.rental.v1`.\n\nI counted 4,827 entities with `end = start_failed`, then read all of them and took the distinct `provider` values. The count came out the same, 418, when I lowercased the addresses first, so letter case isn't inflating it.\n\nANSWER: 418",
+  "turns": 8,
+  "cost_usd": 0.117312,
+  "output_tokens": 1553,
+  "seconds": 113
+}

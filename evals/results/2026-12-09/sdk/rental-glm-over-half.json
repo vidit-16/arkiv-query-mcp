@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-over-half",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "**160 rentals** in `golem.reputation.rental.v1` have `glm_first_hour` greater than 0.5.\n\nI read all 23,466 entities tagged with that schema, paging by key, and compared the values in JavaScript. The number read matched the server's total, which was the same after the scan.\n\n- **Data:** every entity has `glm_first_hour` stored as a decimal, ranging from 0.004 to 1.23. None is exactly 0.5, and all the entities come from a single creator address.\n- **Server-side filter:** don't use it for this field. It returned 0 for every comparison I tried (`>`, `>=`, `<`, `<=`), including ones that stored values clearly satisfy. The likely reason is that `glm_first_hour` is stored without an index, though I didn't confirm that.\n\nANSWER: 160",
+  "turns": 9,
+  "cost_usd": 0.14938780000000002,
+  "output_tokens": 3054,
+  "seconds": 406
+}

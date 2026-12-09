@@ -1,0 +1,10 @@
+{
+  "id": "rental-vcpus-32",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "There are **2,685** rentals in `golem.reputation.rental.v1` with `vcpus` of 32 or more.\n\n`vcpus` isn't filterable on chain, so I grouped all 23,466 entities in the schema by `vcpus` (a complete scan, at block 1690612) and added up the groups at 32 and above. Of those, 2,354 have exactly 32 and 331 have more.\n\nANSWER: 2685",
+  "turns": 3,
+  "cost_usd": 0.0235307,
+  "output_tokens": 575,
+  "seconds": 24
+}

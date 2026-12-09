@@ -1,0 +1,10 @@
+{
+  "id": "strike-wallets",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "9 different wallets appear in the `wallet` attribute of the 575 `strike.rounds` entities. I read every entity with keyset pagination, and none was missing a wallet. I lowercased the addresses before counting, so differences in capitalisation don't inflate the number.\n\nOne of the nine is `0x1111111111111111111111111111111111111111`, which looks like a placeholder or test address. If you want to exclude it, the count is 8.\n\nAll 575 entities were created by a single account, so I counted the `wallet` attribute rather than the creator.\n\nANSWER: 9",
+  "turns": 8,
+  "cost_usd": 0.0841677,
+  "output_tokens": 1317,
+  "seconds": 35
+}

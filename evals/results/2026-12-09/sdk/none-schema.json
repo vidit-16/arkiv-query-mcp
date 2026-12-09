@@ -1,0 +1,10 @@
+{
+  "id": "none-schema",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "There are no entities in the schema `does.not.exist.v9`: the count is 0 on the live Rabdi testnet.\n\nI counted entities whose `arkiv.schema` attribute, which is how the SDK tags an entity with its schema name, equals `does.not.exist.v9`. A row fetch with the same filter, read at block 1699821, also returned nothing.\n\nAs a check that the filter works, I ran it on an existing tag (`postgres-to-entity-rabdi-v1/p2e_rabdi_demo_tasks`), and it matched 1 entity.\n\nThis covers entities that exist now, not any that have since expired or been deleted.\n\nANSWER: 0",
+  "turns": 4,
+  "cost_usd": 0.0739153,
+  "output_tokens": 1053,
+  "seconds": 18
+}

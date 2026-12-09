@@ -1,0 +1,10 @@
+{
+  "id": "strike-multiplier-avg",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "Averaging the `multiplier` of every `strike.rounds` entity whose `mode` is `box` gives 1.672. I read all 575 entities on the live Rabdi testnet; 450 are `box` and the other 125 are `binomo`. No entities were skipped for schema mismatch, and `box` appears in only one spelling.\n\nThe unrounded mean is 1.6717555…, which rounds to 1.672.\n\nANSWER: 1.672",
+  "turns": 6,
+  "cost_usd": 0.07937059999999999,
+  "output_tokens": 1338,
+  "seconds": 36
+}

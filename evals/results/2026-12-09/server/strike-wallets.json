@@ -1,0 +1,10 @@
+{
+  "id": "strike-wallets",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "**9 different wallet addresses** appear in `strike.rounds`. I grouped all 575 live rounds by the `wallet` attribute, and the scan was complete. All of them were written by a single creator address.\n\n- **Possible placeholder:** one of the nine is `0x1111111111111111111111111111111111111111` (7 rounds), which looks like a test address. Without it, the count would be 8.\n- **Creator as player:** the creator, `0x0F05DF479Fcb23b2281e28813Fb47e57e47d1Bb7`, also appears as a player (5 rounds). I counted it.\n- **Scope:** this covers only entities live at about block 1690735. Any expired or deleted rounds aren't included.\n\nANSWER: 9",
+  "turns": 5,
+  "cost_usd": 0.0232478,
+  "output_tokens": 686,
+  "seconds": 19
+}

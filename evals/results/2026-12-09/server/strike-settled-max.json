@@ -1,0 +1,10 @@
+{
+  "id": "strike-settled-max",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "The largest `settledAt` in `strike.rounds` is 1794210875785. I got it by sorting the schema's entities (575 at block 1690756) on `settledAt` in descending order and reading the top row at block 1690757. The value looks like a Unix timestamp in milliseconds. The three newest rows all share one creator and owner address.\n\nANSWER: 1794210875785",
+  "turns": 3,
+  "cost_usd": 0.018212,
+  "output_tokens": 413,
+  "seconds": 10
+}

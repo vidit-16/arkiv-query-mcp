@@ -1,0 +1,10 @@
+{
+  "id": "strike-wins",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "123 rounds in `strike.rounds` have `outcome` equal to `win`.\n\nI counted them on the live Rabdi testnet with a filtered query: `outcome` equals the string `win`, using the SDK's `withCount()`. The schema has 575 rounds in total.\n\nI defined `outcome` as an indexed string column. I did not inspect the schema as actually written on chain. The query ran without error, but any round that stores `outcome` as a different type would not match `win` and would not be in the 123.\n\nANSWER: 123",
+  "turns": 4,
+  "cost_usd": 0.0567707,
+  "output_tokens": 674,
+  "seconds": 13
+}

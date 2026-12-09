@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed-vcpus-avg",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "Rentals in `golem.reputation.rental.v1` that ended as `start_failed` average about 6.06 vcpus. I counted them by filtering on the `end` attribute (the rental's outcome).\n\n- **Matches:** 4,827 rentals have `end = start_failed`. The query's total count matched the rows I fetched, there were no duplicate keys, and none were skipped for schema mismatch.\n- **Calculation:** I averaged the `vcpus` attribute across all 4,827 rows. The exact mean is 6.0613…, which rounds to 6.06.\n\nANSWER: 6.06",
+  "turns": 8,
+  "cost_usd": 0.0945409,
+  "output_tokens": 1721,
+  "seconds": 63
+}

@@ -1,0 +1,10 @@
+{
+  "id": "rental-stage-top",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "I'm tallying `stage` client-side, since filtering on it returns 0. A full scan of all 23,466 entities is done and \"started\" leads; I'm writing up the result.\n\n`started` is the most common `stage` in `golem.reputation.rental.v1`.\n\nI read all 23,466 entities tagged with that schema, paging by key, and counted `stage` in my own code. The number of distinct keys read matched the node's total count for the schema.\n\n| stage | entities |\n|---|---|\n| **started** | **8,874** |\n| benchmarked | 8,224 |\n| worked | 6,313 |\n| agreement | 55 |\n\n- **Why not count on the server:** filtering on `stage` returned 0 for the values I tried, even though the entities carry them, so the attribute appears not to be indexed.\n- **Who wrote them:** all of these entities come from a single creator, `0x770ed82D9145790c0d3e4Dd1876D08c6eFD08Cd4`.\n- **Timing:** this reflects the testnet when I scanned it on 2026-12-09, and the counts can change as entities are added or expire.\n\nANSWER: started",
+  "turns": 6,
+  "cost_usd": 0.1676973,
+  "output_tokens": 2591,
+  "seconds": 222
+}

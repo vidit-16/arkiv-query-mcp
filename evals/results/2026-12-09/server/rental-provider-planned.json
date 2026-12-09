@@ -1,0 +1,10 @@
+{
+  "id": "rental-provider-planned",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "None of this provider's rentals ended as planned. The schema records the outcome in the `end` attribute, and `planned` is one of its values, used by 4,133 of the 23,466 records.\n\nI counted all 175 records for `0x795912406a437d8e7bd8027f36c2b1be7ab839db` (read around block 1690520):\n\n| `end` | Rentals |\n|---|---|\n| `provider_ended` | 171 |\n| `requestor_fault` | 2 |\n| `start_failed` | 1 |\n| `unresponsive` | 1 |\n| `planned` | **0** |\n\nAll 175 were written by the same creator, `0x770ed82D9145790c0d3e4Dd1876D08c6eFD08Cd4`. The count covers only records that are currently live on the chain, not any that have expired or been deleted.\n\nANSWER: 0",
+  "turns": 7,
+  "cost_usd": 0.0797544,
+  "output_tokens": 1467,
+  "seconds": 31
+}

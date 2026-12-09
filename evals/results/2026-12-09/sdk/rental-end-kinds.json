@@ -1,0 +1,10 @@
+{
+  "id": "rental-end-kinds",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "The `end` attribute takes **8** different values across the `golem.reputation.rental.v1` records, as read at block 1,692,323.\n\n| `end` value | Records |\n|---|---|\n| `requestor_fault` | 7,411 |\n| `start_failed` | 4,827 |\n| `planned` | 4,133 |\n| `price_rejected` | 3,454 |\n| `provider_ended` | 1,831 |\n| `unresponsive` | 1,412 |\n| `operator_stop` | 263 |\n| `unknown` | 135 |\n\nThe counts add up to 23,466, which is every record under that schema. All of them have `end` stored as a string, so no value is missing from the list. `unknown` is a literal value stored in the data, and I counted it as one of the eight.\n\nI counted records by their `arkiv.schema` tag and did not filter by who created them.\n\nANSWER: 8",
+  "turns": 7,
+  "cost_usd": 0.10634110000000001,
+  "output_tokens": 2630,
+  "seconds": 91
+}

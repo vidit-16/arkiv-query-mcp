@@ -1,0 +1,10 @@
+{
+  "id": "strike-settled-max",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "The largest `settledAt` in `strike.rounds` is **1794210875785** (a `u64`, which looks like a Unix timestamp in milliseconds).\n\nI read this as the entities tagged `arkiv.schema = 'strike.rounds'`, as of about block 1699751 on Rabdi:\n\n- I paged through all 575 matching entities, which matches the node's count. All have a `u64` `settledAt` and the same creator, `0x0F05DF479Fcb23b2281e28813Fb47e57e47d1Bb7`.\n- A separate server-side query sorted by `settledAt` descending returned the same top value.\n\nANSWER: 1794210875785",
+  "turns": 8,
+  "cost_usd": 0.2234573,
+  "output_tokens": 2003,
+  "seconds": 39
+}

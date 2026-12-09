@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-avg",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "The average `glm_first_hour` is **0.1162** GLM, taken over all 23,466 entities tagged `golem.reputation.rental.v1`. Every one of them has the attribute.\n\n- **Coverage:** I paged through the entities by key and got 23,466 rows, which matches the node's count. The count was still 23,466 afterwards, at block 1699320.\n- **Data quality:** All rows come from a single creator and no rental ID is repeated. Each attribute value also matches `price.first_hour_glm` in that entity's stored data.\n- **Unrounded value:** The mean is 0.116240848…\n\nThe testnet is live, so the figure can change as rentals are added or expire.\n\nANSWER: 0.1162",
+  "turns": 7,
+  "cost_usd": 0.13270469999999998,
+  "output_tokens": 2559,
+  "seconds": 244
+}

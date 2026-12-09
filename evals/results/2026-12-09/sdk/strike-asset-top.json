@@ -1,0 +1,10 @@
+{
+  "id": "strike-asset-top",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "I've read all 575 `strike.rounds` entities and counted them by asset; BTC leads, and I'm writing up the result now.\n\nBTC has the most rounds in `strike.rounds`, with 523 of 575. The next highest are SOL with 28, BNB with 10 and ETH with 5.\n\nI paged through every entity tagged `arkiv.schema = \"strike.rounds\"` on the live testnet. All 575 had distinct keys and `betId`s, and all came from the same creator, `0x0F05DF479Fcb23b2281e28813Fb47e57e47d1Bb7`.\n\nANSWER: BTC",
+  "turns": 6,
+  "cost_usd": 0.100046,
+  "output_tokens": 1606,
+  "seconds": 49
+}

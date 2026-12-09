@@ -1,0 +1,10 @@
+{
+  "id": "blog-latest-slug",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "The entity in `golem_blog_post_v1` with the largest `published_at` (1795522958000) has the slug below. I got this by querying the live Rabdi testnet with `published_at` sorted descending. The query skipped no entities.\n\nANSWER: ethereum-economic-zone-eez-ecosystem-project-arkiv",
+  "turns": 4,
+  "cost_usd": 0.0567333,
+  "output_tokens": 494,
+  "seconds": 16
+}

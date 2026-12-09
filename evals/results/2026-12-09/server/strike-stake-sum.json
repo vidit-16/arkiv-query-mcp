@@ -1,0 +1,10 @@
+{
+  "id": "strike-stake-sum",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "The total `stake` across all 575 rounds in `strike.rounds` is **151.1500001**, which rounds to **151.1500**. I read this at block 1690714, and the scan covered every matching entity. All of them come from a single creator, `0x0F05DF479Fcb23b2281e28813Fb47e57e47d1Bb7`.\n\nThe total adds two currencies at face value: 573 rounds are in USDC and 2 are in EURC. I did no conversion, since you asked for all rounds.\n\nANSWER: 151.1500",
+  "turns": 4,
+  "cost_usd": 0.020367200000000002,
+  "output_tokens": 574,
+  "seconds": 16
+}

@@ -1,0 +1,10 @@
+{
+  "id": "rental-ended-range",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "There are 2349 rentals in `golem.reputation.rental.v1` with `ended_at` from 1796677444 to 1796682029 inclusive. I got this from a live count query on the Rabdi testnet. I ran it two ways, with `between` and with `gte` plus `lte`, and both returned 2349.\n\nANSWER: 2349",
+  "turns": 7,
+  "cost_usd": 0.0807303,
+  "output_tokens": 1097,
+  "seconds": 22
+}

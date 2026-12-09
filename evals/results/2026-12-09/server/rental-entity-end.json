@@ -1,0 +1,10 @@
+{
+  "id": "rental-entity-end",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "The entity's `end` attribute is the string `start_failed`. I read it directly from the live entity, which uses the schema `golem.reputation.rental.v1`. The `outcome.end` field inside its `data` payload has the same value.\n\nANSWER: start_failed",
+  "turns": 2,
+  "cost_usd": 0.014186500000000001,
+  "output_tokens": 184,
+  "seconds": 9
+}

@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-over-half",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "In `golem.reputation.rental.v1`, 160 rentals have `glm_first_hour` greater than 0.5.\n\n`glm_first_hour` is a decimal column that isn't indexed, so the chain can't filter on it. I read all 23,466 entities in the schema, using keyset pagination over 235 pages, and compared the value in code. Every entity had the field as a decimal. None was exactly 0.5.\n\nThis reads current state across many requests, so it isn't an atomic snapshot. Entities added or removed during the scan could shift the count slightly.\n\nANSWER: 160",
+  "turns": 10,
+  "cost_usd": 0.10634980000000001,
+  "output_tokens": 2121,
+  "seconds": 235
+}

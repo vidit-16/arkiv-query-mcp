@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed-vcpus-avg",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "The average `vcpus` of rentals that ended as `start_failed` is **6.06**.\n\nI read all 23,466 `golem.reputation.rental.v1` entities from the Rabdi testnet and filtered on `end = \"start_failed\"`:\n\n- **Matching rentals:** 4,827, each with a distinct `rental` ID and a `vcpus` value.\n- **Total vCPUs:** 29,258, so the average is 29,258 / 4,827 = 6.0613.\n- **Writer:** all the entities were created and are owned by one address, `0x770ed82D9145790c0d3e4Dd1876D08c6eFD08Cd4`, so no other writer's records are mixed in.\n\nThis is a snapshot of the data on 2026-12-09. The figure can change as rentals are added or expire.\n\nANSWER: 6.06",
+  "turns": 9,
+  "cost_usd": 0.1181621,
+  "output_tokens": 2124,
+  "seconds": 256
+}

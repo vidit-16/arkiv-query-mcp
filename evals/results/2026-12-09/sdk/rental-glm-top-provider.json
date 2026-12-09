@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-top-provider",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "I've summed all 23,466 rental records, which all come from a single creator with no duplicate rental IDs. I'm now writing up the result.\n\nThe provider with the highest total `glm_first_hour` is `0x795912406a437d8e7bd8027f36c2b1be7ab839db`, with 36.4. The next highest is `0xdf3c24586bf8b8c2d4243edae4c127d77e3e5fe1`, with 33.072.\n\nI selected records by `arkiv.schema = golem.reputation.rental.v1`, read every page from the live testnet, and added the decimal values exactly. The number of rows read matched the count query. The data is live, so later writes could change the totals.\n\nANSWER: 0x795912406a437d8e7bd8027f36c2b1be7ab839db",
+  "turns": 6,
+  "cost_usd": 0.1198323,
+  "output_tokens": 2024,
+  "seconds": 264
+}

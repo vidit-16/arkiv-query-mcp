@@ -1,0 +1,10 @@
+{
+  "id": "rental-end-top",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "In `golem.reputation.rental.v1`, the most common value of `end` is **`requestor_fault`**, with 7,411 of 23,466 entities (about 32%). The next most common is `start_failed`, with 4,827.\n\nThe scan covered every matching entity, as of block 1690436 on the Arkiv Rabdi testnet.\n\nANSWER: requestor_fault",
+  "turns": 2,
+  "cost_usd": 0.010809599999999999,
+  "output_tokens": 241,
+  "seconds": 20
+}

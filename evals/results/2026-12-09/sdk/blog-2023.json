@@ -1,0 +1,10 @@
+{
+  "id": "blog-2023",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "There are **21** entities in `golem_blog_post_v1` with `published_at` in 2023 UTC, meaning from 2023-01-01 00:00 up to but not including 2024-01-01 00:00.\n\nI checked this two ways on the live Rabdi testnet, and both gave 21:\n- **Server-side count:** I filtered on the schema tag `arkiv.schema = 'golem_blog_post_v1'` and the `published_at` range.\n- **Full scan:** I read all 960 tagged entities and filtered them locally. Every one stores `published_at` as a `u64`, so the range filter doesn't miss any through a type mismatch.\n\nAll 960 entities come from the same creator, `0x41Db1c14c8f23774Bc8319da4998b70a7E9B891f`, so no other account's writes are mixed into the count.\n\nANSWER: 21",
+  "turns": 8,
+  "cost_usd": 0.2014198,
+  "output_tokens": 2209,
+  "seconds": 43
+}

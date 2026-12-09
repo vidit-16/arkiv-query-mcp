@@ -1,0 +1,10 @@
+{
+  "id": "blog-2023",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "In `golem_blog_post_v1`, 21 entities have `published_at` in 2023 UTC, out of 960 entities in the schema.\n\nI counted entities with a typed range query on the indexed `u64` column `published_at`. The range was 1672531200000 (2023-01-01T00:00:00Z) to 1704067199999 (2023-12-31T23:59:59.999Z), inclusive. I did not separately test the boundary values, so this assumes `between` includes both ends.\n\nANSWER: 21",
+  "turns": 4,
+  "cost_usd": 0.0589709,
+  "output_tokens": 742,
+  "seconds": 14
+}

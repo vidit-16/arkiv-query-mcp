@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-max",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "The largest `glm_first_hour` in `golem.reputation.rental.v1` is **1.23**.\n\nI read all 23,466 entities tagged with that schema on Rabdi, which matches the node's own count. Every one has `glm_first_hour` stored as a decimal, and all were created by the same address, `0x770ed82D9145790c0d3e4Dd1876D08c6eFD08Cd4`. This reflects the chain at the time of reading, around block 1,699,276 or later, so newer writes could change it.\n\nANSWER: 1.23",
+  "turns": 7,
+  "cost_usd": 0.10559170000000001,
+  "output_tokens": 1932,
+  "seconds": 259
+}

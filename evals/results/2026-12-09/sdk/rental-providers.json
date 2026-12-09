@@ -1,0 +1,10 @@
+{
+  "id": "rental-providers",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "There are **1028 different providers** in `golem.reputation.rental.v1` on the live Rabdi testnet.\n\nI read all 23,466 entities whose `arkiv.schema` is `golem.reputation.rental.v1`, paging by entity key, and counted the distinct values of the `provider` attribute.\n\n- **Completeness:** the number of entities I read matches the node's own count, with no duplicates.\n- **Data quality:** every entity has a `provider`, and all values are well-formed lowercase addresses.\n- **Source:** a single address, `0x770ed82D9145790c0d3e4Dd1876D08c6eFD08Cd4`, created all of them, so no other writer's entries are mixed in.\n\nThe figure reflects the chain at the time of the query (2026-12-09), and it can change as entities are added or expire.\n\nANSWER: 1028",
+  "turns": 5,
+  "cost_usd": 0.11013890000000001,
+  "output_tokens": 1629,
+  "seconds": 217
+}

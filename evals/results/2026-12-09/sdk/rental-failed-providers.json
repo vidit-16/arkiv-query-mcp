@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed-providers",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "**418 different providers** have at least one rental in `golem.reputation.rental.v1` that ended as `start_failed`.\n\nI read all 23,466 entities tagged with that schema from the live Rabdi testnet (around block 1,699,084). The `end` attribute is `start_failed` on 4,827 of them, which matches the node's own count for that filter. Every one has a `provider` address, and there are 418 distinct addresses, ignoring letter case.\n\nAll 23,466 entities were created and are owned by the same address, `0x770ed82D9145790c0d3e4Dd1876D08c6eFD08Cd4`, so no other writer's entries are mixed into the count. The figure reflects what is on the chain now and can change as rentals are added or expire.\n\nANSWER: 418",
+  "turns": 9,
+  "cost_usd": 0.11836589999999998,
+  "output_tokens": 2256,
+  "seconds": 225
+}

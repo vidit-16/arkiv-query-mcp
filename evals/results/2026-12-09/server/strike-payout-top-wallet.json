@@ -1,0 +1,10 @@
+{
+  "id": "strike-payout-top-wallet",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "The wallet with the highest total payout in `strike.rounds` is `0x8e7C981385Af8c44BFf470C4756386f00F638963`, with 38.43 across 57 rounds. The next highest is `0xa01FbfC8aF9e3CF1c93912C5Aa69D38d4b5d1C27`, with 12.815.\n\nThis comes from a complete scan of all 575 matching entities at around block 1690743, all written by the same creator. The totals add payouts across both currencies (573 rounds in USDC, 2 in EURC). The 2 EURC rounds can't change the leader, since no single payout exceeds 5.35 and the lead is about 25.6.\n\nANSWER: 0x8e7C981385Af8c44BFf470C4756386f00F638963",
+  "turns": 6,
+  "cost_usd": 0.026299799999999998,
+  "output_tokens": 811,
+  "seconds": 16
+}

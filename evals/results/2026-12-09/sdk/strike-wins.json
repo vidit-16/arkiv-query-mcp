@@ -1,0 +1,10 @@
+{
+  "id": "strike-wins",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "In `strike.rounds`, **123 rounds** have an outcome of `win`.\n\nI read this from the live Rabdi testnet, filtering on `arkiv.schema = 'strike.rounds'`:\n\n- **Total rounds:** there are 575, made up of 123 `win`, 435 `loss` and 17 `tie`.\n- **Cross-check:** a separate count query for `outcome = 'win'` also returned 123.\n- **Data quality:** all 575 records have the same creator and owner, and no `betId` appears twice.\n\nThis covers the entities live on the chain when I queried it, so the number can change as rounds are added or expire.\n\nANSWER: 123",
+  "turns": 7,
+  "cost_usd": 0.164167,
+  "output_tokens": 1600,
+  "seconds": 70
+}

@@ -1,0 +1,10 @@
+{
+  "id": "scam-address-category",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "The `scam_report` entity for `0x000000000000Be0aB658f92dddAc29d6dF19a3Be` has category `exploit`. I found it by filtering the live Rabdi testnet on the `address` column. The query returned exactly one matching entity.\n\nIts other attributes are source `list` and a reason that decodes to \"Exactly Protocol Exploiter 4 (eth-labels: exploit)\".\n\nANSWER: exploit",
+  "turns": 6,
+  "cost_usd": 0.07007549999999999,
+  "output_tokens": 928,
+  "seconds": 24
+}

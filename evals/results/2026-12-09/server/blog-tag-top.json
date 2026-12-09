@@ -1,0 +1,10 @@
+{
+  "id": "blog-tag-top",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "`blockchain` is the most common `primary_tag` in `golem_blog_post_v1`, with 342 of the 960 matching entities. The scan covered all of them, as of block 1690795.\n\nThe next largest groups are the empty string (200 entities with a blank tag) and `community` (191).\n\nANSWER: blockchain",
+  "turns": 2,
+  "cost_usd": 0.0119655,
+  "output_tokens": 237,
+  "seconds": 13
+}

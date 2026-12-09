@@ -1,0 +1,10 @@
+{
+  "id": "strike-up-wins",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "In `strike.rounds`, **78** rounds have direction `UP` and outcome `win`, as of block 1690707 on the testnet.\n\nAll 575 `strike.rounds` entities were created by the same address (`0x0F05DF479Fcb23b2281e28813Fb47e57e47d1Bb7`), so no other creator's entries are mixed into the count. The count covers live entities only, so any that were deleted or have expired aren't included.\n\nANSWER: 78",
+  "turns": 6,
+  "cost_usd": 0.0226232,
+  "output_tokens": 681,
+  "seconds": 16
+}

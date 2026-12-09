@@ -1,0 +1,10 @@
+{
+  "id": "strike-up-wins",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "There are 78 rounds in `strike.rounds` with direction `UP` and outcome `win`. I got this from a count query on the live Rabdi testnet. The query filtered on both indexed columns, `direction = \"UP\"` and `outcome = \"win\"`.\n\nThe counts I saw were 575 rounds in total, 313 with direction `UP` and 123 with outcome `win`. The count is as of the block when I queried, so new rounds could change it.\n\nANSWER: 78",
+  "turns": 8,
+  "cost_usd": 0.0837273,
+  "output_tokens": 1215,
+  "seconds": 24
+}

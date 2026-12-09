@@ -1,0 +1,10 @@
+{
+  "id": "strike-settled-max",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "The largest `settledAt` in `strike.rounds` is 1794210875785. I got it by sorting all 575 entities in that schema by `settledAt` descending and reading the top row. The query skipped no entities, so none were left out for a type mismatch.\n\nThe next four values down were 1794210808785, 1794210767785, 1794210750785 and 1794210729785.\n\nANSWER: 1794210875785",
+  "turns": 8,
+  "cost_usd": 0.07679330000000001,
+  "output_tokens": 1169,
+  "seconds": 40
+}

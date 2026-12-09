@@ -1,0 +1,10 @@
+{
+  "id": "rental-count",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "The `golem.reputation.rental.v1` schema has 23,466 entities on the Arkiv Rabdi testnet, counted at block 1,690,376. This is a count of live entities, so deleted or expired ones aren't included, and the number may change in later blocks.\n\nANSWER: 23466",
+  "turns": 2,
+  "cost_usd": 0.0088694,
+  "output_tokens": 193,
+  "seconds": 12
+}

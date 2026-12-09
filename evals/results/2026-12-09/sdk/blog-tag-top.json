@@ -1,0 +1,10 @@
+{
+  "id": "blog-tag-top",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "In `golem_blog_post_v1`, the most common `primary_tag` is **`blockchain`, with 342 of 960 entities**.\n\nI read all 960 entities tagged with that schema name from the Rabdi testnet, paging by key, and tallied their `primary_tag` values. All 960 came from the same creator address.\n\nThe next most common values were:\n\n| `primary_tag` | Entities |\n|---|---|\n| empty string (no tag) | 200 |\n| `community` | 191 |\n| `decentralization` | 78 |\n| `golem-project` | 57 |\n\nANSWER: blockchain",
+  "turns": 5,
+  "cost_usd": 0.0921362,
+  "output_tokens": 1627,
+  "seconds": 39
+}

@@ -1,0 +1,10 @@
+{
+  "id": "blog-posts",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "I was cross-checking the count by paging through the schema's entities, and that check has finished.\n\n`golem_blog_post_v1` has **958** entities with `kind` equal to `post`. I read it as the `arkiv.schema` value and queried the live Rabdi testnet.\n\n- A filtered count returned 958.\n- Paging through all 960 entities in the schema (960 unique keys) gave 958 with `kind = post` and 2 with `kind = page`.\n\nANSWER: 958",
+  "turns": 7,
+  "cost_usd": 0.1259202,
+  "output_tokens": 1471,
+  "seconds": 40
+}

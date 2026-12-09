@@ -1,0 +1,10 @@
+{
+  "id": "strike-count",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "The `strike.rounds` schema has **575 entities** on the live Rabdi testnet.\n\nA schema here is the `arkiv.schema` attribute that the SDK writes on each entity, so I counted entities matching `arkiv.schema = str('strike.rounds')`.\n\n- **Count:** the node's count query returned 575, first read at block `0x19ef4a` (1,699,658).\n- **Cross-check:** paging through all the matches gave 575 unique entity keys, and a second count afterwards was still 575.\n- **Creator:** all 575 were created by `0x0f05df479fcb23b2281e28813fb47e57e47d1bb7`, so no other account's entities are mixed into the total.\n\nThis is a snapshot from 2026-12-09, and the number can change as entities are created or expire. I wrote a small script, `count.mjs`, in the working folder to run these checks.\n\nANSWER: 575",
+  "turns": 5,
+  "cost_usd": 0.08393729999999999,
+  "output_tokens": 1298,
+  "seconds": 38
+}

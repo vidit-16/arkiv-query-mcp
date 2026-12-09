@@ -1,0 +1,10 @@
+{
+  "id": "rental-provider-planned",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "Provider 0x795912406a437d8e7bd8027f36c2b1be7ab839db has 175 rentals in `golem.reputation.rental.v1`, and none of them ended as planned.\n\nThe `end` attribute is indexed. Across the whole schema its values are `price_rejected`, `start_failed`, `requestor_fault`, `provider_ended`, `unresponsive`, `unknown` and `planned`.\n\nFor this provider, the 175 rentals break down by `end` as follows:\n\n| `end` value | Rentals |\n|---|---|\n| `provider_ended` | 171 |\n| `requestor_fault` | 2 |\n| `start_failed` | 1 |\n| `unresponsive` | 1 |\n\nA direct filtered count of `end = \"planned\"` for this provider also returned 0.\n\nI matched the provider address in lowercase, which is how it is stored. An uppercase variant matched nothing, so no rentals are hiding under a different casing.\n\nANSWER: 0",
+  "turns": 9,
+  "cost_usd": 0.1324563,
+  "output_tokens": 2495,
+  "seconds": 59
+}

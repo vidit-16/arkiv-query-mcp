@@ -1,0 +1,10 @@
+{
+  "id": "strike-up-wins",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "There are **78** rounds in `strike.rounds` with direction `UP` and outcome `win`, as of block 1699696 on the Rabdi testnet.\n\n- **Cross-check:** the node's filtered count and a full read of all 575 `strike.rounds` entities both gave 78.\n- **Writers:** all 575 entities were created by one address, `0x0F05DF479Fcb23b2281e28813Fb47e57e47d1Bb7`, so no other writer's entities are mixed into the count.\n- **Duplicates:** no `betId` appears twice.\n- **Modes:** the 78 include both game modes, 45 `box` and 33 `binomo`.\n\nI took `strike.rounds` to mean entities whose `arkiv.schema` attribute is `strike.rounds`, which is how the SDK tags a named schema.\n\nANSWER: 78",
+  "turns": 9,
+  "cost_usd": 0.10770729999999999,
+  "output_tokens": 2090,
+  "seconds": 76
+}

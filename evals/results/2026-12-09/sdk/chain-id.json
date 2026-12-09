@@ -1,0 +1,10 @@
+{
+  "id": "chain-id",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "The connected Arkiv Rabdi testnet reports chain id 7794095. I got this from a live `getChainId()` call to the node, and it matches the id in the client's chain configuration.\n\nANSWER: 7794095",
+  "turns": 2,
+  "cost_usd": 0.0169448,
+  "output_tokens": 192,
+  "seconds": 8
+}

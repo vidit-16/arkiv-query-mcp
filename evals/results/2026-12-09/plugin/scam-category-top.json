@@ -1,0 +1,10 @@
+{
+  "id": "scam-category-top",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "\"exploit\" is the most common category in `scam_report`. I paged through all 782 entities, with none skipped for schema mismatch, and counted the `category` values:\n\n| category | count |\n|---|---|\n| exploit | 334 |\n| phishing | 309 |\n| sanctioned | 128 |\n| scam | 11 |\n\nANSWER: exploit",
+  "turns": 7,
+  "cost_usd": 0.0758035,
+  "output_tokens": 1149,
+  "seconds": 42
+}

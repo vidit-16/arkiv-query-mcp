@@ -1,0 +1,10 @@
+{
+  "id": "strike-wallets",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "**9 different wallets** appear in `strike.rounds`, counting the distinct values of the `wallet` attribute.\n\n- **Coverage:** I read all 575 matching records, which matches the node's own count, as of about block 1,699,721.\n- **Why the `wallet` attribute:** one address, `0x0F05…1Bb7`, created and owns every record. Counting owners or creators would give 1, which is evidently the app writing on players' behalf.\n- **Possible test wallet:** `0x1111111111111111111111111111111111111111` has 7 rounds, all created in the same block. It looks like test data. I included it because it's recorded as a player, but without it the count is 8.\n- **Activity is uneven:** one wallet accounts for 416 of the 575 rounds.\n- **Limit:** this covers records that are live now. Any that had expired or been deleted wouldn't show up in the query.\n\nANSWER: 9",
+  "turns": 7,
+  "cost_usd": 0.19233429999999999,
+  "output_tokens": 2187,
+  "seconds": 66
+}

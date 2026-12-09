@@ -1,0 +1,10 @@
+{
+  "id": "blog-authors",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "There are 9 different `primary_author` values in `golem_blog_post_v1`. The scan read all 960 matching entities, as of block 1690800.\n\n| primary_author | posts |\n|---|---|\n| golem | 643 |\n| mattias | 136 |\n| stanislaw | 80 |\n| mp | 48 |\n| costanza | 33 |\n| nicolas | 11 |\n| phillip | 5 |\n| lee | 3 |\n| alexey | 1 |\n\nANSWER: 9",
+  "turns": 2,
+  "cost_usd": 0.0119194,
+  "output_tokens": 338,
+  "seconds": 11
+}

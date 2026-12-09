@@ -1,0 +1,10 @@
+{
+  "id": "rental-providers",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "There are 1028 different providers in `golem.reputation.rental.v1`.\n\nI paged through all 23,466 entities with that schema tag and collected the `provider` attribute from each one. Every entity had a `provider` value. The count is 1028 whether or not I lower-case the addresses, so letter case doesn't split any provider in two.\n\nANSWER: 1028",
+  "turns": 10,
+  "cost_usd": 0.1416338,
+  "output_tokens": 1783,
+  "seconds": 208
+}

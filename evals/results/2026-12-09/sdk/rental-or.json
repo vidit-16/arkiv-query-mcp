@@ -1,0 +1,10 @@
+{
+  "id": "rental-or",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "In `golem.reputation.rental.v1`, **1,675 rentals** ended as either `unresponsive` or `operator_stop`, as of block 1692282 on Rabdi:\n\n| `end` value | Rentals |\n|---|---|\n| `unresponsive` | 1,412 |\n| `operator_stop` | 263 |\n| **Total** | **1,675** |\n\n- **No double counting:** I read all 1,675 matching entities, and each has a different `rental` ID.\n- **One writer:** all 23,466 entities in the schema were created by `0x770ed82D9145790c0d3e4Dd1876D08c6eFD08Cd4`, so no other account's records are mixed in.\n- **Snapshot:** this is a live testnet, so the total can change as entities are added or expire.\n\nANSWER: 1675",
+  "turns": 7,
+  "cost_usd": 0.1847087,
+  "output_tokens": 2090,
+  "seconds": 90
+}

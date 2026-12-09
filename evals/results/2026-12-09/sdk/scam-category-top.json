@@ -1,0 +1,10 @@
+{
+  "id": "scam-category-top",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "`exploit` is the most common category in `scam_report`, with 334 of 782 entities.\n\n| Category | Count |\n|---|---|\n| exploit | 334 |\n| phishing | 309 |\n| sanctioned | 128 |\n| scam | 11 |\n\nI read all 782 entities tagged `arkiv.schema = 'scam_report'` from the live testnet, paging by key, and found no duplicates.\n\nAnyone can write entities with this tag. One address created 771 of them, including every `exploit`, `phishing` and `sanctioned` report. The 11 `scam` reports come from eight other addresses. `exploit` ranks first whether you count all writers or only the main one.\n\nANSWER: exploit",
+  "turns": 7,
+  "cost_usd": 0.1504397,
+  "output_tokens": 1667,
+  "seconds": 34
+}

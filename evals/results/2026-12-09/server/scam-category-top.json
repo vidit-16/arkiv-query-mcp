@@ -1,0 +1,10 @@
+{
+  "id": "scam-category-top",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "The most common category in `scam_report` is **exploit**. I counted all 782 matching entities, as of block 1690768.\n\n| Category | Reports |\n|---|---|\n| exploit | 334 |\n| phishing | 309 |\n| sanctioned | 128 |\n| scam | 11 |\n\nAnyone can write entities under this schema. One address created 771 of the reports and eight other addresses created the remaining 11. Exploit leads phishing by 25, so leaving out those 11 would not change the winner.\n\nANSWER: exploit",
+  "turns": 3,
+  "cost_usd": 0.0167911,
+  "output_tokens": 493,
+  "seconds": 20
+}

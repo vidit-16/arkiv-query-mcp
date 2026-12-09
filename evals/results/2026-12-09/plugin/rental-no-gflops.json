@@ -1,0 +1,10 @@
+{
+  "id": "rental-no-gflops",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "I scanned all 23,466 entities in `golem.reputation.rental.v1` on the live Rabdi testnet and read each one's attribute schema. 11,322 have no `gflops_all` attribute. The other 12,144 have it, and every one of those is typed `dec`. The two groups add up to the total, and the scan skipped none.\n\n`gflops_all` isn't indexed, so I couldn't filter on it directly. I paged through every entity by key instead.\n\nANSWER: 11322",
+  "turns": 8,
+  "cost_usd": 0.08695699999999999,
+  "output_tokens": 1707,
+  "seconds": 223
+}

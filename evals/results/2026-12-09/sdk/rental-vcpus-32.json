@@ -1,0 +1,10 @@
+{
+  "id": "rental-vcpus-32",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "**2,685 rentals** in `golem.reputation.rental.v1` have 32 or more vCPUs.\n\nA normal count query gets this wrong. `vcpus >= u64(32)` returns 0, and so does `EXISTS(vcpus)`, apparently because `vcpus` is stored on the records but not indexed. I therefore read all 23,466 records in the schema and filtered them myself.\n\n- All 23,466 records have `vcpus` as a `u64`, and it matches the vCPU figure inside each record's data.\n- The 2,685 matches all have different rental IDs, so none is counted twice.\n- All records were created by the same address, `0x770ed82d9145790c0d3e4dd1876d08c6efd08cd4`.\n\nThis reflects the testnet at the time I read it, so the number may rise if more rentals are written.\n\nANSWER: 2685",
+  "turns": 9,
+  "cost_usd": 0.22054549999999998,
+  "output_tokens": 3444,
+  "seconds": 261
+}

@@ -1,0 +1,10 @@
+{
+  "id": "rental-end-kinds",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "I've scanned all 23,466 rental entities and found 8 distinct `end` values, and I'm now writing up the result.\n\nAll of them were created by a single address, `0x770ed82D9145790c0d3e4Dd1876D08c6eFD08Cd4`. The number of rows scanned matches the node's filtered count, and every row has an `end` value of type `str`.\n\n| `end` value | Entities |\n|---|---|\n| `requestor_fault` | 7,411 |\n| `start_failed` | 4,827 |\n| `planned` | 4,133 |\n| `price_rejected` | 3,454 |\n| `provider_ended` | 1,831 |\n| `unresponsive` | 1,412 |\n| `operator_stop` | 263 |\n| `unknown` | 135 |\n\n`unknown` is a literal stored value, so I counted it as one of the 8. These figures describe the live testnet at the time of the scan and could change as new entities are written.\n\nANSWER: 8",
+  "turns": 8,
+  "cost_usd": 0.1321228,
+  "output_tokens": 2014,
+  "seconds": 226
+}

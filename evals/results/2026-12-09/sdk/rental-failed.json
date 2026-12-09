@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "**4,827 rentals** in `golem.reputation.rental.v1` have `end` equal to `start_failed`, as of block 1692307 on Rabdi.\n\n- **Filter:** I selected entities with `arkiv.schema = \"golem.reputation.rental.v1\"` and `end = \"start_failed\"`. The schema holds 23,466 entities in total (at block 1692283).\n- **Cross-check:** paging through every match gave 4,827 distinct entity keys and 4,827 distinct rental IDs, matching the node's count, so no rental is counted twice.\n- **Publisher:** all matches were created by one address, `0x770ed82D9145790c0d3e4Dd1876D08c6eFD08Cd4`.\n\nThis is a live testnet, so the number can change as rentals are added or expire.\n\nANSWER: 4827",
+  "turns": 11,
+  "cost_usd": 0.1362086,
+  "output_tokens": 2991,
+  "seconds": 141
+}

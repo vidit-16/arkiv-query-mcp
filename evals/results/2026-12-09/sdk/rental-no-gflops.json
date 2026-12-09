@@ -1,0 +1,10 @@
+{
+  "id": "rental-no-gflops",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "**11,322** of the 23,466 rentals in `golem.reputation.rental.v1` have no `gflops_all` attribute. The other 12,144 have it, stored as a `dec`.\n\nI got this by reading every rental's attributes, paging by key, and checking each one for `gflops_all`. The scan returned 23,466 unique records, which matches the node's count for the schema. All of them were created by one address, `0x770ed82D9145790c0d3e4Dd1876D08c6eFD08Cd4`. The pages were read across blocks 1699566–1699658 rather than from a single snapshot.\n\n**Don't rely on a count query for this.** `EXISTS(gflops_all)` combined with the schema filter returns 0, which would suggest all 23,466 rentals lack the attribute. The records themselves show that 12,144 have it. The same filter without the schema condition returns 639, presumably matches from outside this schema. I didn't establish why the filter misses these records. One possibility is that the attribute is stored on them but not indexed.\n\nANSWER: 11322",
+  "turns": 9,
+  "cost_usd": 0.11242239999999999,
+  "output_tokens": 3365,
+  "seconds": 425
+}

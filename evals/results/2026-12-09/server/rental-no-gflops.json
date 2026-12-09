@@ -1,0 +1,10 @@
+{
+  "id": "rental-no-gflops",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "In `golem.reputation.rental.v1`, **11,322** of the 23,466 rentals have no `gflops_all` attribute. The other 12,144 have one.\n\n`gflops_all` can't be filtered on, so I had the server read every rental. Two complete scans, one aggregating the values and one grouping by them, both found 11,322 with it not set. The scans were read at blocks 1690646 and 1690656 on the live testnet, so the figure could change as new rentals are written.\n\nANSWER: 11322",
+  "turns": 5,
+  "cost_usd": 0.0270108,
+  "output_tokens": 875,
+  "seconds": 57
+}

@@ -1,0 +1,10 @@
+{
+  "id": "blog-posts",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "In `golem_blog_post_v1`, 958 of the 960 entities have `kind` equal to `post`. I got the 958 from a filtered count query on the indexed `kind` column. The unfiltered count query returned 960 for the schema.\n\nANSWER: 958",
+  "turns": 5,
+  "cost_usd": 0.0623475,
+  "output_tokens": 685,
+  "seconds": 21
+}

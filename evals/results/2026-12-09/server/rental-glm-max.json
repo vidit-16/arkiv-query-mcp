@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-max",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "The largest `glm_first_hour` in `golem.reputation.rental.v1` is **1.23**.\n\nI read all 23,466 matching entities on the live chain (block 1690565), so the scan was complete. All of them were created by one address, `0x770ed82D9145790c0d3e4Dd1876D08c6eFD08Cd4`. The figure covers entities live at that block, not any that had already expired or been deleted.\n\nANSWER: 1.23",
+  "turns": 3,
+  "cost_usd": 0.018653899999999998,
+  "output_tokens": 455,
+  "seconds": 24
+}

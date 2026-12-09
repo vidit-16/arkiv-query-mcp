@@ -1,0 +1,10 @@
+{
+  "id": "rental-providers",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "There are **1028** distinct `provider` values in `golem.reputation.rental.v1`.\n\nI counted them from a complete scan of all 23,466 matching entities at block 1690495. All of those entities were created by a single address, `0x770ed82D9145790c0d3e4Dd1876D08c6eFD08Cd4`, so no other writers' entries are mixed into the count.\n\nANSWER: 1028",
+  "turns": 4,
+  "cost_usd": 0.021320699999999998,
+  "output_tokens": 571,
+  "seconds": 32
+}

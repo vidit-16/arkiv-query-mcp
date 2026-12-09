@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed-top-provider",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "Provider `0x2ae049e4e208cffb5f14701dca997f5bb790630c` has the most rentals that ended as `start_failed`, with 144. The next highest is `0xe1e1fffd12c0246c26b70b5b9a358ad807c3325e` with 141.\n\nI checked this on the Rabdi testnet at block 1690469:\n- **Coverage:** all 4,827 records with `end = start_failed` were read, covering 418 providers.\n- **No double counting:** each of those records has a distinct `rental` value.\n- **Source:** all 23,466 records in the schema come from a single creator, `0x770ed82D9145790c0d3e4Dd1876D08c6eFD08Cd4`, so no other writer's entries are mixed in.\n\nANSWER: 0x2ae049e4e208cffb5f14701dca997f5bb790630c",
+  "turns": 5,
+  "cost_usd": 0.0304047,
+  "output_tokens": 877,
+  "seconds": 28
+}

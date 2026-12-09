@@ -1,0 +1,10 @@
+{
+  "id": "none-schema",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "The count query for the schema `does.not.exist.v9` on the Rabdi testnet returned 0. I ran it as a filtered count against the schema name and it succeeded, with no error. That means no entities carry that schema tag.\n\nANSWER: 0",
+  "turns": 4,
+  "cost_usd": 0.0526217,
+  "output_tokens": 320,
+  "seconds": 12
+}

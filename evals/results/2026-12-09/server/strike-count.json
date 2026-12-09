@@ -1,0 +1,10 @@
+{
+  "id": "strike-count",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "The `strike.rounds` schema has 575 live entities, counted at block 1690693. Expired or deleted entities aren't included.\n\nANSWER: 575",
+  "turns": 2,
+  "cost_usd": 0.0082927,
+  "output_tokens": 141,
+  "seconds": 8
+}

@@ -1,0 +1,10 @@
+{
+  "id": "strike-wins",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "In `strike.rounds`, 123 rounds have `outcome` equal to `win`, as of block 1690698 on the live testnet.\n\nI counted all 575 matching entities by outcome, and the scan was complete:\n\n| Outcome | Rounds |\n|---|---|\n| loss | 435 |\n| win | 123 |\n| tie | 17 |\n\nAll 575 entities come from a single creator, `0x0F05DF479Fcb23b2281e28813Fb47e57e47d1Bb7`, so no other writer's records are mixed into the count.\n\nANSWER: 123",
+  "turns": 4,
+  "cost_usd": 0.0191148,
+  "output_tokens": 509,
+  "seconds": 14
+}

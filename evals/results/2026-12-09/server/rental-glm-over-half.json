@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-over-half",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "**160 rentals** in `golem.reputation.rental.v1` have `glm_first_hour` greater than 0.5, as of block 1690624.\n\n`glm_first_hour` isn't filterable, so I couldn't query the threshold directly. Instead I read all 23,466 entities in the schema (the scan was complete), grouped them by value and added up the groups above 0.5:\n\n| glm_first_hour | Rentals |\n|---|---|\n| 1.23 | 9 |\n| 0.98 | 20 |\n| 0.805 | 40 |\n| 0.78 | 13 |\n| 0.655 | 1 |\n| 0.65324 | 1 |\n| 0.645768 | 6 |\n| 0.645384 | 1 |\n| 0.645 | 15 |\n| 0.632 | 17 |\n| 0.63 | 9 |\n| 0.588 | 12 |\n| 0.576 | 2 |\n| 0.522 | 14 |\n| **Total** | **160** |\n\nThe next value down is 0.468, so nothing sits on or near the 0.5 boundary. The count covers every entity tagged with this schema, whoever created it.\n\nANSWER: 160",
+  "turns": 3,
+  "cost_usd": 0.0863477,
+  "output_tokens": 940,
+  "seconds": 33
+}

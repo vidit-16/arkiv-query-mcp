@@ -1,0 +1,10 @@
+{
+  "id": "rental-count",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "The `golem.reputation.rental.v1` schema has **23,466** entities on the Rabdi testnet, as of block 1,692,279.\n\nI counted the entities whose `arkiv.schema` attribute is `golem.reputation.rental.v1`, which is how the SDK tags a named schema. As a check, requesting results at offset 23,465 returned one entity and offset 23,466 returned none. This is a live figure, so it can change as entities are added or expire.\n\nANSWER: 23466",
+  "turns": 8,
+  "cost_usd": 0.08209440000000001,
+  "output_tokens": 1813,
+  "seconds": 83
+}

@@ -1,0 +1,10 @@
+{
+  "id": "scam-address-absent",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "No. At block 1690786, none of the 782 `scam_report` entities has `address` equal to `0x000000000000000000000000000000000000dEaD`. I filtered on the indexed `address` attribute using its `addr` type, which all 100 sampled reports use. This covers only live entities, so a report that was deleted or had expired wouldn't show up.\n\nANSWER: false",
+  "turns": 3,
+  "cost_usd": 0.015534300000000001,
+  "output_tokens": 510,
+  "seconds": 11
+}

@@ -1,0 +1,10 @@
+{
+  "id": "none-schema",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "The live Arkiv Rabdi testnet has no entities tagged with the schema `does.not.exist.v9`. The count was 0 at block 1690829. This covers live entities only, so it says nothing about any that were deleted or have expired.\n\nANSWER: 0",
+  "turns": 2,
+  "cost_usd": 0.008466999999999999,
+  "output_tokens": 156,
+  "seconds": 16
+}

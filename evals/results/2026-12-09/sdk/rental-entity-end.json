@@ -1,0 +1,10 @@
+{
+  "id": "rental-entity-end",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "The entity's `end` attribute is `start_failed`. I read it from the live Rabdi testnet with `client.getEntity`.\n\nThe entity uses the `golem.reputation.rental.v1` schema. The JSON in its `data` attribute agrees, with `outcome.end` set to `\"start_failed\"`. This `end` field is a status word, not an end time; the end timestamp is stored separately as `ended_at` (1796683254).\n\nANSWER: start_failed",
+  "turns": 2,
+  "cost_usd": 0.0289067,
+  "output_tokens": 429,
+  "seconds": 20
+}

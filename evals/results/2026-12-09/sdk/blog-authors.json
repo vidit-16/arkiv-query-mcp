@@ -1,0 +1,10 @@
+{
+  "id": "blog-authors",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "There are **9** different `primary_author` values in `golem_blog_post_v1`.\n\nI read all 960 entities tagged `arkiv.schema = golem_blog_post_v1` from the Rabdi testnet. The number of unique keys matched, and every entity had a string `primary_author`.\n\n| primary_author | entities |\n|---|---|\n| golem | 643 |\n| mattias | 136 |\n| stanislaw | 80 |\n| mp | 48 |\n| costanza | 33 |\n| nicolas | 11 |\n| phillip | 5 |\n| lee | 3 |\n| alexey | 1 |\n\nAll 960 were created by the same address, `0x41Db1c14c8f23774Bc8319da4998b70a7E9B891f`, so no third-party entries are mixed in. The set includes 958 posts and 2 pages.\n\nANSWER: 9",
+  "turns": 8,
+  "cost_usd": 0.1046884,
+  "output_tokens": 1951,
+  "seconds": 43
+}

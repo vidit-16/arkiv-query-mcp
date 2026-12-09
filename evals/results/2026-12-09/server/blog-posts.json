@@ -1,0 +1,10 @@
+{
+  "id": "blog-posts",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "In `golem_blog_post_v1`, **958** entities have `kind` equal to `post`, out of 960 entities in the schema (read at block 1690790).\n\nThe count covers every entity tagged with that schema, whoever created it. I didn't filter by creator or owner.\n\nANSWER: 958",
+  "turns": 3,
+  "cost_usd": 0.0131375,
+  "output_tokens": 327,
+  "seconds": 7
+}

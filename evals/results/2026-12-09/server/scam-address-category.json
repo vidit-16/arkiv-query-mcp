@@ -1,0 +1,10 @@
+{
+  "id": "scam-address-category",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "The address has one `scam_report` entry on the Rabdi testnet, filed under the category **exploit**. Its reason field reads \"Exactly Protocol Exploiter 4 (eth-labels: exploit)\" and its source is `list`. It was created by `0x53Ea8B990876e7c3b20BB81AeD8D050288Da2843`.\n\nThis shows what the report says. Anyone can write entities to Arkiv, so it doesn't independently verify the accusation.\n\nANSWER: exploit",
+  "turns": 3,
+  "cost_usd": 0.016341300000000003,
+  "output_tokens": 418,
+  "seconds": 12
+}

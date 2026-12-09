@@ -1,0 +1,10 @@
+{
+  "id": "strike-net",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "Total payout minus total stake across all 575 rounds in `strike.rounds` is **-76.2100** (exact value -76.2100001).\n\n- **Totals:** payout is 74.94 and stake is 151.1500001.\n- **Mixed currencies:** the total adds USDC and EURC at face value, since the question asks for all rounds. By currency, USDC is -76.9600001 and EURC is +0.75.\n- **Data checks:** I matched on the `arkiv.schema = \"strike.rounds\"` tag. The number fetched matched the node's count of 575, all rounds have the same creator, and no `betId` repeats. The sum uses exact decimal arithmetic.\n\nThis reflects the testnet as I read it today, so rounds written later would change the figure.\n\nANSWER: -76.2100",
+  "turns": 8,
+  "cost_usd": 0.18001730000000002,
+  "output_tokens": 2097,
+  "seconds": 51
+}

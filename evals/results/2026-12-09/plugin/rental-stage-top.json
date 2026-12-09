@@ -1,0 +1,10 @@
+{
+  "id": "rental-stage-top",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "`started` is the most common `stage` in `golem.reputation.rental.v1`, based on all 23,466 entities read from Rabdi.\n\n| stage | entities |\n|---|---|\n| `started` | 8,874 |\n| `benchmarked` | 8,224 |\n| `worked` | 6,313 |\n| `agreement` | 55 |\n\nThe number of rows I read matches the chain's own count for the schema, and all of them were written by one creator, `0x770ed82D9145790c0d3e4Dd1876D08c6eFD08Cd4`. These are current entities only, so expired or deleted ones aren't included. The pages were also read one after another rather than from a single snapshot.\n\nANSWER: started",
+  "turns": 8,
+  "cost_usd": 0.0992979,
+  "output_tokens": 1680,
+  "seconds": 235
+}

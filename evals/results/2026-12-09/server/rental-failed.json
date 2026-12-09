@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "In `golem.reputation.rental.v1`, 4827 rentals have `end` equal to `start_failed`, out of 23466 entities in the schema. I read this from the live testnet at block 1690388, so the count may change as entities are added or expire.\n\nThe count includes matching entities from any creator, since the question didn't restrict it to a particular publisher.\n\nANSWER: 4827",
+  "turns": 3,
+  "cost_usd": 0.011143400000000001,
+  "output_tokens": 354,
+  "seconds": 25
+}

@@ -1,0 +1,10 @@
+{
+  "id": "strike-asset-top",
+  "arm": "server",
+  "model": "sonnet",
+  "text": "BTC has the most rounds in `strike.rounds`, with 523 of the 575 matching entities. SOL is next with 28, then BNB with 10. The scan covered every match, as of block 1690727. These are the entities live at that block, so any rounds already expired or deleted aren't counted.\n\nANSWER: BTC",
+  "turns": 2,
+  "cost_usd": 0.011264900000000001,
+  "output_tokens": 247,
+  "seconds": 10
+}

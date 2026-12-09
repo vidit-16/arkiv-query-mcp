@@ -1,0 +1,10 @@
+{
+  "id": "strike-asset-top",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "BTC has the most rounds in `strike.rounds`, with 523 of the 575 total. I paged through every entity, so the per-asset counts add up to the total. The next highest is SOL with 28.\n\nANSWER: BTC",
+  "turns": 7,
+  "cost_usd": 0.0809369,
+  "output_tokens": 1147,
+  "seconds": 26
+}

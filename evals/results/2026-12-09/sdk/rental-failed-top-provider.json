@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed-top-provider",
+  "arm": "sdk",
+  "model": "sonnet",
+  "text": "The provider with the most `start_failed` rentals in `golem.reputation.rental.v1` is `0x2ae049e4e208cffb5f14701dca997f5bb790630c`, with 144. Next is `0xe1e1fffd12c0246c26b70b5b9a358ad807c3325e` with 141.\n\nI read this from the live Rabdi testnet at about block 1699089:\n\n- I fetched all 4,827 records with `end = start_failed`. That matches the node's own count, with no duplicate entity keys or repeated rentals per provider.\n- All of them were written by a single creator, `0x770ed82D9145790c0d3e4Dd1876D08c6eFD08Cd4`, so no other account's records are mixed into the tally.\n- New records are still arriving and the lead is only 3, so the ranking could change later.\n\nANSWER: 0x2ae049e4e208cffb5f14701dca997f5bb790630c",
+  "turns": 11,
+  "cost_usd": 0.1545572,
+  "output_tokens": 2761,
+  "seconds": 76
+}

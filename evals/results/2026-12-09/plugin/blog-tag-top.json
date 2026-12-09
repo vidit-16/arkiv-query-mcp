@@ -1,0 +1,10 @@
+{
+  "id": "blog-tag-top",
+  "arm": "plugin",
+  "model": "sonnet",
+  "text": "In `golem_blog_post_v1`, the `primary_tag` with the most entities is `blockchain`, with 342 of the 960 entities.\n\nI paged through all 960 entities on Rabdi, 100 at a time, and tallied `primary_tag`. No entities were skipped. The next highest were `community` with 191 and `decentralization` with 78. 200 entities have an empty `primary_tag`. That is more than `community` but still fewer than `blockchain`.\n\nANSWER: blockchain",
+  "turns": 5,
+  "cost_usd": 0.10588439999999999,
+  "output_tokens": 991,
+  "seconds": 35
+}
