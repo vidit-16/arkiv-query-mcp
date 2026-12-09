@@ -4,7 +4,7 @@ A read-only [MCP](https://modelcontextprotocol.io) server that lets AI agents qu
 
 It has no wallet and cannot sign or send a transaction. It reads the Rabdi testnet, or a local node, through `@arkiv-network/sdk` 1.x.
 
-> Status: the eight tools below work against Rabdi. The package is not on npm yet, so for now install it [from source](#from-source).
+> Status: the eight tools below work against Rabdi, Arkiv's testnet.
 
 ## Tools
 
