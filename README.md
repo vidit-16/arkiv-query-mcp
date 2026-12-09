@@ -6,6 +6,10 @@ It has no wallet and cannot sign or send a transaction. It reads the Rabdi testn
 
 > Status: the eight tools below work against Rabdi, Arkiv's testnet.
 
+![Claude Code answering a question about live Rabdi data with this server's tools](docs/demo.gif)
+
+A real Claude Code session (Sonnet) on 10 December 2026, with this server as its only tool. Every call and number is from that run; the wording is shortened and the 57 seconds sped up.
+
 ## Tools
 
 | Tool | What it does |
