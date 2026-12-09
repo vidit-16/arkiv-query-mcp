@@ -1,0 +1,10 @@
+{
+  "id": "scam-address-category",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The address `0x000000000000Be0aB658f92dddAc29d6dF19a3Be` is reported under the category `exploit` in the `scam_report` schema on the live Rabdi testnet.\n\nI scanned all 782 `scam_report` entities at block 1735498 (the count matched the total). One entity has this address, and its `category` attribute is `exploit`. Its `source` is `list`, and its `reason` decodes to \"Exploitative Protocol Exploiter 4 (eth-labels: exploit)\". A direct `eq(\"address\", …)` filter returned nothing, so the match came from the full scan. I removed my scratch scripts afterwards.\n\nANSWER: exploit",
+  "turns": 12,
+  "cost_usd": 0.00943083,
+  "output_tokens": 4494,
+  "seconds": 38
+}

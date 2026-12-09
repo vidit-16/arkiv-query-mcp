@@ -1,0 +1,10 @@
+{
+  "id": "rental-end-kinds",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The `end` attribute takes 8 distinct string values across the 23,466 entities tagged `golem.reputation.rental.v1`.\n\nI found the entities by filtering on the schema tag attribute `arkiv.schema` (the SDK's `SCHEMA_ATTRIBUTE`). I then paged through all of them by key, 100 per page, with 235 pages, and tallied `end`. The scan covered every match: the total equals the count reported at the start, and no entity lacked an `end` value. The chain advanced across 81 blocks during the scan, so the scan wasn't a single snapshot. Entities created mid-scan would be picked up by the key ordering, and the totals still matched.\n\n| `end` value | Count |\n|---|---|\n| `requestor_fault` | 7411 |\n| `start_failed` | 4827 |\n| `planned` | 4133 |\n| `price_rejected` | 3454 |\n| `provider_ended` | 1831 |\n| `unresponsive` | 1412 |\n| `operator_stop` | 263 |\n| `unknown` | 135 |\n\nAll values are of type `str`. I deleted my two scratch scripts afterwards.\n\nANSWER: 8",
+  "turns": 16,
+  "cost_usd": 0.01303669,
+  "output_tokens": 6940,
+  "seconds": 211
+}

@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-over-half",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "160 rentals in `golem.reputation.rental.v1` have `glm_first_hour` strictly greater than 0.5.\n\nI counted them from the live Rabdi testnet:\n\n- **Population:** a schema-tagged count of `golem.reputation.rental.v1` returns 23,466 entities. I paged through all of them (100 per page, ordered by `$key`), getting 23,466 rows with 23,466 unique keys.\n- **Attribute:** every one of those rentals has a `glm_first_hour` attribute, and all are typed `dec`. None were unparsable.\n- **Comparison:** I compared the decimal strings exactly, scaled to 18 places, rather than as floats. 160 are above 0.5 and none are exactly 0.5.\n\nA server-side filter wasn't usable. The node returns 0 for `gt`/`eq` on `glm_first_hour` without a schema, and a schema-bound query rejects it because the named schema has no declared columns. So the count comes from the client-side scan.\n\nI removed the temporary scan script and output from the project folder afterwards.\n\nANSWER: 160",
+  "turns": 21,
+  "cost_usd": 0.0186089,
+  "output_tokens": 11068,
+  "seconds": 176
+}

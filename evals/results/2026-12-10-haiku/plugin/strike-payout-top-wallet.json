@@ -1,0 +1,10 @@
+{
+  "id": "strike-payout-top-wallet",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The wallet with the highest total payout in `strike.rounds` is `0x8e7C981385Af8c44BFf470C4756386f00F638963`, with 38.43 in total payouts.\n\nI found the entities by the `arkiv.schema` tag `strike.rounds`, which matches 575 live entities at block 1735425. I paged through all of them, read each `payout` (dec) and `wallet` (addr) attribute, and summed payouts per wallet. Every entity had both fields with valid types, and all 575 keys were unique.\n\nThe runner-up is `0xa01fbfc8af9e3cf1c93912c5aa69d38d4b5d1c27` with 12.815, so the margin is wide.\n\nTwo things to be aware of:\n- I grouped by the `wallet` attribute, not `$owner`. The owner differs from `wallet` on 570 of the 575 entities, so the owner field is not the payee.\n- Anyone can write an entity with this tag, so these totals reflect whatever is on the chain, not verified settlements. Entities that expire drop out of the count.\n\nI removed the temporary probe script from the project folder afterward.\n\nANSWER: 0x8e7C981385Af8c44BFf470C4756386f00F638963",
+  "turns": 20,
+  "cost_usd": 0.014878780000000001,
+  "output_tokens": 8140,
+  "seconds": 75
+}

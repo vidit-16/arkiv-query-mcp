@@ -1,0 +1,10 @@
+{
+  "id": "chain-id",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The live Rabdi testnet reports chain ID 7794095. The `getChainId()` RPC call on the public client returned that value, and it matches the chain configuration in the SDK's `rabdi()` helper.\n\nANSWER: 7794095",
+  "turns": 3,
+  "cost_usd": 0.0023811800000000005,
+  "output_tokens": 617,
+  "seconds": 9
+}

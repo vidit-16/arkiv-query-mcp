@@ -1,0 +1,10 @@
+{
+  "id": "scam-count",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The `scam_report` schema has 782 entities on the Rabdi testnet.\n\nThe SDK tags every entity created through a named schema with an indexed `arkiv.schema` attribute holding the schema name. I counted entities where `arkiv.schema = \"scam_report\"` using `client.count()`, which returned 782. A second run gave the same result. A sample of five matching entities all carried `arkiv.schema = \"scam_report\"`. A near-miss name, `scam_reports`, matched 0 entities, so the filter is exact.\n\nThe schema is an SDK convention, not something stored on chain, so this count is of entities carrying that tag. Entities written to the same name by other means would be counted too.\n\nI removed the scratch scripts I wrote in the project folder.\n\nANSWER: 782",
+  "turns": 9,
+  "cost_usd": 0.0070488,
+  "output_tokens": 3720,
+  "seconds": 28
+}

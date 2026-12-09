@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-max",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The largest `glm_first_hour` among `golem.reputation.rental.v1` entities on the live Rabdi testnet is 1.23.\n\nI found the entities by querying `arkiv.schema = \"golem.reputation.rental.v1\"`, which returned 23,466 entities. That matches the count the node reported at block 1734575, and there were no duplicate keys. All 23,466 have a `dec` `glm_first_hour`. I compared the values as exact decimals, not floats. Nine entities hold the maximum. The next-highest distinct values are 0.98, 0.805 and 0.78.\n\nANSWER: 1.23",
+  "turns": 11,
+  "cost_usd": 0.008467170000000001,
+  "output_tokens": 5056,
+  "seconds": 204
+}

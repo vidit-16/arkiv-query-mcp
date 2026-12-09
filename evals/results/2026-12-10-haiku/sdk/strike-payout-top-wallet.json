@@ -1,0 +1,10 @@
+{
+  "id": "strike-payout-top-wallet",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The wallet that received the highest total payout in `strike.rounds` is `0x8e7C981385Af8c44BFf470C4756386f00F638963`, with 38.43 in total payouts.\n\nI found the schema by filtering on the `arkiv.schema` attribute, then fetched all 575 `strike.rounds` entities from the testnet. Every entity had a valid `wallet` address and a numeric `payout`, with no duplicate keys. Summing `payout` per wallet, the runner-up was `0xa01FbfC8aF9e3CF1c93912C5Aa69D38d4b5d1C27` at 12.815, so the lead is clear. I summed every row, including the 435 losses (payout 0 or near it) and the 17 ties, since the question asks for total payout.\n\nThe scratch files are in `C:\\Users\\vidit\\AppData\\Local\\Temp\\arkiv-scripts-strike` (`rows.json` holds the fetched data).\n\nANSWER: 0x8e7C981385Af8c44BFf470C4756386f00F638963",
+  "turns": 15,
+  "cost_usd": 0.011483420000000001,
+  "output_tokens": 7403,
+  "seconds": 55
+}

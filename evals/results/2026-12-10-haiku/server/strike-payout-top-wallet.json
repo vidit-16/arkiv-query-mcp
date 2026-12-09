@@ -1,0 +1,10 @@
+{
+  "id": "strike-payout-top-wallet",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The wallet with the highest total payout in `strike.rounds` is **0x8e7C981385Af8c44BFf470C4756386f00F638963**, with a total of 38.43 across 57 rounds.\n\nI summed the `payout` attribute per `wallet` over all 575 matching entities (the scan was complete). The next highest was 0xa01FbfC8aF9e3CF1c93912C5Aa69D38d4b5d1C27 at 12.815, so the lead is clear. I counted every round regardless of outcome, since the question asks for total payout.\n\nANSWER: 0x8e7C981385Af8c44BFf470C4756386f00F638963",
+  "turns": 4,
+  "cost_usd": 0.0015559000000000003,
+  "output_tokens": 820,
+  "seconds": 11
+}

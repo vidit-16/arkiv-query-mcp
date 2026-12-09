@@ -1,0 +1,10 @@
+{
+  "id": "strike-net",
+  "arm": "server",
+  "model": "haiku",
+  "text": "Over all 575 `strike.rounds` entities, total payout is 74.94 and total stake is 151.1500001, so payout minus stake is -76.2100001, which rounds to -76.2100.\n\nBoth figures come from complete scans of all 575 rounds at block 1734319, and each attribute was present on all 575.\n\nANSWER: -76.2100",
+  "turns": 5,
+  "cost_usd": 0.00136711,
+  "output_tokens": 767,
+  "seconds": 10
+}

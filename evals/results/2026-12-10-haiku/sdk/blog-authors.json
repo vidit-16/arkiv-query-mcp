@@ -1,0 +1,10 @@
+{
+  "id": "blog-authors",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "There are 9 distinct `primary_author` values among the `golem_blog_post_v1` entities on the Rabdi testnet.\n\n- **Scope:** I took \"golem_blog_post_v1\" as the schema name and filtered on `arkiv.schema = str('golem_blog_post_v1')`. That matched 960 entities. Filtering on `type` matched none, so the schema-name reading is the one that holds.\n- **Method:** I paged through all 960 matches (100 per page, sorted by `$key`) and collected each entity's `primary_author`. All 960 keys were collected, and every `primary_author` is a `str`. None were unset.\n- **Distribution:** golem (643), mattias (136), stanislaw (80), mp (48), costanza (33), nicolas (11), phillip (5), lee (3), alexey (1).\n\nThe script is `authors.mjs` in the working folder if you want to rerun it.\n\nANSWER: 9",
+  "turns": 10,
+  "cost_usd": 0.008465559999999999,
+  "output_tokens": 4822,
+  "seconds": 40
+}

@@ -1,0 +1,10 @@
+{
+  "id": "blog-2023",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "21 entities in `golem_blog_post_v1` have `published_at` inside 2023 UTC.\n\nI read the live Rabdi testnet in two ways, and both gave 21:\n\n- **Server-side range query:** entities tagged `arkiv.schema = golem_blog_post_v1` with `published_at` ≥ 1672531200000 and < 1704067200000 (2023-01-01 to 2024-01-01 UTC). The node returned a count of 21 at block 1735211.\n- **Full enumeration:** I paged through all 960 tagged entities and checked each `published_at` locally. 21 fell in the range.\n\nAll 960 tagged entities store `published_at` as a `u64` in milliseconds, and none are missing it. The 21 matching timestamps run from 2023-01-31 to 2023-12-19.\n\nThe chain was being written to during the reads. The node would not serve historical state for a fixed block, so I could not pin a snapshot. The range query returns the 21 rows in a single page, which keeps that result consistent.\n\nI deleted the scratch scripts I created in the project folder.\n\nANSWER: 21",
+  "turns": 16,
+  "cost_usd": 0.01690823,
+  "output_tokens": 9145,
+  "seconds": 65
+}

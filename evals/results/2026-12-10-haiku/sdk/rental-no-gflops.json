@@ -1,0 +1,10 @@
+{
+  "id": "rental-no-gflops",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "11,322 rentals in `golem.reputation.rental.v1` have no `gflops_all` attribute.\n\nI read every rental from the live Rabdi testnet and checked each one's attribute list:\n\n- **Total rentals:** 23,466, matched by `arkiv.schema = golem.reputation.rental.v1`. All 236 pages were read by key, with no duplicates and no skipped entities.\n- **With `gflops_all`:** 12,144.\n- **Without `gflops_all`:** 11,322. 12,144 + 11,322 = 23,466.\n\nA server-side filter (`exists(\"gflops_all\")`) returns 0, so it cannot be used here. `gflops_all` is not an indexed attribute, and the node only filters on indexed ones. I therefore counted from the per-entity attribute lists instead. Three of the no-`gflops_all` entities were re-checked by reading their full attribute maps, and none had the attribute.\n\nI removed the temporary probe scripts afterwards.\n\nANSWER: 11322",
+  "turns": 11,
+  "cost_usd": 0.01124336,
+  "output_tokens": 6485,
+  "seconds": 207
+}

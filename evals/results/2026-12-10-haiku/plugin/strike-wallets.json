@@ -1,0 +1,10 @@
+{
+  "id": "strike-wallets",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The background job failed, so it doesn't add anything. It crashed with an HTTP response-size error (10.5 MB, over viem's 10 MB limit) while paging through every entity that has an `arkiv.schema` tag. It never produced tag counts.\n\nThe answer is unchanged. The strike.rounds scan completed and matched the count API: 575 rounds, 9 distinct wallets.\n\nANSWER: 9",
+  "turns": 2,
+  "cost_usd": 0.01425759,
+  "output_tokens": 453,
+  "seconds": 599
+}

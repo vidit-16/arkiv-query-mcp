@@ -1,0 +1,10 @@
+{
+  "id": "blog-posts",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "Scoped to `golem_blog_post_v1`, 958 entities have `kind = \"post\"`. I read \"in golem_blog_post_v1\" as the schema tag (`arkiv.schema = golem_blog_post_v1`), which is how the SDK scopes a named schema. The count returned 958 on two consecutive runs.\n\nFor comparison, the other counts on the same testnet were:\n- `kind = \"post\"` across all entities: 959\n- `arkiv.schema = golem_blog_post_v1` alone: 960\n\nI used a temporary probe script and deleted it afterwards.\n\nANSWER: 958",
+  "turns": 10,
+  "cost_usd": 0.006932509999999999,
+  "output_tokens": 3974,
+  "seconds": 33
+}

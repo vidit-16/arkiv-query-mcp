@@ -1,0 +1,10 @@
+{
+  "id": "blog-latest-slug",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The entity with the largest `published_at` in golem_blog_post_v1 has slug `ethereum-economic-zone-eez-ecosystem-project-arkiv`. Its `published_at` is 1795522958000 (u64).\n\nI took all 960 entities tagged `arkiv.schema = golem_blog_post_v1` from the live Rabdi testnet, paging by `$key` at block 1735185. All 960 had a u64 `published_at`, with no duplicate keys. The maximum is unique. A separate query sorted by `published_at` descending returned the same entity first.\n\nANSWER: ethereum-economic-zone-eez-ecosystem-project-arkiv",
+  "turns": 8,
+  "cost_usd": 0.00904626,
+  "output_tokens": 3920,
+  "seconds": 35
+}

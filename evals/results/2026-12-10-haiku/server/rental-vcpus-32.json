@@ -1,0 +1,10 @@
+{
+  "id": "rental-vcpus-32",
+  "arm": "server",
+  "model": "haiku",
+  "text": "There are **2,685** rentals in `golem.reputation.rental.v1` with `vcpus` of 32 or more.\n\n`vcpus` is not filterable on this chain, so I grouped all 23,466 entities in the schema by their `vcpus` value. That scan was complete (every match read, `complete: true`), and it returned 38 distinct values. I then added the counts for values of 32 and above:\n\n| vcpus | rentals |\n|---|---|\n| 32 | 2,354 |\n| 36 | 109 |\n| 40 | 33 |\n| 43 | 31 |\n| 45 | 25 |\n| 41 | 24 |\n| 64 | 23 |\n| 47 | 20 |\n| 63 | 19 |\n| 39 | 12 |\n| 62 | 12 |\n| 49 | 9 |\n| 55 | 9 |\n| 56 | 5 |\n\nANSWER: 2685",
+  "turns": 4,
+  "cost_usd": 0.0018557100000000002,
+  "output_tokens": 1310,
+  "seconds": 29
+}

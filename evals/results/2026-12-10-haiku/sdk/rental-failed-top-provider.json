@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed-top-provider",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The provider with the most `start_failed` rentals is `0x2ae049e4e208cffb5f14701dca997f5bb790630c`, with 144.\n\nI read the live Rabdi testnet with the SDK's public client. I selected entities where `arkiv.schema` is `golem.reputation.rental.v1` and the `end` attribute is `start_failed`. That returned 4,827 rentals, each with a distinct rental ID. Grouping by `provider` gave 144 for the top address. The runner-up is `0xe1e1fffd12c0246c26b70b5b9a358ad807c3325e` with 141.\n\nI checked two things that could have changed the count. The `end` values are all lowercase and there are no case variants. No provider address appears in mixed case, so the grouping is not split. I deleted my temporary query scripts afterwards.\n\nANSWER: 0x2ae049e4e208cffb5f14701dca997f5bb790630c",
+  "turns": 10,
+  "cost_usd": 0.007564800000000002,
+  "output_tokens": 4037,
+  "seconds": 140
+}

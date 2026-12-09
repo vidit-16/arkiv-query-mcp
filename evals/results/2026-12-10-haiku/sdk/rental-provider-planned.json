@@ -1,0 +1,10 @@
+{
+  "id": "rental-provider-planned",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "**171** rentals of provider 0x795912406a437d8e7bd8027f36c2b1be7ab839db ended as planned, out of 175 `golem.reputation.rental.v1` records for that provider on the live Rabdi testnet (block 1734480).\n\n- **Schema and provider:** the schema is in the `arkiv.schema` attribute, not `type`. Filtering on `arkiv.schema = str('golem.reputation.rental.v1') AND provider = str('0x7959…39db')` returns 175 entities.\n- **Outcomes:** the top-level `end` attribute, which matches `data.outcome.end` in every record, takes four values:\n  - `provider_ended`: 171\n  - `requestor_fault`: 2\n  - `start_failed`: 1\n  - `unresponsive`: 1\n- **Interpretation:** the chain has no value literally named \"planned\". I took `provider_ended` as the normal, planned end, since the other three are faults. The data does not support a duration-based reading: `seconds` is always far below `planned_seconds`, so \"seconds ≥ planned\" would give 0.\n- **Checks:** all 175 rental IDs are distinct, and the count of 171 was confirmed with a server-side count query.\n\nI created temporary probe scripts in the SDK folder and deleted them afterwards.\n\nANSWER: 171",
+  "turns": 16,
+  "cost_usd": 0.01586504,
+  "output_tokens": 10212,
+  "seconds": 97
+}

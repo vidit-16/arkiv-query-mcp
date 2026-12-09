@@ -1,0 +1,10 @@
+{
+  "id": "rental-end-kinds",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The `end` attribute takes 8 distinct values across the 23,466 entities in `golem.reputation.rental.v1`.\n\nI grouped by `end` over the whole schema at block 1733034. The scan was complete, and the group counts sum to the 23,466 total:\n\n| Value | Count |\n|---|---|\n| requestor_fault | 7,411 |\n| start_failed | 4,827 |\n| planned | 4,133 |\n| price_rejected | 3,454 |\n| provider_ended | 1,831 |\n| unresponsive | 1,412 |\n| operator_stop | 263 |\n| unknown | 135 |\n\nANSWER: 8",
+  "turns": 4,
+  "cost_usd": 0.00134336,
+  "output_tokens": 690,
+  "seconds": 32
+}

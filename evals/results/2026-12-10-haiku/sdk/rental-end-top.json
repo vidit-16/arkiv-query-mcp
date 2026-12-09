@@ -1,0 +1,10 @@
+{
+  "id": "rental-end-top",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The most common `end` value across the rental entities is `requestor_fault`, with 7,411 of 23,466.\n\n- **Source:** I queried the live Rabdi testnet for entities with `arkiv.schema = \"golem.reputation.rental.v1\"`. The `end` attribute is a top-level string on each entity. I paged through all of them in stable `$key` order and tallied `end`.\n- **Completeness:** 235 pages gave 23,466 unique keys with no duplicates, matching the node's reported count. Every entity has an `end` value, and the eight values sum to 23,466.\n- **Runner-up:** `start_failed` with 4,827.\n- **Caveat:** The chain is live. The first probe read block 1734289 and the tally finished at block 1734295, but the total stayed at 23,466 and the margin over the runner-up is wide, so writes during the run are unlikely to change the answer.\n\nFiles are in the project folder: `tally.mjs` (the script), `tally-result.json` (full counts), and two probe scripts, `probe1.mjs` and `probe2.mjs`. A copy of the first probe is also in `..\\scratch\\`.\n\nANSWER: requestor_fault",
+  "turns": 10,
+  "cost_usd": 0.008712010000000001,
+  "output_tokens": 4874,
+  "seconds": 163
+}

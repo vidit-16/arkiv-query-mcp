@@ -1,0 +1,10 @@
+{
+  "id": "strike-multiplier-avg",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The average multiplier for `box` rounds in `strike.rounds` is 1.672.\n\nI queried the live chain at block 1734325. The schema has 575 rounds, split into 450 with `mode` = `box` and 125 with `mode` = `binomo`. The scan covered all 450 box rounds (complete, no truncation). Their multipliers sum to 752.29, giving an average of 1.671755…, which rounds to 1.672. The range is 1.04 to 4.15.\n\nANSWER: 1.672",
+  "turns": 5,
+  "cost_usd": 0.00146657,
+  "output_tokens": 892,
+  "seconds": 11
+}

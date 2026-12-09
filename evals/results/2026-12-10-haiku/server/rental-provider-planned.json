@@ -1,0 +1,10 @@
+{
+  "id": "rental-provider-planned",
+  "arm": "server",
+  "model": "haiku",
+  "text": "Zero rentals of provider 0x795912406a437d8e7bd8027f36c2b1be7ab839db ended as planned.\n\nThe provider has 175 rentals in golem.reputation.rental.v1, and their `end` values are:\n\n- provider_ended: 171\n- requestor_fault: 2\n- start_failed: 1\n- unresponsive: 1\n\nAcross the whole schema, `end = \"planned\"` is a real value (4,133 rentals), so the question's \"ended as planned\" maps to that value. A direct count with `provider` = that address and `end` = \"planned\" returned 0. The provider filter is an exact string match, and the stored addresses are lowercase, so the match is not missing case variants. The 175 rentals all matched on that filter.\n\nANSWER: 0",
+  "turns": 9,
+  "cost_usd": 0.006122229999999999,
+  "output_tokens": 2338,
+  "seconds": 46
+}

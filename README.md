@@ -252,7 +252,15 @@ An `EntityPatched` event says that an entity changed, not what changed. Read the
 
 ## Measured
 
-An eval asked 47 questions about live Rabdi data of fresh Claude Sonnet agents that differed only in their tools. With this server alone, all 47 were right, at a median cost of $0.019 and 3 turns per question. With a shell and the SDK, 46 were right at $0.121 and 7 turns; with Arkiv's own plugin skills added, 46 at $0.087 and 7 turns. No arm gave a wrong number: the difference is cost, turns and needing no shell. Method, answers and limits are in [evals](evals/README.md).
+An eval asked 47 questions about live Rabdi data of fresh Claude agents that differed only in their tools, once with Sonnet and once with Haiku. With this server alone, all 47 were right with both models.
+
+| | Sonnet: correct | median cost, turns | Haiku: correct | median cost, turns |
+|---|---|---|---|---|
+| This server only | **47** | $0.019, 3 | **47** | $0.0015, 4 |
+| Shell and the SDK | 46 | $0.121, 7 | 44 | $0.0094, 11 |
+| Shell, SDK and Arkiv's plugin skills | 46 | $0.087, 7 | 44 | $0.0117, 13 |
+
+With Sonnet the difference is cost, turns and needing no shell; with Haiku the shell setups also missed answers. Method, every answer and the limits are in [evals](evals/README.md).
 
 ## Trust
 

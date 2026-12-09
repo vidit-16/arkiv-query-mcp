@@ -1,0 +1,10 @@
+{
+  "id": "rental-providers",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The rental schema has **1,028** distinct provider values in the live Rabdi testnet.\n\nI read the schema tag from the SDK (`arkiv.schema`, per `schema/schema.ts`), then paged through every entity tagged `golem.reputation.rental.v1` in key order and collected the `provider` attribute:\n\n- The schema matched 23,466 entities, which equals the count the node returned on the first page and the number I fetched. All 23,466 carry a `provider` value.\n- Exact and lowercased values both give 1,028, so there is no address-casing duplication.\n\nCaveat: the traversal spanned about 235 blocks (roughly 1734649 to 1734712+), so it is not an atomic snapshot. Entities created or deleted during the walk could have been missed or double-counted, and I did not re-run it to check stability. The scripts are `probe2.mjs` and `out2.txt` in the project folder.\n\nANSWER: 1028",
+  "turns": 24,
+  "cost_usd": 0.018547610000000003,
+  "output_tokens": 8121,
+  "seconds": 305
+}

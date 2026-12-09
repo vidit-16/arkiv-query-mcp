@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-avg",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The average `glm_first_hour` across the 23,466 rentals that have one is 0.116240848…, which rounds to 0.1162.\n\nI scanned the whole `golem.reputation.rental.v1` schema (scan complete, block 1733088). The aggregate counted 23,466 entities with a value, matching the schema total, so every rental in the schema has the field. The sum is 2727.707749104, with min 0.004 and max 1.23.\n\nANSWER: 0.1162",
+  "turns": 4,
+  "cost_usd": 0.0013755899999999999,
+  "output_tokens": 782,
+  "seconds": 28
+}

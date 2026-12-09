@@ -1,0 +1,10 @@
+{
+  "id": "strike-settled-max",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The largest `settledAt` among `strike.rounds` entities on the Rabdi testnet is 1794210875785 (raw u64 value, in milliseconds).\n\n- **Population:** the `strike.rounds` schema tag matches 575 entities. A paged scan returned all 575, with none skipped, and every one has a `settledAt` u64 value.\n- **Max:** a node-side sort on `settledAt` descending and a full scan both gave 1794210875785, on entity `0x8146b7ea292b42672e48abed99e30c6fa2bb100a6450382dffb571956689fbd7`.\n\nI took \"strike.rounds\" to be the `arkiv.schema` tag, since no schema is named `strike` and no entity has a bare `strike` or `rounds` attribute. I removed my scratch probe scripts afterwards.\n\nANSWER: 1794210875785",
+  "turns": 17,
+  "cost_usd": 0.01455929,
+  "output_tokens": 8372,
+  "seconds": 60
+}

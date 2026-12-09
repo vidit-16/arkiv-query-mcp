@@ -1,0 +1,10 @@
+{
+  "id": "rental-providers",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "**1028** distinct providers appear in `golem.reputation.rental.v1`.\n\nI read every entity tagged with that schema (`arkiv.schema = \"golem.reputation.rental.v1\"`) from the live Rabdi testnet, paging through all of them. Each entity's `provider` attribute was counted as a distinct value, normalised to lowercase.\n\n- **Entities:** 23,466 matched the count query and 23,466 were fetched, all with unique keys.\n- **Provider attribute:** every entity has one, of type `str`, and every value is a well-formed 40-hex-character address.\n- **Distinct providers:** 1,028, the same before and after lowercasing.\n\nI counted the `provider` attribute only. The `data` blob also contains a provider field, which I did not cross-check.\n\nANSWER: 1028",
+  "turns": 18,
+  "cost_usd": 0.01228978,
+  "output_tokens": 6308,
+  "seconds": 169
+}

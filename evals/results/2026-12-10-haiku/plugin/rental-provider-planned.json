@@ -1,0 +1,10 @@
+{
+  "id": "rental-provider-planned",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "**Answer: 0.** None of the 175 rentals for provider `0x795912406a437d8e7bd8027f36c2b1be7ab839db` ended with `end = \"planned\"`.\n\nHow I got there, against the live Rabdi chain at block ~1734646:\n\n- **Schema:** I selected entities tagged `arkiv.schema = golem.reputation.rental.v1`. The provider is stored in the `provider` str attribute, and the outcome in the `end` str attribute.\n- **Provider match:** 175 entities. I matched the provider case-insensitively across all 23,466 rentals in the schema, and all 175 are stored as the same lowercase string. Uppercase and no-`0x` variants return no rows.\n- **Outcome breakdown for this provider:** `provider_ended` 171, `requestor_fault` 2, `unresponsive` 1, `start_failed` 1, `planned` 0.\n- **Cross-check:** `planned` is a real end value (4,133 rentals chain-wide), so the zero for this provider is not a spelling mismatch. A direct `provider` + `end = \"planned\"` filter also returns 0.\n\nI took \"ended as planned\" to mean `end = \"planned\"`. The rental `data` blob also carries an `outcome.end` field, which I did not check, so if the question means that field, the count could differ.\n\nI left the probe scripts (`probe1.mjs` to `probe6.mjs`) in the workspace folder.\n\nANSWER: 0",
+  "turns": 17,
+  "cost_usd": 0.014643219999999998,
+  "output_tokens": 9023,
+  "seconds": 396
+}

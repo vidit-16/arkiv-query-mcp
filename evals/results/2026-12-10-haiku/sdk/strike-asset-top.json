@@ -1,0 +1,10 @@
+{
+  "id": "strike-asset-top",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "BTC has the most rounds in `strike.rounds`, with 523 of the 575 entities on the live Rabdi testnet. The next largest is SOL with 28.\n\nI found the schema by tallying `arkiv.schema` across the entities that carry an `asset` attribute. Then I paged through all 575 `strike.rounds` entities and counted the `asset` values. Every entity has an `asset` string, and the values are all uppercase tickers, so there are no case or spelling variants to merge.\n\nI deleted my temporary probe scripts from the folder afterwards.\n\nANSWER: BTC",
+  "turns": 12,
+  "cost_usd": 0.00986751,
+  "output_tokens": 6110,
+  "seconds": 55
+}

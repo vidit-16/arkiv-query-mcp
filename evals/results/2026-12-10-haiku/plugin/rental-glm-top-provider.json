@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-top-provider",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The provider with the highest summed `glm_first_hour` is `0x795912406a437d8e7bd8027f36c2b1be7ab839db`, with a total of 36.4. The runner-up is `0xdf3c24586bf8b8c2d4243edae4c127d77e3e5fe1` at 33.072.\n\nI paged through every entity tagged `arkiv.schema = golem.reputation.rental.v1` on the live Rabdi testnet: 23,466 entities, all unique keys. Every one has a `glm_first_hour` attribute of type `dec`, so none were skipped. I summed the values per `provider` attribute using exact decimal arithmetic. No provider appears under more than one address casing, so no totals were split across variants.\n\nThe scripts are `sum.mjs` and `probe.mjs` in the project folder, and the full per-provider output is in `sum.out`.\n\nANSWER: 0x795912406a437d8e7bd8027f36c2b1be7ab839db",
+  "turns": 14,
+  "cost_usd": 0.011661230000000002,
+  "output_tokens": 5210,
+  "seconds": 252
+}

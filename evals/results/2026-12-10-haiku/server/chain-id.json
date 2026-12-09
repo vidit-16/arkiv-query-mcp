@@ -1,0 +1,10 @@
+{
+  "id": "chain-id",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The Rabdi testnet reports chain ID 7794095 from the live `chain_status` call, at block 1734349.\n\nANSWER: 7794095",
+  "turns": 2,
+  "cost_usd": 0.00055681,
+  "output_tokens": 89,
+  "seconds": 5
+}

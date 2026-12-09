@@ -1,0 +1,10 @@
+{
+  "id": "rental-stage-top",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The most common `stage` value in `golem.reputation.rental.v1` is **started**.\n\nCounts across all 23,466 entities with that schema tag:\n\n| stage | count |\n| --- | --- |\n| started | 8,874 |\n| benchmarked | 8,224 |\n| worked | 6,313 |\n| agreement | 55 |\n\nEvery entity has a `stage`, so there were no missing values. `stage` is declared non-indexed, so I couldn't filter on it. Instead I paged through every entity with `select` and tallied client-side. The chain advanced from block 1734438 to 1734499 during the first scan, so the scan isn't a single snapshot. A second full scan gave identical counts, so the ranking looks stable. The gap between started and benchmarked is 650, so a small amount of churn wouldn't change the answer.\n\nThe scripts are `count.mjs`, `stage.mjs` and `tally.mjs` in the working folder.\n\nANSWER: started",
+  "turns": 13,
+  "cost_usd": 0.01071229,
+  "output_tokens": 5230,
+  "seconds": 286
+}

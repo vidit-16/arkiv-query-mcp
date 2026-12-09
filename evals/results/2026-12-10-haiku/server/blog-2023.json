@@ -1,0 +1,10 @@
+{
+  "id": "blog-2023",
+  "arm": "server",
+  "model": "haiku",
+  "text": "In `golem_blog_post_v1` on the Rabdi testnet, 21 entities have `published_at` inside 2023 UTC.\n\nI counted with an inclusive range filter on the `u64` attribute `published_at`, from 1672531200000 (2023-01-01T00:00:00Z) to 1704067199999 (2023-12-31T23:59:59.999Z). The schema has 960 entities in total. A follow-up aggregate over the same 21 matches was complete, with values from 1675155566000 (2023-01-31) to 1702987418000 (2023-12-19), so all are inside the year.\n\nANSWER: 21",
+  "turns": 6,
+  "cost_usd": 0.00172026,
+  "output_tokens": 1097,
+  "seconds": 12
+}

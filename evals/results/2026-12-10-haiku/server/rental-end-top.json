@@ -1,0 +1,10 @@
+{
+  "id": "rental-end-top",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The most common `end` value in `golem.reputation.rental.v1` is `requestor_fault`, with 7,411 of 23,466 entities.\n\nThe scan covered every entity in the schema (`complete: true`, 23,466 scanned at block 1733035), and the eight group counts add up to that total. The full breakdown:\n\n| end | count |\n|---|---|\n| requestor_fault | 7,411 |\n| start_failed | 4,827 |\n| planned | 4,133 |\n| price_rejected | 3,454 |\n| provider_ended | 1,831 |\n| unresponsive | 1,412 |\n| operator_stop | 263 |\n| unknown | 135 |\n\nANSWER: requestor_fault",
+  "turns": 4,
+  "cost_usd": 0.00136909,
+  "output_tokens": 731,
+  "seconds": 30
+}

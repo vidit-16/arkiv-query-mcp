@@ -1,0 +1,10 @@
+{
+  "id": "scam-category-top",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The most common `category` in `scam_report` is `exploit`, with 334 of 782 entities.\n\nI found the schema by its `arkiv.schema` tag, which the SDK README says every named-schema entity carries. I paged through all 782 entities and tallied `category`, which gave exploit 334, phishing 309, sanctioned 128, and scam 11. Server-side counts for each category gave the same numbers, and the four sum to 782. No entities were skipped or missing a category.\n\nANSWER: exploit",
+  "turns": 11,
+  "cost_usd": 0.00777898,
+  "output_tokens": 4156,
+  "seconds": 38
+}

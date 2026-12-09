@@ -1,0 +1,10 @@
+{
+  "id": "scam-address-category",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The address 0x000000000000Be0aB658f92dddAc29d6dF19a3Be is reported under the category `exploit`.\n\nI found one `scam_report` entity for this address on the Rabdi testnet. Its `category` attribute is `exploit`, and its `source` is `list`. The `reason` field decodes to \"Exactly Protocol Exploiter 4 (eth-labels: exploit)\". An indexed `address` lookup returned that one record, and a full scan of all 782 `scam_report` entities, comparing addresses case-insensitively, found the same single record.\n\nANSWER: exploit",
+  "turns": 8,
+  "cost_usd": 0.00629531,
+  "output_tokens": 3156,
+  "seconds": 32
+}

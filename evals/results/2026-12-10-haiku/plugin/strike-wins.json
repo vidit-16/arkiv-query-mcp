@@ -1,0 +1,10 @@
+{
+  "id": "strike-wins",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "123 rounds in `strike.rounds` have `outcome` equal to `win`.\n\nI read this from the live Rabdi testnet at block 1735123. I used the SDK's `eq` predicate on `outcome` and `arkiv.schema`, which are both indexed, so the filter ran on the chain. A `count()` with `arkiv.schema = \"strike.rounds\"` AND `outcome = \"win\"` returned 123. The `strike.rounds` schema has 575 entities in total. The 131 entities with `outcome = \"win\"` across all schemas include 8 `bynomo.bets` entities, which I excluded.\n\nI used the exact string `win`. I did not check for case variants such as `Win`.\n\nANSWER: 123",
+  "turns": 19,
+  "cost_usd": 0.013936159999999998,
+  "output_tokens": 7807,
+  "seconds": 71
+}

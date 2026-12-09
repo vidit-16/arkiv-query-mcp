@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-max",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The largest `glm_first_hour` in `golem.reputation.rental.v1` is 1.23.\n\nI ran a full scan of all 23,466 matching entities at block 1733096, and the scan was complete. Across those entities the minimum is 0.004 and the average is about 0.1162.\n\nANSWER: 1.23",
+  "turns": 4,
+  "cost_usd": 0.00128403,
+  "output_tokens": 636,
+  "seconds": 22
+}

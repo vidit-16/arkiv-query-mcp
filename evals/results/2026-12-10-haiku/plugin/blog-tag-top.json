@@ -1,0 +1,10 @@
+{
+  "id": "blog-tag-top",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The most common `primary_tag` in `golem_blog_post_v1` is **\"blockchain\"**, with 342 of the 960 entities.\n\nI read all 960 entities (matching the schema count) with offset pagination at block 1735534, and tallied `primary_tag` client-side. Pagination reported no skipped rows, so the tally covers every entity.\n\nTop tags:\n- blockchain: 342\n- \"\" (empty string): 200\n- community: 191\n- decentralization: 78\n- golem-project: 57\n\nThe empty-string tag is a real stored value, so I counted it as its own group. It ranks second, so it doesn't change the answer.\n\nThe scripts are in the workspace: `tally.mjs` does the count, and `probe.mjs` was a one-off check of the schema count and a sample row. Delete `probe.mjs` if you don't want it.\n\nANSWER: blockchain",
+  "turns": 9,
+  "cost_usd": 0.009910219999999999,
+  "output_tokens": 4412,
+  "seconds": 34
+}

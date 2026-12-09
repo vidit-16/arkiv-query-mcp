@@ -1,0 +1,10 @@
+{
+  "id": "blog-latest-slug",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The entity with the largest `published_at` in `golem_blog_post_v1` has slug `ethereum-economic-zone-eez-ecosystem-project-arkiv`.\n\n- **Sorted query:** Sorting by `published_at` (u64, descending) puts this entity first, with `published_at` = 1795522958000 (ms, about 2026-11-23). It is a `post`, with key `0xa687e3d0…d1c7fbd`.\n- **Cross-check:** A complete scan of all 960 entities returned a max of 1795522958000, the same value.\n\nANSWER: ethereum-economic-zone-eez-ecosystem-project-arkiv",
+  "turns": 5,
+  "cost_usd": 0.0019491400000000002,
+  "output_tokens": 1182,
+  "seconds": 15
+}

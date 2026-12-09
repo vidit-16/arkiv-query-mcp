@@ -1,0 +1,10 @@
+{
+  "id": "strike-up-wins",
+  "arm": "server",
+  "model": "haiku",
+  "text": "In `strike.rounds`, 78 rounds have direction UP and outcome win.\n\nI checked the attribute values first: `direction` takes only \"UP\" (313 rounds) and \"DOWN\" (262), and `outcome` takes only \"win\" (123), \"loss\" (435) and \"tie\" (17). All 575 rounds were scanned, so there are no case variants to miss. The filtered count was then run on the live chain at block 1734315.\n\nANSWER: 78",
+  "turns": 5,
+  "cost_usd": 0.00141257,
+  "output_tokens": 820,
+  "seconds": 11
+}

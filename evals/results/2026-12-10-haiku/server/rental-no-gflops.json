@@ -1,0 +1,10 @@
+{
+  "id": "rental-no-gflops",
+  "arm": "server",
+  "model": "haiku",
+  "text": "There are **11,322** rentals in `golem.reputation.rental.v1` with no `gflops_all` attribute.\n\n- **Total:** `count_entities` reports 23,466 rentals with this schema.\n- **Method:** `gflops_all` is not filterable, so a direct \"exists\" count isn't usable (it returned 0, which is not a real answer). I ran a complete scan with `aggregate` and `group_count` instead. Both read all 23,466 entities (`complete: true`).\n- **Result:** 12,144 rentals have a numeric `gflops_all` (dec), and 11,322 are unset. `group_count` labels the unset group \"(not set)\" with the same 11,322, and 12,144 + 11,322 = 23,466, so no rental has a non-numeric value.\n- **Caveat:** These figures come from a live chain. The scans ran at blocks 1734283 and 1734299, so the count may shift as new rentals are written.\n\nANSWER: 11322",
+  "turns": 6,
+  "cost_usd": 0.00203243,
+  "output_tokens": 1755,
+  "seconds": 60
+}

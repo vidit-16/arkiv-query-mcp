@@ -1,0 +1,10 @@
+{
+  "id": "blog-2023",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "Twenty-one `golem_blog_post_v1` entities have `published_at` inside 2023 UTC, according to both a server-side filtered count and a full scan of every tagged entity on the live Rabdi testnet.\n\n- **Setup:** SDK 1.0.1 is installed, which is within the plugin's supported `>=1.0.0 <2` range. The client comes from `client.mjs`.\n- **Schema tag:** the entities carry an `arkiv.schema` attribute with value `golem_blog_post_v1`. There are 960 tagged entities at block 1735564.\n- **Field:** `published_at` is a `u64`, indexed, on every one of the 960 entities. None are missing it and none use another type.\n- **Window:** 2023-01-01T00:00:00Z (1672531200000) inclusive to 2024-01-01T00:00:00Z (1704067200000) exclusive.\n- **Filtered count:** `count` with the tag plus `published_at >= start` and `< end` returned 21.\n- **Full scan:** I paged all 960 entities by `$key` and got 960 distinct keys, with 21 whose `published_at` falls in the window. No entity sat within a day of either boundary.\n\nThe count depends on that tag. Anyone can write an entity with a similar name or without the tag, and those are not counted here. The chain state can also change after block 1735564.\n\nI deleted the scratch scripts I wrote in the project folder.\n\nANSWER: 21",
+  "turns": 14,
+  "cost_usd": 0.01177836,
+  "output_tokens": 6541,
+  "seconds": 51
+}

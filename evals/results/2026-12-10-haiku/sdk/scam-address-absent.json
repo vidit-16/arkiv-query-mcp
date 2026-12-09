@@ -1,0 +1,10 @@
+{
+  "id": "scam-address-absent",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "No, 0xdEaD is not reported in `scam_report`.\n\n- **Where `scam_report` lives:** it is not an attribute name or a `type`/`kind` value. It is the schema tag stored in `arkiv.schema`, and 782 entities on the testnet carry it.\n- **What I checked:** I read all 782 of those entities by key, across three blocks (1735175–1735177), and compared each entity's `address` field to 0x000…dEaD, case-insensitively. Zero matched. I also searched every attribute value in that set for 0xdEaD, and found none. A direct indexed filter on `address` returned 0 as well.\n- **Sanity check:** the same lookup finds a known `scam_report` address (0x252A8Bd2…3Bce), so the method works.\n- **Related but out of scope:** 0xdEaD is the `$owner` of 81 entities on the chain, but none of them is a `scam_report` entry.\n\nI removed my scratch scripts after the checks. The folder's `client.mjs` and the SDK were not changed.\n\nANSWER: false",
+  "turns": 14,
+  "cost_usd": 0.014242710000000002,
+  "output_tokens": 8504,
+  "seconds": 70
+}

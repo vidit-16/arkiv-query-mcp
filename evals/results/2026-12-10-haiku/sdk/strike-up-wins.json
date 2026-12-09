@@ -1,0 +1,10 @@
+{
+  "id": "strike-up-wins",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "78 rounds on the Rabdi testnet have direction UP and outcome win.\n\nI took \"strike.rounds\" to mean the entity schema `strike.rounds` (the `arkiv.schema` attribute). The chain holds 575 entities with that schema. Paginating through all of them gave 78 with `direction = \"UP\"` and `outcome = \"win\"`, and a count query with the same filters also returned 78. Direction and outcome use only the uppercase/lowercase values shown in the tally, so no casing variants were missed. Scratch scripts were removed; no files were otherwise changed.\n\nANSWER: 78",
+  "turns": 18,
+  "cost_usd": 0.013947890000000001,
+  "output_tokens": 9027,
+  "seconds": 70
+}

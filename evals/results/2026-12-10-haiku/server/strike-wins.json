@@ -1,0 +1,10 @@
+{
+  "id": "strike-wins",
+  "arm": "server",
+  "model": "haiku",
+  "text": "There are 123 rounds in `strike.rounds` with `outcome` equal to `win`.\n\nI checked this two ways on the live chain. A filtered count for `outcome = \"win\"` returned 123. A full scan grouped by `outcome` covered all 575 rounds (complete, nothing cut off) and gave `loss` 435, `win` 123, `tie` 17. The values are all lowercase, so no spelling variants needed merging.\n\nANSWER: 123",
+  "turns": 5,
+  "cost_usd": 0.0012824300000000002,
+  "output_tokens": 632,
+  "seconds": 10
+}

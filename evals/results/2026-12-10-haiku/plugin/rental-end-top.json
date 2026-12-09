@@ -1,0 +1,10 @@
+{
+  "id": "rental-end-top",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The most common `end` value in `golem.reputation.rental.v1` is `requestor_fault`, with 7,411 of 23,466 entities.\n\nI found the entities by filtering on the `arkiv.schema` attribute, which the SDK uses to tag entities with their schema name. I then paged through all of them by `$key` and tallied `end`. The counts are:\n\n| end | count |\n|---|---|\n| requestor_fault | 7,411 |\n| start_failed | 4,827 |\n| planned | 4,133 |\n| price_rejected | 3,454 |\n| provider_ended | 1,831 |\n| unresponsive | 1,412 |\n| operator_stop | 263 |\n| unknown | 135 |\n\nEvery entity had an `end` value, and the eight counts sum to the 23,466 total. The scan ran across blocks 1734411 to 1734473, so entities written mid-scan could be missed. The margin over the runner-up (`start_failed`, 4,827) is large enough that this is unlikely to change the answer.\n\nI left the workspace clean; the temporary scripts are deleted.\n\nANSWER: requestor_fault",
+  "turns": 15,
+  "cost_usd": 0.013326920000000003,
+  "output_tokens": 6091,
+  "seconds": 167
+}

@@ -1,0 +1,10 @@
+{
+  "id": "strike-net",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "Over the 575 `strike.rounds` entities on the live Rabdi testnet, total payout minus total stake is **-76.2100** (payout 74.94, stake 151.150001).\n\n- **Schema tag:** the rounds are identified by the `arkiv.schema` attribute equal to `strike.rounds`. I found this by probing for `strike`-prefixed schema tags, since the entities don't carry a `strike` attribute or `rounds` field.\n- **Fields:** `payout` and `stake` are present and of type `dec` on all 575 entities. None were skipped or mistyped.\n- **Completeness:** I paged through with a stable `$key` ordering, deduplicated to 575 unique keys, and `client.count()` also returns 575.\n- **Arithmetic:** I summed in 18-decimal fixed-point with BigInt to avoid float error.\n\nANSWER: -76.2100",
+  "turns": 17,
+  "cost_usd": 0.014569150000000001,
+  "output_tokens": 8582,
+  "seconds": 68
+}

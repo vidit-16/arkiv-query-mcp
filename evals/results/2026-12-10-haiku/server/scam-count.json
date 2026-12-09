@@ -1,0 +1,10 @@
+{
+  "id": "scam-count",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The `scam_report` schema has 782 entities, according to a live count at block 1734329.\n\nANSWER: 782",
+  "turns": 2,
+  "cost_usd": 0.00059824,
+  "output_tokens": 192,
+  "seconds": 6
+}

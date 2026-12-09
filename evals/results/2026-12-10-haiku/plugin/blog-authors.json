@@ -1,0 +1,10 @@
+{
+  "id": "blog-authors",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "There are 9 distinct `primary_author` values in `golem_blog_post_v1` on the Rabdi testnet.\n\nI filtered entities on the `arkiv.schema` tag set to `golem_blog_post_v1` and read every page ordered by `$key`. That gave 960 entities, which matches the chain's own count. All 960 have a `primary_author` attribute, and none were skipped. The values are:\n\n| primary_author | entities |\n|---|---|\n| golem | 643 |\n| mattias | 136 |\n| stanislaw | 80 |\n| mp | 48 |\n| costanza | 33 |\n| nicolas | 11 |\n| phillip | 5 |\n| lee | 3 |\n| alexey | 1 |\n\nThe values are all lowercase and distinct, so there are no case or whitespace variants to merge.\n\nANSWER: 9",
+  "turns": 10,
+  "cost_usd": 0.0090193,
+  "output_tokens": 4291,
+  "seconds": 39
+}

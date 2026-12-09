@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-over-half",
+  "arm": "server",
+  "model": "haiku",
+  "text": "There are **160** rentals in `golem.reputation.rental.v1` with `glm_first_hour` above 0.5.\n\n`glm_first_hour` is a decimal attribute and isn't filterable, so I couldn't query on it directly. Instead I sorted all 23,466 matching rentals by `glm_first_hour` descending and found where the values drop to 0.5 or below:\n\n- Sorted position 159 (0-based) has value 0.522, and position 160 has 0.468. The sort is descending, so positions 0–159 are all at least 0.522 and everything from position 160 on is at most 0.468.\n- A grouped count over the full set confirmed the scan was complete (23,466 scanned, 753 distinct values), but it only returned the top 200 values, so I used the sorted positions for the exact figure.\n\nANSWER: 160",
+  "turns": 28,
+  "cost_usd": 0.0130848,
+  "output_tokens": 8346,
+  "seconds": 76
+}

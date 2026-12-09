@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed-providers",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The answer is 418, from the live chain.\n\n- The schema `golem.reputation.rental.v1` has 23,466 matching entities. The rental outcome is stored in the filterable `end` attribute, and `start_failed` is one of its values (4,827 rentals have it).\n- A group-count of `provider` over those 4,827 rentals was a complete scan (`complete: true`, at block 1733080) and reports 418 distinct providers.\n- The tool returns only the top 200 groups by count, so I'm relying on its `distinct_values` figure for the full 418. I did not list the remaining 218 individually. All providers I could see are lowercase hex, so I didn't check for case-variant duplicates.\n\nANSWER: 418",
+  "turns": 6,
+  "cost_usd": 0.0044738,
+  "output_tokens": 1723,
+  "seconds": 48
+}

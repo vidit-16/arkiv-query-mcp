@@ -1,0 +1,10 @@
+{
+  "id": "strike-settled-max",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The largest `settledAt` across all 575 `strike.rounds` entities is **1794210875785**. Two independent reads agree: an aggregate over all 575 matches (complete scan) gave max 1794210875785, and a descending sort on `settledAt` returned the same value first. The attribute is a u64 with no units recorded on the chain. The chain's current block time is 2026-12-09T22:23:30Z, so the value is a millisecond epoch timestamp rather than seconds, but I haven't confirmed the unit from the schema.\n\nANSWER: 1794210875785",
+  "turns": 5,
+  "cost_usd": 0.00154807,
+  "output_tokens": 956,
+  "seconds": 11
+}

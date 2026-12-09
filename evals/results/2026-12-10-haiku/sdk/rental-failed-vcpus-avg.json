@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed-vcpus-avg",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The average vcpus across rentals that ended as `start_failed` is **6.06** (29,258 total vcpus over 4,827 rentals).\n\nI queried the `golem.reputation.rental.v1` schema on the live Rabdi testnet, filtering on the top-level `end = \"start_failed\"` attribute and reading the top-level `vcpus` (u64) attribute. Checks on the result:\n\n- The 4,827 matching entities have 4,827 distinct `rental` values, so no rental is counted twice.\n- Every entity has a u64 `vcpus` value, with none missing.\n- The total count was the same on two separate queries, so the data was stable while I read it.\n\nI used the top-level `vcpus` attribute rather than the `vcpus` field inside the blob in `data`. The two agree on the entities I inspected. The scratch scripts are `probe1.mjs` through `probe4.mjs` in the working folder.\n\nANSWER: 6.06",
+  "turns": 11,
+  "cost_usd": 0.0103257,
+  "output_tokens": 6255,
+  "seconds": 78
+}

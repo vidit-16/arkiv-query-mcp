@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed-providers",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "Across the live Rabdi testnet, 418 distinct providers have at least one rental that ended as `start_failed`.\n\n- **How I found it:** rental entities carry the schema tag `arkiv.schema = golem.reputation.rental.v1`. I filtered on that tag plus `end = start_failed`, and paged through all matches by key. That returned 4,827 rentals, all with `skipped = 0`.\n- **Provider field:** I counted distinct values of the indexed `provider` attribute, lowercased. Raw and lowercased counts are both 418.\n- **Cross-check:** for all 4,827 rentals, the `outcome.end` in the decoded `data` JSON is `start_failed`, and its `provider` matches the attribute. The full `end` distribution across the 23,466 rentals has no spelling or case variants of `start_failed`.\n- **Scope:** this is the set of entities live at block about 1,734,393. Entities that have already expired are not visible, so the count reflects current chain state.\n\nANSWER: 418",
+  "turns": 15,
+  "cost_usd": 0.01719942,
+  "output_tokens": 9416,
+  "seconds": 266
+}

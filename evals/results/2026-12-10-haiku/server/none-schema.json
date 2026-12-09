@@ -1,0 +1,10 @@
+{
+  "id": "none-schema",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The live Rabdi testnet returns 0 entities for the schema `does.not.exist.v9`. The count was read at block 1734344, the current head at the time of the query.\n\nANSWER: 0",
+  "turns": 3,
+  "cost_usd": 0.00066949,
+  "output_tokens": 250,
+  "seconds": 5
+}

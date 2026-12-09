@@ -1,0 +1,10 @@
+{
+  "id": "rental-count",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The `golem.reputation.rental.v1` schema has 23,466 entities on the Rabdi testnet. The count was read at block 1733030, which is the current chain head.\n\nANSWER: 23466",
+  "turns": 3,
+  "cost_usd": 0.00315349,
+  "output_tokens": 201,
+  "seconds": 7
+}

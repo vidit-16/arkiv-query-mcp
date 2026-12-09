@@ -1,0 +1,10 @@
+{
+  "id": "rental-vcpus-32",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "There are 2,685 rentals with `vcpus` of 32 or more in `golem.reputation.rental.v1`.\n\nI found this by scanning every rental record on the live Rabdi testnet, not by a server-side filter:\n\n- **Scope:** the rental schema marker is the `arkiv.schema` attribute, and 23,466 entities carry `golem.reputation.rental.v1`. The scan returned exactly 23,466 unique keys with no duplicates.\n- **Why not a direct filter:** `vcpus` is stored as `u64` on rentals, but it is not indexed there (`indexed: false`). Every server-side `vcpus` filter returned 0, so I paged through all records by `$key`, reading only `vcpus`.\n- **Result:** all 23,466 rentals have a `u64` `vcpus`. 2,685 are at least 32, and 20,781 are below 32.\n- **Not counted:** the 135 entities with `vcpus` ≥ 32 come from `golem.reputation.provider.v1`, which are providers, not rentals. Rental records also contain a `measured.vcpus` value inside a JSON `data` blob; I used the top-level `vcpus` attribute, as the question asks.\n\nThe probe and scan scripts are in the working folder (`probe1.mjs` to `probe7.mjs`, `scan.mjs`). The scan ran against the live chain, so the count is as of the scan, not a fixed snapshot.\n\nANSWER: 2685",
+  "turns": 21,
+  "cost_usd": 0.018671780000000002,
+  "output_tokens": 12238,
+  "seconds": 256
+}

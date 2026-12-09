@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed-providers",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "418 different providers have at least one rental that ended as `start_failed`.\n\nI read the live Rabdi testnet with the installed SDK (1.0.1) and the `client.mjs` in this folder:\n\n- **Scope:** entities tagged `arkiv.schema = golem.reputation.rental.v1`. The chain reports 23,466 of them, and I fetched all of them by paging at the node's 100-row limit. None were skipped.\n- **Outcome field:** the `end` attribute. 4,827 entities have `end = start_failed`.\n- **Provider field:** the `provider` attribute. Addresses were compared lowercased; the raw and lowercased counts are both 418.\n- **Consistency:** each rental has exactly one entity, so no rental has conflicting outcomes.\n- **Cross-check:** the outcome totals across all `end` values sum to 23,466.\n\nCaveats: the query reads current state, so entities written while the paging ran could shift the count. I did not check the `outcome.end` value inside the `data` bytes, which is a separate copy of the outcome.\n\nSources: the SDK query builder and selection source in `node_modules/@arkiv-network/sdk/src/query/` (page limit `MAX_LIMIT = 100` in `engine.ts`; `skipped` and `count` semantics in `queryBuilder.ts` and `queryResult.ts`).\n\nANSWER: 418",
+  "turns": 13,
+  "cost_usd": 0.011191540000000002,
+  "output_tokens": 5514,
+  "seconds": 220
+}

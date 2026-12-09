@@ -1,0 +1,10 @@
+{
+  "id": "rental-stage-top",
+  "arm": "server",
+  "model": "haiku",
+  "text": "In `golem.reputation.rental.v1`, the most common `stage` is **started**, with 8,874 of 23,466 entities. The full scan completed at block 1733047.\n\n| stage | count |\n|---|---|\n| started | 8,874 |\n| benchmarked | 8,224 |\n| worked | 6,313 |\n| agreement | 55 |\n\nThe first `group_count` call stopped at 10,000 entities, so I resumed it twice to cover all 23,466. The four counts sum to the total.\n\nANSWER: started",
+  "turns": 5,
+  "cost_usd": 0.00162259,
+  "output_tokens": 708,
+  "seconds": 33
+}

@@ -1,0 +1,10 @@
+{
+  "id": "strike-stake-sum",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The total stake across all 575 `strike.rounds` entities is 151.1500001, which rounds to 151.1500. The scan was complete (575 of 575 matches read, all with a stake value) at block 1734319.\n\nANSWER: 151.1500",
+  "turns": 4,
+  "cost_usd": 0.0013060700000000003,
+  "output_tokens": 696,
+  "seconds": 11
+}

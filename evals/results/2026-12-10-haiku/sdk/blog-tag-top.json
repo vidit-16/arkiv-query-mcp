@@ -1,0 +1,10 @@
+{
+  "id": "blog-tag-top",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The `primary_tag` with the most entities in `golem_blog_post_v1` is `blockchain`, with 342 of 960 entities.\n\nI filtered on the indexed schema-tag attribute `arkiv.schema = \"golem_blog_post_v1\"`, which the SDK writes for named schemas. The count and the paged read both returned 960 entities, with no skipped rows and no duplicate keys. Next after `blockchain` are an empty-string tag (200), `community` (191) and `decentralization` (78). `blockchain` leads whether or not the empty-string value is counted.\n\nI ran the queries at block 1735172. The chain is live, so a later read could differ slightly.\n\nANSWER: blockchain",
+  "turns": 11,
+  "cost_usd": 0.008307120000000001,
+  "output_tokens": 4465,
+  "seconds": 38
+}

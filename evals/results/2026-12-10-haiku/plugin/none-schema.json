@@ -1,0 +1,10 @@
+{
+  "id": "none-schema",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The schema `does.not.exist.v9` has 0 entities on the Rabdi testnet.\n\nThe SDK tags every entity written through a named schema with an indexed `arkiv.schema` attribute. I counted entities whose `arkiv.schema` equals `does.not.exist.v9` using `client.count()` with `eq`/`str` from the installed SDK (1.0.1). The count returned 0.\n\nTo check that the count path works, I counted all entities that carry any `arkiv.schema` tag. That returned 150,172, and sampled rows showed real schema tags such as `postgres-to-entity-rabdi-v1/p2e_rabdi_demo_tasks`. So the zero is not an artifact of the query path.\n\nI deleted my scratch script from the project folder afterwards.\n\nANSWER: 0",
+  "turns": 9,
+  "cost_usd": 0.007334560000000001,
+  "output_tokens": 3466,
+  "seconds": 29
+}

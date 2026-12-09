@@ -1,0 +1,10 @@
+{
+  "id": "chain-id",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The live RPC call `eth_chainId` returned 7794095, and the SDK's `rabdi` chain definition has the same value.\n\nANSWER: 7794095",
+  "turns": 2,
+  "cost_usd": 0.0012482600000000002,
+  "output_tokens": 404,
+  "seconds": 6
+}

@@ -1,0 +1,10 @@
+{
+  "id": "scam-address-absent",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The address `0x000000000000000000000000000000000000dEaD` is not in `scam_report`.\n\n- An exact match on `address` (type `addr`) across the 782 `scam_report` entities returned 0 results. I also tried the all-lowercase form, which also returned 0.\n- A full scan grouped by `address` covered all 782 entities (complete, block 1734338). Its output was cut at the top 200 groups, so it does not list every address. The filtered query is the definitive check.\n\nANSWER: false",
+  "turns": 7,
+  "cost_usd": 0.00429649,
+  "output_tokens": 1337,
+  "seconds": 16
+}

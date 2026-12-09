@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed",
+  "arm": "server",
+  "model": "haiku",
+  "text": "In the live Arkiv Rabdi testnet, 4,827 entities in the `golem.reputation.rental.v1` schema have `end` equal to `start_failed`. The count was read at block 1733031. The schema has 23,466 matching entities in total. The `end` attribute is a filterable string, so the filter was an exact string match.\n\nANSWER: 4827",
+  "turns": 3,
+  "cost_usd": 0.00357187,
+  "output_tokens": 628,
+  "seconds": 8
+}

@@ -1,0 +1,10 @@
+{
+  "id": "strike-wallets",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "Nine different wallets played in `strike.rounds`.\n\nI queried the live testnet for every entity tagged `arkiv.schema = 'strike.rounds'`. The node reported 575 matches, and I fetched all 575. Each one has a `wallet` attribute (type `addr`), and I counted distinct values case-insensitively, giving nine. Every entity has a `wallet` value. The `$owner` and `$creator` fields are the same address for all 575 entities, so they don't identify players; the `wallet` attribute does. Only entities still live at block 1735150 are counted, so rounds that have already expired are not included.\n\nThe scratch scripts are in `runs/2026-12-10-haiku/sdk/scratch/`.\n\nANSWER: 9",
+  "turns": 10,
+  "cost_usd": 0.00837489,
+  "output_tokens": 4915,
+  "seconds": 42
+}

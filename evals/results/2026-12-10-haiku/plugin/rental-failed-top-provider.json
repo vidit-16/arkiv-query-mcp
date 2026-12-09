@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed-top-provider",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The provider with the most `start_failed` rentals in `golem.reputation.rental.v1` is `0x2ae049e4e208cffb5f14701dca997f5bb790630c`, with 144 rentals. The runner-up, `0xe1e1fffd12c0246c26b70b5b9a358ad807c3325e`, has 141.\n\nHow I got there:\n- **Schema:** The SDK is 1.0.1. Entities tagged `arkiv.schema = golem.reputation.rental.v1` carry indexed `end`, `provider`, `rental` and `ended_at` columns. \"Ended as start_failed\" maps to `end = \"start_failed\"`.\n- **Totals:** The chain has 23,466 rentals with that schema tag, and 4,827 of them have `end = start_failed`. A prefix check on `start` also returns 4,827, so there are no near-miss spellings to add.\n- **Tally:** I paged through all 4,827 matches (100 per page) and grouped them by `provider`. That gives 418 distinct providers and 4,827 unique rental keys.\n- **Check:** A filtered count for each of the top two providers returned 144 and 141, matching the tally.\n\nThe scripts I wrote (`explore*.mjs`, `tally.mjs`, `verify.mjs`) are in the project folder.\n\nANSWER: 0x2ae049e4e208cffb5f14701dca997f5bb790630c",
+  "turns": 13,
+  "cost_usd": 0.01111458,
+  "output_tokens": 5716,
+  "seconds": 87
+}

@@ -1,0 +1,10 @@
+{
+  "id": "blog-authors",
+  "arm": "server",
+  "model": "haiku",
+  "text": "There are 9 distinct `primary_author` values in `golem_blog_post_v1`.\n\nThe schema has 960 entities, and a full scan of all 960 came back complete. The per-author counts sum to 960, so every entity has a `primary_author` value. The values and counts are:\n\n| primary_author | count |\n|---|---|\n| golem | 643 |\n| mattias | 136 |\n| stanislaw | 80 |\n| mp | 48 |\n| costanza | 33 |\n| nicolas | 11 |\n| phillip | 5 |\n| lee | 3 |\n| alexey | 1 |\n\nANSWER: 9",
+  "turns": 4,
+  "cost_usd": 0.0012312199999999999,
+  "output_tokens": 642,
+  "seconds": 12
+}

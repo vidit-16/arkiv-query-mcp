@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed-vcpus-avg",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The average is **6.06** vCPUs across 4,827 rentals with `end = \"start_failed\"`.\n\n- **Entity set:** I filtered on the indexed `arkiv.schema = golem.reputation.rental.v1` tag and the indexed `end = start_failed` column. The chain's count at block 1734943 was 4,827. Keyset paging over `$key` returned all 4,827 rows with 0 schema mismatches skipped.\n- **Field:** `vcpus` is a `u64` attribute. All 4,827 rows have it, and the sum is 29,258.\n- **Result:** 29,258 / 4,827 = 6.0613, which rounds to 6.06.\n- **Duplicates:** all 4,827 entity keys and all 4,827 `rental` hashes are distinct, so no rental is counted twice.\n\nCaveat: I matched the value exactly as `start_failed`. I did not check for case or whitespace variants such as `Start_Failed`, so if the data has any, they are not included here.\n\nThe scratch scripts (`probe1.mjs` through `probe5.mjs`) are still in the project folder.\n\nANSWER: 6.06",
+  "turns": 17,
+  "cost_usd": 0.01429097,
+  "output_tokens": 7824,
+  "seconds": 258
+}

@@ -1,0 +1,10 @@
+{
+  "id": "scam-address-category",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The address is reported under the category **exploit**.\n\nI filtered `scam_report` on `address` equal to `0x000000000000Be0aB658f92dddAc29d6dF19a3Be` at block 1734335. There is exactly one matching entity (`0x2091ae7f…92da`). Its `category` is `exploit`, its `source` is `list`, and its reason reads \"Exactly Protocol Exploiter 4 (eth-labels: exploit)\".\n\nANSWER: exploit",
+  "turns": 4,
+  "cost_usd": 0.0017569600000000001,
+  "output_tokens": 715,
+  "seconds": 8
+}

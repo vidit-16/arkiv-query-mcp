@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-sum",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The sum of `glm_first_hour` over all 23,466 rentals in `golem.reputation.rental.v1` is 2727.707749104, which rounds to 2727.708.\n\nThe aggregate scan was complete, and all 23,466 matching entities have the attribute. The per-rental range is 0.004 to 1.23.\n\nANSWER: 2727.708",
+  "turns": 4,
+  "cost_usd": 0.00134087,
+  "output_tokens": 715,
+  "seconds": 29
+}

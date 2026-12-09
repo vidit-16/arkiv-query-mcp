@@ -1,0 +1,10 @@
+{
+  "id": "rental-ended-range",
+  "arm": "server",
+  "model": "haiku",
+  "text": "There are 2,349 rentals in `golem.reputation.rental.v1` with `ended_at` between 1796677444 and 1796682029 inclusive.\n\nI checked this three ways on the live chain, and all agree:\n- A `between` filter on `ended_at` (u64, which is filterable) returned 2,349.\n- Separate `gte` and `lte` bounds returned 2,349.\n- The upper bound value 1796682029 matches 2 entities, so the inclusive edge is counted. The lower bound 1796677444 also matches at least one entity in the returned rows.\n\nANSWER: 2349",
+  "turns": 6,
+  "cost_usd": 0.0037333600000000002,
+  "output_tokens": 1207,
+  "seconds": 11
+}

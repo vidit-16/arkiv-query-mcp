@@ -1,0 +1,10 @@
+{
+  "id": "strike-stake-sum",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The total of `stake` over all `strike.rounds` entities on the Rabdi testnet is **151.1500**, read live from the chain at block 1735128.\n\n- **Finding the rows:** no entity has a plain `strike` or `rounds` attribute. The rounds are identified by `arkiv.schema` = `strike.rounds`, and each one carries a `stake` attribute.\n- **Count:** 575 entities matched, all with distinct keys, and none were skipped for type mismatch.\n- **Type:** every `stake` value is a `dec` (decimal) string, so I summed them with exact integer arithmetic. The exact sum is 151.1500001, which rounds to 151.1500 at 4 decimal places.\n\nI ran read-only queries and removed my scratch files afterward.\n\nANSWER: 151.1500",
+  "turns": 12,
+  "cost_usd": 0.013184930000000003,
+  "output_tokens": 6985,
+  "seconds": 59
+}

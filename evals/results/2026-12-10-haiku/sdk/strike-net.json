@@ -1,0 +1,10 @@
+{
+  "id": "strike-net",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "Over all 575 `strike.rounds` entities on the live Rabdi testnet, total payout minus total stake is **-76.2100**.\n\n- **Total payout:** 74.94\n- **Total stake:** 151.1500001\n- **Difference:** -76.2100001, which rounds to -76.2100\n\nI found the rounds by querying the `arkiv.schema` tag equal to `strike.rounds`. I paged through all of them (575 unique keys), and the SDK's count builder also returns 575. Every round has both `stake` and `payout` as decimal values, with none missing. I summed them with exact decimal arithmetic rather than floats.\n\nANSWER: -76.2100",
+  "turns": 15,
+  "cost_usd": 0.011178309999999999,
+  "output_tokens": 7996,
+  "seconds": 55
+}

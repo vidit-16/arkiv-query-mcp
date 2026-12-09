@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed-vcpus-avg",
+  "arm": "server",
+  "model": "haiku",
+  "text": "Across all 4,827 rentals in `golem.reputation.rental.v1` whose `end` is `start_failed`, the average `vcpus` is 6.061321…, which rounds to 6.06. The scan was complete, and every matching rental had a `vcpus` value (min 1, max 64, sum 29,258).\n\nI took \"ended as start_failed\" to mean the `end` attribute, since `stage` never holds that value. The `stage` attribute has only started, benchmarked, worked and agreement.\n\nANSWER: 6.06",
+  "turns": 6,
+  "cost_usd": 0.00187903,
+  "output_tokens": 1053,
+  "seconds": 31
+}

@@ -1,0 +1,10 @@
+{
+  "id": "scam-address-absent",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "No. The address 0x000000000000000000000000000000000000dEaD is not reported in any `scam_report` entity on the Rabdi testnet.\n\nScam reports are stored as entities with the attribute `arkiv.schema = \"scam_report\"`, not under `category`. There are 782 of them, with an `address` attribute of type `addr`.\n\n- **Full scan:** I fetched all 782 `scam_report` entities and searched every attribute for `0xdead` (case-insensitive). Zero matched. One reported address, `0xdead055450137b92f7f77ccbc2b91ad5bb4298f7`, starts with the same characters but is a different address.\n- **Indexed query:** `arkiv.schema = \"scam_report\"` AND `address = 0x…dEaD` returned 0. Across all entities, `address = 0x…dEaD` also returned 0.\n- **Control:** the same query shape returned 5 matches for a known reported address (`0xD149bb71b7A049B49CDF86FfcE5a523E814d04aC`), so the filter works.\n\nANSWER: false",
+  "turns": 17,
+  "cost_usd": 0.01407508,
+  "output_tokens": 8454,
+  "seconds": 86
+}

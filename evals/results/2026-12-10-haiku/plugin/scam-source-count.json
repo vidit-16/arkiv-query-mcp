@@ -1,0 +1,10 @@
+{
+  "id": "scam-source-count",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "There are 644 `scam_report` entities with `source` equal to `list` on the live Rabdi testnet.\n\n- **Schema tag:** the entities are identified by the `arkiv.schema` attribute, which is `scam_report`. There are 782 of them in total.\n- **Count:** a server-side count with `arkiv.schema = scam_report` AND `source = list` returned 644.\n- **Cross-check:** I paged through all 782 `scam_report` entities and tallied `source`: `list` 644, `ofac` 127, `trustee` 11. The total matches the count.\n\nI used the installed SDK 1.0.1 (`client.count()` and `eq`) through the project's `client.mjs`, and removed the temporary probe scripts afterward.\n\nANSWER: 644",
+  "turns": 12,
+  "cost_usd": 0.01011193,
+  "output_tokens": 5321,
+  "seconds": 49
+}

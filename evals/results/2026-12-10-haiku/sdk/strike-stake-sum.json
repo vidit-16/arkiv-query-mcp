@@ -1,0 +1,10 @@
+{
+  "id": "strike-stake-sum",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The total of `stake` across all `strike.rounds` entities is 151.1500001, which rounds to **151.1500**.\n\n- **Schema:** the entities are tagged `arkiv.schema = \"strike.rounds\"`. No entity uses `strike` alone, so I read \"strike.rounds\" as the schema name.\n- **Count:** 575 entities, all unique by `$key`. Every one has a `stake` attribute of type `dec`, so none were skipped.\n- **Method:** I paged through the query 100 at a time, sorted by `$key`, and summed the stakes with exact decimal arithmetic. The count stayed at 575 across the block advances I observed (1734946 to 1734952).\n\nThe summing script is at `sum.mjs` in the working folder. I deleted my temporary probe scripts.\n\nANSWER: 151.1500",
+  "turns": 16,
+  "cost_usd": 0.012811890000000001,
+  "output_tokens": 8559,
+  "seconds": 64
+}

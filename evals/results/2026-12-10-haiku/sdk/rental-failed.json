@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "There are 4,827 rentals in `golem.reputation.rental.v1` whose `end` attribute equals `start_failed`.\n\nI got this from the live Rabdi testnet in three ways, and all three agree:\n- A count filtered on `arkiv.schema = golem.reputation.rental.v1` and `end = start_failed` returned 4827.\n- A count filtered only on `end = start_failed`, with no schema tag, also returned 4827. So every such entity carries the schema tag.\n- Paginating the actual rows (50 pages of 100, ordered by `$key`) gave 4827 unique keys, with no rows dropped by the schema check.\n\nFor context, the schema tag alone matches 23,466 entities.\n\nI removed the temporary probe scripts I created afterwards.\n\nANSWER: 4827",
+  "turns": 12,
+  "cost_usd": 0.00926629,
+  "output_tokens": 5135,
+  "seconds": 61
+}

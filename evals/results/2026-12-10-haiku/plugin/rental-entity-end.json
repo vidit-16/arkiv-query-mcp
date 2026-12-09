@@ -1,0 +1,10 @@
+{
+  "id": "rental-entity-end",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The entity has a top-level attribute `end` with type `str` and value `start_failed`. I read it live from Rabdi with the public client's `getEntity` method.\n\nThe entity's `data` bytes also contain an `outcome` object with `\"end\": \"start_failed\"`, which matches. The entity's `stage` attribute is `started`, so `end` and `stage` disagree.\n\nANSWER: start_failed",
+  "turns": 8,
+  "cost_usd": 0.00622322,
+  "output_tokens": 2836,
+  "seconds": 23
+}

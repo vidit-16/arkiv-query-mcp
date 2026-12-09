@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed-top-provider",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The provider with the most `start_failed` rentals is `0x2ae049e4e208cffb5f14701dca997f5bb790630c`, with 144.\n\nI read \"ended as start_failed\" as the `end` attribute equal to `start_failed`. The `stage` attribute also exists but isn't filterable, so I didn't check it. The grouped count covered all 4,827 matching rentals (complete scan), and the runner-up has 141.\n\nANSWER: 0x2ae049e4e208cffb5f14701dca997f5bb790630c",
+  "turns": 6,
+  "cost_usd": 0.00192259,
+  "output_tokens": 1058,
+  "seconds": 38
+}

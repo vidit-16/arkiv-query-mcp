@@ -1,0 +1,10 @@
+{
+  "id": "rental-vcpus-32",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "There are **2,685** rentals with `vcpus` of 32 or more on the live Rabdi testnet.\n\nHow I got it:\n- **Finding rentals:** The schema name is stored in the `arkiv.schema` attribute, so rentals are the entities where `arkiv.schema = \"golem.reputation.rental.v1\"`. That matches 23,466 entities.\n- **Counting:** I paged through all 23,466 rentals, selecting only `$key` and `vcpus`. All 23,466 keys were unique, none was missing `vcpus`, and every value is typed `u64`. Counting values ≥ 32 gave 2,685. A second full run gave the same figure.\n- **Range predicate caveat:** A server-side `gte(\"vcpus\", 32)` filter returned 0 even with `u64(32)`, although the sample rows show `vcpus` as `u64`. I didn't pin down why, so I relied on the full client-side enumeration instead.\n\nThe scripts are in the project folder (`enumerate.mjs`, plus `probe*.mjs` used for exploration).\n\nANSWER: 2685",
+  "turns": 18,
+  "cost_usd": 0.0154701,
+  "output_tokens": 9033,
+  "seconds": 279
+}

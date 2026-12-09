@@ -1,0 +1,10 @@
+{
+  "id": "strike-count",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The `strike.rounds` schema has 575 entities on the Rabdi testnet.\n\nI counted entities whose indexed `arkiv.schema` attribute equals `strike.rounds`. The SDK tags every entity created through a named schema with that attribute, so this is how the chain records schema membership. A separate paging pass over the same filter returned 575 rows with 575 unique keys, so the count matches. A near-miss name, `strike.round`, matches 0 entities, so the exact-match filter isn't picking up stray variants.\n\nI wrote two helper scripts, `count-check.mjs` and `verify.mjs`, into the working folder. They can be deleted.\n\nANSWER: 575",
+  "turns": 8,
+  "cost_usd": 0.00729881,
+  "output_tokens": 3470,
+  "seconds": 27
+}

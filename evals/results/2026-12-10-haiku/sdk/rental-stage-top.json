@@ -1,0 +1,10 @@
+{
+  "id": "rental-stage-top",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "`stage` is not an indexed column, so the node cannot filter on it. The zero counts were the node's answer to that filter, not a real result. I'll rely on the full paged scan, which read every entity directly.\n\nMost common `stage` in `golem.reputation.rental.v1`: **started**, with 8,874 of 23,466 entities.\n\nHow I got it:\n- **Schema match:** The schema name is stored in the `arkiv.schema` attribute. Filtering on it returns 23,466 entities.\n- **Full scan:** I paged through all 23,466 matches (100 per page, ordered by `$key`) and tallied each entity's `stage` string. There were no missing values and no duplicate keys.\n- **Tally:** started 8,874, benchmarked 8,224, worked 6,313, agreement 55. The four sum to 23,466.\n\nCaveat: the chain advanced during the scan (blocks 1734315 to 1734358), so the tally is not a single-block snapshot. The lead of about 650 over the runner-up is far larger than the number of updates that could land in about 45 blocks, so I don't expect the ranking to change.\n\nI left four scratch scripts in the working folder: `probe.mjs`, `tally.mjs`, `xcheck.mjs`, and `xcheck2.mjs`.\n\nANSWER: started",
+  "turns": 13,
+  "cost_usd": 0.01257627,
+  "output_tokens": 7275,
+  "seconds": 141
+}

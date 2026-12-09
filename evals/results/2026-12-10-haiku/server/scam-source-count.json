@@ -1,0 +1,10 @@
+{
+  "id": "scam-source-count",
+  "arm": "server",
+  "model": "haiku",
+  "text": "There are 644 `scam_report` entities with `source` equal to `list`, counted at block 1734332 on the live Arkiv testnet. I ran an exact string match on `source`, which is filterable and typed `str`. The schema has 782 matching entities in total, so this is a subset of them.\n\nANSWER: 644",
+  "turns": 3,
+  "cost_usd": 0.0007790700000000001,
+  "output_tokens": 352,
+  "seconds": 6
+}

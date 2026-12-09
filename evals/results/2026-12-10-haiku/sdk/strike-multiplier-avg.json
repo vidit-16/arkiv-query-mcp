@@ -1,0 +1,10 @@
+{
+  "id": "strike-multiplier-avg",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The average multiplier of `box` rounds in `strike.rounds` is 1.672 (exact mean 1.67175…).\n\nI read this from the live Rabdi testnet at block 1734989:\n\n- **Schema tag:** the rounds are tagged `arkiv.schema = \"strike.rounds\"`. That query returns 575 entities, all with unique keys, and the reported count matches the number fetched.\n- **Modes:** 450 are `box` and 125 are `binomo`. Every entity has a `mode` attribute, and no casing variants show up.\n- **Multipliers:** all 575 are `dec` values, and all 450 box rounds have a numeric multiplier.\n- **Average:** the 450 box multipliers sum to 752.29, so 752.29 / 450 = 1.67175…, which rounds to 1.672.\n\nI took \"strike.rounds\" to mean the entities with the `strike.rounds` schema tag. I removed my temporary probe scripts afterward.\n\nANSWER: 1.672",
+  "turns": 12,
+  "cost_usd": 0.01020209,
+  "output_tokens": 5588,
+  "seconds": 49
+}

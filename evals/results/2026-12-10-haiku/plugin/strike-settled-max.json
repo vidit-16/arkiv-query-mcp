@@ -1,0 +1,8 @@
+{
+  "id": "strike-settled-max",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "",
+  "timed_out": true,
+  "seconds": 600
+}

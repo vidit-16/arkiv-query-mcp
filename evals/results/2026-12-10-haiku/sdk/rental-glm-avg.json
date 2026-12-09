@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-avg",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The average `glm_first_hour` across the 23,466 `golem.reputation.rental.v1` rentals on the live Rabdi testnet is 0.11624…, which rounds to 0.1162.\n\n- **Selection:** I queried entities whose `arkiv.schema` attribute is `golem.reputation.rental.v1`, paged through all of them by offset, and got 23,466 unique entities with no skipped rows.\n- **Coverage:** Every one of them has a `glm_first_hour` attribute, typed `dec`. None are missing it, so the \"that have one\" filter excludes nothing.\n- **Calculation:** I summed the values with exact decimal arithmetic. The sum is 2727.707749, and the range is 0.004 to 1.23. A floating-point average gives the same rounded result.\n\nThe scratch scripts I used are in the sibling `scripts` folder; the project folder is back to its original contents.\n\nANSWER: 0.1162",
+  "turns": 10,
+  "cost_usd": 0.00803043,
+  "output_tokens": 5650,
+  "seconds": 130
+}

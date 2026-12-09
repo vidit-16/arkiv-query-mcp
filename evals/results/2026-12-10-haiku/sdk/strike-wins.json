@@ -1,0 +1,10 @@
+{
+  "id": "strike-wins",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "There are 123 `strike.rounds` entities with `outcome` equal to `win`.\n\nI took \"strike.rounds\" to mean entities whose `arkiv.schema` attribute is `strike.rounds`. There are 575 of them on the Rabdi testnet. Two independent checks agree: an indexed count with `outcome = \"win\"` returned 123, and paging through all 575 rows gave 123 win, 435 loss, 17 tie, with nothing skipped.\n\nANSWER: 123",
+  "turns": 16,
+  "cost_usd": 0.01238292,
+  "output_tokens": 6997,
+  "seconds": 56
+}
