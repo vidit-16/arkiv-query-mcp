@@ -22,8 +22,8 @@ time.
 answer right too, with or without Arkiv's skills. No arm gave a wrong number. What the server
 changes is the cost of getting there: about a sixth of the cost of the `sdk` arm and a fifth of
 the `plugin` arm, in under half the turns, and with no shell or code execution, so it fits
-clients and deployments where giving an agent a shell is not acceptable. It is not evidence that
-the server makes answers more accurate, and this run does not claim that.
+clients and deployments where giving an agent a shell is not acceptable. It does not show that
+the server makes answers more accurate.
 
 The one question the arms split on is the one with no answer on the chain: how many rentals were
 deleted in November. The `sdk` and `plugin` agents both spent the full ten minutes looking and
