@@ -1,8 +1,10 @@
 name: Live
 
-# Reads the real Rabdi testnet, so it runs only on request, not on every push.
+# Reads the real Rabdi testnet, so it runs on request and once a week, not on every push.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"
 
 permissions:
   contents: read
