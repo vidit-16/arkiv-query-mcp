@@ -240,7 +240,7 @@ The node also returns a `cursor` with every page and accepts an `atBlock` option
 
 A page-through by cursor therefore has about two seconds to finish, and a scan of 23,000 entities takes 14 to 18.
 
-Arkiv tracks this in [Arkiv-Network/arkiv#289](https://github.com/Arkiv-Network/arkiv/issues/289), where a maintainer says the cursor is not implemented yet. Once it is, reading a scan at one pinned block would be worth switching to: it gives a true snapshot, which paging by key cannot.
+Arkiv tracks this in [Arkiv-Network/arkiv#289](https://github.com/Arkiv-Network/arkiv/issues/289), where the cursor is described as not implemented yet. The two errors have separate causes, set out [in a comment there](https://github.com/Arkiv-Network/arkiv/issues/289#issuecomment-7566547986) with a fix for the first; the second needs the node to keep past state ([#288](https://github.com/Arkiv-Network/arkiv/pull/288)). Once the cursor works, reading a scan at one pinned block would be worth switching to: it gives a true snapshot, which paging by key cannot.
 
 ## Events
 
