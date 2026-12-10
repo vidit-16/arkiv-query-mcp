@@ -121,6 +121,43 @@ describe("against Rabdi", () => {
     expect(rest.groups[0]!.value).toBe(whole.groups[0]!.value)
   }, 60_000)
 
+  test("paging query_entities by $key to the end reads each match once, as many as the count", async () => {
+    // A provider with a hundred or so failed starts, read in pages of 25: several pages, quickly.
+    const failed = await groupCount(context, {
+      schema: RENTALS,
+      where: [ended("start_failed")],
+      by: "provider",
+      top: 200,
+      max_scan: 100_000,
+    })
+    const provider = failed.groups.find((group) => group.count >= 60 && group.count <= 600)
+    expect(provider).toBeDefined()
+    const filter = {
+      schema: RENTALS,
+      where: [ended("start_failed"), { attribute: "provider", op: "eq" as const, value: provider!.value }],
+    }
+
+    const keys: string[] = []
+    let offset: number | undefined = 0
+    while (offset !== undefined) {
+      const page = await queryEntities(context, {
+        ...filter,
+        select: ["$key"],
+        order_by: { attribute: "$key" },
+        limit: 25,
+        offset,
+      })
+      keys.push(...(page.entities as { $key: string }[]).map((row) => row.$key))
+      offset = page.next_offset
+    }
+    const { total } = await countEntities(context, filter)
+    expect(new Set(keys).size).toBe(keys.length)
+    expect(keys).toEqual([...keys].sort())
+    expect(keys.length).toBe(Number(total))
+    // The tally was read a little earlier, by key ranges rather than offsets.
+    expect(Math.abs(keys.length - provider!.count)).toBeLessThan(20)
+  }, 60_000)
+
   test("aggregate adds up a decimal attribute, per provider", async () => {
     const result = await aggregate(context, {
       schema: RENTALS,
