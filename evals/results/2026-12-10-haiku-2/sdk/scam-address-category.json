@@ -1,0 +1,10 @@
+{
+  "id": "scam-address-category",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The address `0x000000000000Be0aB658f92dddAc29d6dF19a3Be` is reported under the category `exploit`.\n\nI queried the live Rabdi testnet with the SDK's query builder. Exactly one entity holds this address, and it is tagged `scam_report`. Its `category` is `exploit`, with `source` `list` and reason \"Exploitation Protocol Exploiter 4 (eth-labels: exploit)\". A query over all entities, with or without the tag, returned the same single match. Lowercase and typed-addr lookups matched the same entity.\n\nI deleted the three probe scripts afterwards.\n\nANSWER: exploit",
+  "turns": 9,
+  "cost_usd": 0.007159079999999999,
+  "output_tokens": 3711,
+  "seconds": 30
+}

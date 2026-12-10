@@ -1,0 +1,10 @@
+{
+  "id": "strike-up-wins",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "There are 78 strike rounds with direction UP and outcome win.\n\nI read this from the live Rabdi testnet. I took \"strike.rounds\" to mean entities whose `arkiv.schema` tag is `strike.rounds`; there are 575 of those. Among them, `direction` is only `UP` (313) or `DOWN` (262), and `outcome` is only `win` (123), `loss` (435), or `tie` (17), so there are no case or spelling variants to reconcile. A server-side filter on schema, `direction = 'UP'` and `outcome = 'win'` returned 78 at block 1740494, and a full fetch of all 575 rows gave the same 78.\n\nI deleted my scratch scripts afterward.\n\nANSWER: 78",
+  "turns": 16,
+  "cost_usd": 0.01432649,
+  "output_tokens": 8247,
+  "seconds": 67
+}

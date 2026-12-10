@@ -1,0 +1,10 @@
+{
+  "id": "strike-net",
+  "arm": "server",
+  "model": "haiku",
+  "text": "Over all 575 `strike.rounds` entities, total payout is 74.94 and total stake is 151.1500001, so payout minus stake is −76.2100001. Both aggregates were complete (575 of 575 read, with a count of 575 for each attribute), so nothing was missed.\n\nRounded to 4 decimal places, that is −76.2100.\n\nANSWER: -76.2100",
+  "turns": 5,
+  "cost_usd": 0.00137151,
+  "output_tokens": 780,
+  "seconds": 11
+}

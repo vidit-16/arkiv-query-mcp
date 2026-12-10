@@ -1,0 +1,10 @@
+{
+  "id": "rental-stage-top",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The most common value of `stage` is `started`, with 8,874 of the 23,466 entities.\n\nThe scan was complete: it read all 23,466 entities at block 1739600, and the four groups sum to that total. The other values are `benchmarked` (8,224), `worked` (6,313) and `agreement` (55).\n\nANSWER: started",
+  "turns": 4,
+  "cost_usd": 0.0012732000000000002,
+  "output_tokens": 593,
+  "seconds": 44
+}

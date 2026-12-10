@@ -1,0 +1,10 @@
+{
+  "id": "chain-id",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The live Rabdi testnet RPC reports chain ID 7794095 via `eth_chainId` (through `client.getChainId()` from `client.mjs`).\n\nANSWER: 7794095",
+  "turns": 2,
+  "cost_usd": 0.0012561,
+  "output_tokens": 420,
+  "seconds": 7
+}

@@ -1,0 +1,10 @@
+{
+  "id": "rental-end-top",
+  "arm": "server",
+  "model": "haiku",
+  "text": "In the live Rabbi testnet data, the most common `end` value for `golem.reputation.rental.v1` is `requestor_fault`, with 7,411 of 23,466 matching entities.\n\nThe scan was complete (all 23,466 entities read at block 1739591), and the eight group counts sum to the total. The next most common values were `start_failed` (4,827) and `planned` (4,133).\n\nANSWER: requestor_fault",
+  "turns": 4,
+  "cost_usd": 0.0013510800000000002,
+  "output_tokens": 651,
+  "seconds": 29
+}

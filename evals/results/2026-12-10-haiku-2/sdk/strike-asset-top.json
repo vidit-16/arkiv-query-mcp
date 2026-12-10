@@ -1,0 +1,10 @@
+{
+  "id": "strike-asset-top",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "BTC has the most rounds in `strike.rounds`, with 523 of the 575 entities.\n\n`strike.rounds` is a schema tag (`arkiv.schema`), not an attribute name, so I filtered on the tag. Paging through all 575 entities and grouping by their `asset` value gave:\n\n| Asset | Rounds |\n|---|---|\n| BTC | 523 |\n| SOL | 28 |\n| BNB | 10 |\n| ETH | 5 |\n| GOLD | 2 |\n| WTI, LINK, EUR, PEPE, AAPL, KAS, GOOGL | 1 each |\n\nEvery entity had an `asset` value, and the per-asset `count` queries agree with the tally.\n\nANSWER: BTC",
+  "turns": 15,
+  "cost_usd": 0.012193019999999999,
+  "output_tokens": 7146,
+  "seconds": 65
+}

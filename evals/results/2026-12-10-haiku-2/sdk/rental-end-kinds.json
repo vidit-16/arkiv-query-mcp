@@ -1,0 +1,10 @@
+{
+  "id": "rental-end-kinds",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The `end` attribute takes **8** distinct values across all 23,466 entities tagged `golem.reputation.rental.v1` on the live Rabdi testnet.\n\n- **Method:** I filtered on the `arkiv.schema` attribute and paged through every match ordered by `$key`. All 23,466 entities returned unique keys, and none lacked an `end` attribute.\n- **Values** (all strings):\n  - `requestor_fault`: 7,411\n  - `start_failed`: 4,827\n  - `planned`: 4,133\n  - `price_rejected`: 3,454\n  - `provider_ended`: 1,831\n  - `unresponsive`: 1,412\n  - `operator_stop`: 263\n  - `unknown`: 135\n- **Caveat:** the chain advanced by a few blocks during the run (count taken at block 1739817, last page at 1739820). The count and fetched totals still matched, so the tally should be stable, but I didn't rerun it to confirm.\n\nThe scripts are `probe.mjs` and `tally.mjs` in the project folder.\n\nANSWER: 8",
+  "turns": 9,
+  "cost_usd": 0.00706464,
+  "output_tokens": 4845,
+  "seconds": 180
+}

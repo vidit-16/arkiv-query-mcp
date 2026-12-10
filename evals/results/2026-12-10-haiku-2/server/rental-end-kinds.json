@@ -1,0 +1,10 @@
+{
+  "id": "rental-end-kinds",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The `end` attribute takes **8** distinct values across the 23,466 entities in `golem.reputation.rental.v1` on the Rabdi testnet (block 1739588).\n\n| end value | count |\n|---|---|\n| requestor_fault | 7,411 |\n| start_failed | 4,827 |\n| planned | 4,133 |\n| price_rejected | 3,454 |\n| provider_ended | 1,831 |\n| unresponsive | 1,412 |\n| operator_stop | 263 |\n| unknown | 135 |\n\nThe scan was complete: the counts sum to the 23,466 total, and `end` is a filterable string attribute. Every entity in the schema has an `end` value, so no entities are missing from the count.\n\nANSWER: 8",
+  "turns": 4,
+  "cost_usd": 0.0013481900000000002,
+  "output_tokens": 706,
+  "seconds": 29
+}

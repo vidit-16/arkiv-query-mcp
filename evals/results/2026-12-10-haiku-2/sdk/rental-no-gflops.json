@@ -1,0 +1,10 @@
+{
+  "id": "rental-no-gflops",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "11,322 rentals in `golem.reputation.rental.v1` have no `gflops_all` attribute at all.\n\nI counted by reading every rental's full attribute map from the Rabdi testnet. I selected entities with `arkiv.schema = 'golem.reputation.rental.v1'`, paged through all 23,466 by `$key` (235 pages), and checked each row's attribute map for `gflops_all`. 12,144 have it and 11,322 do not. Every row's `arkiv.schema` matched the tag. The chain was live, so the total is for the chain state at the time of the scan, around block 1,740,370.\n\nThe query-level shortcut gave wrong answers, so I didn't use it:\n- `arkiv.schema = ... AND EXISTS(gflops_all)` returned 0 for rentals, which contradicts the full scan.\n- Negation (`NOT (...)`) is rejected by this node (`store: NotImplemented`).\n- A global `EXISTS(gflops_all)` returned 639, also inconsistent with the scan.\n\nThe enumeration script is saved as `enumerate2.mjs` in the working folder.\n\nANSWER: 11322",
+  "turns": 19,
+  "cost_usd": 0.020710259999999994,
+  "output_tokens": 13288,
+  "seconds": 394
+}

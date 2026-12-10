@@ -1,0 +1,10 @@
+{
+  "id": "rental-provider-planned",
+  "arm": "server",
+  "model": "haiku",
+  "text": "Zero rentals of that provider ended as planned.\n\nI counted the 175 rentals in `golem.reputation.rental.v1` for provider `0x795912406a437d8e7bd8027f36c2b1be7ab839db`. The complete group count on the filterable `end` attribute returned four values, none of which means a planned ending:\n\n- `provider_ended`: 171\n- `requestor_fault`: 2\n- `start_failed`: 1\n- `unresponsive`: 1\n\nI read the `outcome` block in the JSON `data` for the two `requestor_fault` rentals, the `start_failed` rental, the `unresponsive` rental, and 10 of the `provider_ended` rentals. The `unresponsive` one is `observation_deadline`. The 10 provider-ended rentals show `execution_failed`. The `seconds` field is well under `planned_seconds` in every one I read.\n\nI did not read the remaining ~160 `provider_ended` records in full, so I can't rule out a planned-looking `outcome.detail` value there. The `end` attribute has no such value, though, so I'm treating the answer as 0.\n\nANSWER: 0",
+  "turns": 11,
+  "cost_usd": 0.01120841,
+  "output_tokens": 7055,
+  "seconds": 48
+}

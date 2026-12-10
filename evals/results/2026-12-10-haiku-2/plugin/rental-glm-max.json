@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-max",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The largest `glm_first_hour` in `golem.reputation.rental.v1` is **1.23**, read from the live Rabdi testnet at block 1741627.\n\n- **Scope:** I matched entities by the `arkiv.schema` tag equal to `golem.reputation.rental.v1`. That returned 23,466 entities, and every one has a `dec` `glm_first_hour`. None are missing the column or have the wrong type.\n- **Method:** I paged through all of them and took the maximum with `decUnits`. The raw value is `{ type: 'dec', value: '1.23' }`.\n- **Cross-check:** A server-side `desc(\"glm_first_hour\", \"dec\")` sort returns 1.23 as the top three results. Three entities share that value.\n- **Not used:** `from(schema)` was not used, so the skip-on-mismatch policy did not apply. The mismatch check I ran by hand found no entities to skip.\n\nI left four probe scripts (`probe1.mjs` to `probe4.mjs`) in the project folder. They are safe to delete.\n\nANSWER: 1.23",
+  "turns": 15,
+  "cost_usd": 0.01430527,
+  "output_tokens": 7239,
+  "seconds": 141
+}

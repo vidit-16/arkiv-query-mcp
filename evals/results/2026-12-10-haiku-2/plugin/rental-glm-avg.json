@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-avg",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The average `glm_first_hour` over the `golem.reputation.rental.v1` rentals is 0.1162.\n\n- **Scope:** 23,466 entities carry `arkiv.schema = golem.reputation.rental.v1`. All 23,466 have a numeric `glm_first_hour` (`dec`), so the \"rentals that have one\" set is the whole schema.\n- **Result:** the mean is 0.11624084842… (min 0.004, max 1.23). Each entity has a unique `rental` value, so per-entity and per-rental averages agree.\n- **Method:** `exists(\"glm_first_hour\")` returned 0 because the field isn't indexed, so I paged through every matching entity ordered by `$key` and averaged client-side. The key-uniqueness check passed, though the chain advanced during the scan.\n\nANSWER: 0.1162",
+  "turns": 16,
+  "cost_usd": 0.015251530000000001,
+  "output_tokens": 9836,
+  "seconds": 204
+}

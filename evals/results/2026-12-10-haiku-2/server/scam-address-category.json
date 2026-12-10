@@ -1,0 +1,10 @@
+{
+  "id": "scam-address-category",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The address is reported under the category **exploit**. One `scam_report` entity matches it exactly. Its reason is \"Exactly Protocol Exploiter 4 (eth-labels: exploit)\" and its source is \"list\".\n\nANSWER: exploit",
+  "turns": 4,
+  "cost_usd": 0.00169872,
+  "output_tokens": 616,
+  "seconds": 10
+}

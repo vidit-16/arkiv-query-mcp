@@ -1,0 +1,10 @@
+{
+  "id": "blog-posts",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "On the live Rabdi testnet, 958 entities in `golem_blog_post_v1` have `kind` equal to `post`.\n\nHow I got it:\n- I queried with a named schema `golem_blog_post_v1` (with `kind: str().indexed()`) and filtered on `kind = \"post\"`. The schema's tag filter restricts the query to entities tagged `arkiv.schema = golem_blog_post_v1`.\n- The count and a paged read both returned 958, with 0 skipped rows (the page read used `onMismatch: \"throw\"`, so nothing was silently dropped).\n- Cross-check: 960 entities carry the `golem_blog_post_v1` tag in total, and 959 entities across all schemas have `kind = post`. The one extra `kind = post` entity belongs to another schema (I saw a `club_record` example), which accounts for the gap.\n\nThe SDK reported version 1.0.1, which is within the plugin's supported range. I deleted the temporary probe script afterward.\n\nANSWER: 958",
+  "turns": 12,
+  "cost_usd": 0.00865663,
+  "output_tokens": 3999,
+  "seconds": 36
+}

@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-avg",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The average of `glm_first_hour` over all rentals that have one is **0.1162**.\n\n- **Scope:** I counted entities tagged `arkiv.schema = golem.reputation.rental.v1` on the live Rabdi testnet. There are 23,466, each with a distinct key and a distinct `rental` value, and every one has a `glm_first_hour` value of type `dec`. Nothing was skipped.\n- **Calculation:** The sum of the values is 2727.707749104. Dividing by 23,466 gives 0.11624084…, which rounds to 0.1162. I did the sum in exact decimal arithmetic and cross-checked it with floating point.\n\nI treated \"rentals\" as one entity per rental, which matches the data since no rental key repeats. The scratch scripts and the `rows.json` dump are in the working folder.\n\nANSWER: 0.1162",
+  "turns": 14,
+  "cost_usd": 0.01177953,
+  "output_tokens": 7280,
+  "seconds": 169
+}

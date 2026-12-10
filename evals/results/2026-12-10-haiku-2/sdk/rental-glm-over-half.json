@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-over-half",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "There are 160 `golem.reputation.rental.v1` entities with `glm_first_hour` greater than 0.5.\n\n- **Filtering on the attribute doesn't work.** `glm_first_hour` is a `dec` that is not indexed, so `count().where(gt(\"glm_first_hour\", dec(\"0.5\")))` returns 0 even though 160 rows qualify. I ruled that out as the answer.\n- **Full scan instead.** I paged through every entity matching `arkiv.schema = golem.reputation.rental.v1` in `$key` order (100 per page, keyset pagination). That covered 23,466 entities, which matches the server-side count for the tag.\n- **Breakdown.** All 23,466 had a `dec` `glm_first_hour`, with none missing or of another type. 160 are greater than 0.5, 0 are equal to 0.5, and 23,306 are below. I compared the decimal strings exactly rather than as floats.\n\nI left the scan script at `scan.mjs` in the working folder so the count can be rerun.\n\nANSWER: 160",
+  "turns": 9,
+  "cost_usd": 0.010005610000000002,
+  "output_tokens": 5290,
+  "seconds": 198
+}

@@ -1,0 +1,10 @@
+{
+  "id": "blog-2023",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "21 entities in `golem_blog_post_v1` have `published_at` inside 2023 UTC.\n\nI got this from the live Rabdi testnet in two independent ways, and both returned 21:\n\n- **Server-side count:** entities tagged `arkiv.schema = golem_blog_post_v1` with `published_at` in `[1672531200000, 1704067200000)` ms (2023-01-01T00:00:00Z to 2024-01-01T00:00:00Z).\n- **Full scan:** I paginated all 960 tagged entities and filtered locally. All 960 have `published_at` as a `u64`, with none missing or malformed, and 21 fall in the window.\n\nThe count covers entities carrying the `golem_blog_post_v1` schema tag. I did not count untagged entities that happen to have a `published_at` in 2023.\n\nANSWER: 21",
+  "turns": 11,
+  "cost_usd": 0.010834719999999999,
+  "output_tokens": 6012,
+  "seconds": 49
+}

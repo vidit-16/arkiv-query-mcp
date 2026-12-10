@@ -1,0 +1,10 @@
+{
+  "id": "rental-vcpus-32",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "2,685 rentals in `golem.reputation.rental.v1` have `vcpus` of 32 or more.\n\n- **Schema:** I took \"golem.reputation.rental.v1\" to be the `arkiv.schema` tag. That tag matches 23,466 entities, and every one of them has a `vcpus` attribute (type `u64`).\n- **Why a full scan:** `vcpus` is not indexed, so the node can't filter on it. I paged through all 23,466 entities ordered by key and read `vcpus` from each. The scan returned 23,466 unique keys, matching the node's reported count, and none were missing `vcpus`.\n- **Result:** The 2,685 entities with `vcpus` ≥ 32 are the values 32 (2,354), 36 (109), 39 (12), 40 (33), 41 (24), 43 (31), 45 (25), 47 (20), 49 (9), 55 (9), 56 (5), 62 (12), 63 (19), and 64 (23).\n- **Not used:** I did not use the nested `vcpus` inside the `data` blob. The question asks about the top-level attribute.\n\nThe scripts are in the working folder (`count.mjs`, plus `probe.mjs` and `attrs.mjs`).\n\nANSWER: 2685",
+  "turns": 9,
+  "cost_usd": 0.00903677,
+  "output_tokens": 4687,
+  "seconds": 240
+}

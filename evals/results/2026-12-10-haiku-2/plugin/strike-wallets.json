@@ -1,0 +1,10 @@
+{
+  "id": "strike-wallets",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "Nine distinct wallets played in `strike.rounds`.\n\nI found the entities by their `arkiv.schema` value `strike.rounds`, which returned 575 entities on the Rabdi testnet. Every one has a `wallet` attribute. I paged through all 575 and lowercased the addresses before counting distinct values. The counts per wallet were 416, 78, 57, 7, 7, 5, 2, 2, and 1. The 575 rows match the count query.\n\nANSWER: 9",
+  "turns": 15,
+  "cost_usd": 0.01442343,
+  "output_tokens": 7469,
+  "seconds": 84
+}

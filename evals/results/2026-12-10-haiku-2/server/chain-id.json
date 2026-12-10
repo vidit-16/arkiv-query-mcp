@@ -1,0 +1,10 @@
+{
+  "id": "chain-id",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The Arkiv chain I'm connected to is Rabdi, and `chain_status` reports its chain ID as 7794095. That's read live from the node at block 1739784.\n\nANSWER: 7794095",
+  "turns": 2,
+  "cost_usd": 0.0005653100000000001,
+  "output_tokens": 106,
+  "seconds": 7
+}

@@ -1,0 +1,10 @@
+{
+  "id": "strike-multiplier-avg",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The average multiplier for `strike.rounds` entities with `mode` = `box` is 1.672.\n\nI read this from the live chain at block 1739754. The schema has 575 rounds: 450 are `box` and 125 are `binomo`, and the `box` filter covered all 450 with no gaps. The multiplier figures for those 450 were a sum of 752.29, giving an exact average of 1.671755…, which rounds to 1.672.\n\nANSWER: 1.672",
+  "turns": 5,
+  "cost_usd": 0.0014866,
+  "output_tokens": 698,
+  "seconds": 16
+}

@@ -1,0 +1,10 @@
+{
+  "id": "scam-address-category",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The address is reported under the category **exploit**.\n\nI queried the live Rabdi testnet through the project's `client.mjs` (SDK 1.0.1). Two methods agreed:\n- An indexed query for `arkiv.schema = \"scam_report\"` and `address = 0x000000000000Be0aB658f92dddAc29d6dF19a3Be` returned one entity (`$key` 0x2091ae7f…92da). Its `category` is `exploit`, with `source` = `list`.\n- A full scan of all 782 `scam_report` entities, matched case-insensitively on `address`, returned the same single entity.\n\nANSWER: exploit",
+  "turns": 11,
+  "cost_usd": 0.00883829,
+  "output_tokens": 3900,
+  "seconds": 40
+}

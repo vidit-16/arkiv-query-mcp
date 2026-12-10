@@ -1,0 +1,10 @@
+{
+  "id": "blog-tag-top",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The `primary_tag` with the most entities in `golem_blog_post_v1` is `blockchain`, with 342 of the 960 entities.\n\nI counted entities whose `arkiv.schema` attribute is `golem_blog_post_v1`, which is how the SDK's named schemas tag entities. The count query returned 960, and paging through all of them returned 960 unique entities, all with a `primary_tag`.\n\nThe runner-up is `community` with 191. There are also 200 entities whose `primary_tag` is the empty string. I counted that as its own value, not as a missing tag, and it doesn't change the answer.\n\nI removed my temporary probe scripts from the project folder afterwards.\n\nANSWER: blockchain",
+  "turns": 9,
+  "cost_usd": 0.007587010000000001,
+  "output_tokens": 3702,
+  "seconds": 33
+}

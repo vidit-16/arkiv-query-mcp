@@ -1,0 +1,10 @@
+{
+  "id": "strike-asset-top",
+  "arm": "server",
+  "model": "haiku",
+  "text": "In `strike.rounds`, BTC has the most rounds: 523 of the 575 entities. The per-asset count is complete (575 scanned, matching the total), and the 12 asset counts add up to 575. The next largest is SOL with 28.\n\nANSWER: BTC",
+  "turns": 4,
+  "cost_usd": 0.00125521,
+  "output_tokens": 531,
+  "seconds": 11
+}

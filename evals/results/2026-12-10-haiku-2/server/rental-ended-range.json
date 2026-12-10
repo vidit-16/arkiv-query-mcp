@@ -1,0 +1,10 @@
+{
+  "id": "rental-ended-range",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The count is **2349**.\n\nI checked it two ways against the live chain. A `between` filter on `ended_at` (type u64) and an explicit `gte` 1796677444 plus `lte` 1796682029 both returned 2349, at blocks 1739720 and 1739721. The `ended_at` attribute is filterable and u64 in `golem.reputation.rental.v1`, so the type was right.\n\nANSWER: 2349",
+  "turns": 4,
+  "cost_usd": 0.0014658600000000003,
+  "output_tokens": 702,
+  "seconds": 17
+}

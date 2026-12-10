@@ -1,0 +1,10 @@
+{
+  "id": "scam-source-count",
+  "arm": "server",
+  "model": "haiku",
+  "text": "In the live Arkiv Rabdi testnet, 644 `scam_report` entities have `source` equal to `list`. The count came from an exact string-equality filter on the filterable `source` attribute, read at block 1739760.\n\nANSWER: 644",
+  "turns": 3,
+  "cost_usd": 0.0009120400000000001,
+  "output_tokens": 343,
+  "seconds": 8
+}

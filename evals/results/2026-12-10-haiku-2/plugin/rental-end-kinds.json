@@ -1,0 +1,10 @@
+{
+  "id": "rental-end-kinds",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The `end` attribute takes **8** distinct values across the 23,466 entities with `arkiv.schema = golem.reputation.rental.v1`, as of block 1741311.\n\nI found the entities by filtering on `arkiv.schema`, not `type`: the `type` attribute matches nothing under this schema name, and the entities store their schema name in `arkiv.schema`. I paged through all 235 pages ordered by key and got 23,466 unique keys, with no duplicates and no entity missing `end`. The counts sum to 23,466:\n\n| `end` value | Entities |\n|---|---|\n| requestor_fault | 7,411 |\n| start_failed | 4,827 |\n| planned | 4,133 |\n| price_rejected | 3,454 |\n| provider_ended | 1,831 |\n| unresponsive | 1,412 |\n| operator_stop | 263 |\n| unknown | 135 |\n\nThe chain is live, so a newer block could add a new value. The collector is in `collect.mjs` in the project folder. I left some probe scripts there too (`probe1.mjs` to `probe6.mjs`).\n\nANSWER: 8",
+  "turns": 21,
+  "cost_usd": 0.019982559999999996,
+  "output_tokens": 11605,
+  "seconds": 240
+}

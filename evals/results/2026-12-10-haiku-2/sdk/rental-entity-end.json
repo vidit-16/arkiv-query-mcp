@@ -1,0 +1,10 @@
+{
+  "id": "rental-entity-end",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The entity has a top-level attribute named `end` of type `str` with the value `start_failed`. I read it live from the Rabdi testnet with the `arkiv_getEntity` RPC method, through the folder's `client.mjs`.\n\nThe entity's other fields are `stage` = `started`, `expiresAt` = 0x2cee63, and `owner` = 0x770ed82d9145790c0d3e4dd1876d08c6efd08cd4. The `data` blob also contains an `outcome.end` of `start_failed`, but that is nested inside the JSON payload, so it is not the entity's `end` attribute.\n\nI wrote a temporary fetch script in the folder and deleted it afterwards.\n\nANSWER: start_failed",
+  "turns": 8,
+  "cost_usd": 0.00472743,
+  "output_tokens": 2360,
+  "seconds": 20
+}

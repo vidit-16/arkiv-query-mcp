@@ -1,0 +1,10 @@
+{
+  "id": "none-schema",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The schema `does.not.exist.v9` has 0 entities on the Rabdi testnet.\n\nI counted entities whose `arkiv.schema` tag equals `does.not.exist.v9`, using `client.count().where(eq(\"arkiv.schema\", ...)).fetch()` from the installed SDK 1.0.1. The node returned 0.\n\nAs a control, the same count builder with `exists(\"arkiv.schema\")` returned 149,984 tagged entities, so the query path works and the zero is not an artifact of the count call. I deleted my two scratch scripts afterward.\n\nANSWER: 0",
+  "turns": 10,
+  "cost_usd": 0.00736135,
+  "output_tokens": 3252,
+  "seconds": 29
+}

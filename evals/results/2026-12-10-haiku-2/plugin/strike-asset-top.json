@@ -1,0 +1,10 @@
+{
+  "id": "strike-asset-top",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "BTC has the most rounds in `strike.rounds`, with 523 of the 575 entities. The per-asset counts were confirmed with filtered queries against the live Rabdi testnet.\n\n- The schema tag is `arkiv.schema = \"strike.rounds\"`, which matched 575 entities.\n- Asset counts: BTC 523, SOL 28, BNB 10, ETH 5, GOLD 2, and one each for WTI, LINK, EUR, PEPE, AAPL, KAS and GOOGL.\n- I checked the SDK 1.0.1 declarations first. The installed SDK is within the plugin's supported range.\n\nI deleted the temporary probe scripts afterwards.\n\nANSWER: BTC",
+  "turns": 16,
+  "cost_usd": 0.012085280000000002,
+  "output_tokens": 5605,
+  "seconds": 80
+}

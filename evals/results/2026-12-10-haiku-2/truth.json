@@ -1,0 +1,302 @@
+{
+  "made_at": "2026-12-10T01:18:37.480Z",
+  "block": 1739580,
+  "entities": {
+    "golem.reputation.rental.v1": 23466,
+    "strike.rounds": 575,
+    "scam_report": 782,
+    "golem_blog_post_v1": 960
+  },
+  "dropped": [],
+  "questions": [
+    {
+      "id": "rental-count",
+      "kind": "int",
+      "question": "How many entities are in the golem.reputation.rental.v1 schema?",
+      "answer": 23466
+    },
+    {
+      "id": "rental-failed",
+      "kind": "int",
+      "question": "In golem.reputation.rental.v1, how many rentals have \"end\" equal to start_failed?",
+      "answer": 4827
+    },
+    {
+      "id": "rental-or",
+      "kind": "int",
+      "question": "In golem.reputation.rental.v1, how many rentals ended as either unresponsive or operator_stop?",
+      "answer": 1675
+    },
+    {
+      "id": "rental-end-kinds",
+      "kind": "int",
+      "question": "In golem.reputation.rental.v1, how many different values does the \"end\" attribute take?",
+      "answer": 8
+    },
+    {
+      "id": "rental-end-top",
+      "kind": "text",
+      "question": "In golem.reputation.rental.v1, which value of \"end\" is the most common?",
+      "answer": "requestor_fault"
+    },
+    {
+      "id": "rental-stage-top",
+      "kind": "text",
+      "question": "In golem.reputation.rental.v1, which value of \"stage\" is the most common?",
+      "answer": "started"
+    },
+    {
+      "id": "rental-owners",
+      "kind": "int",
+      "question": "How many different owner addresses hold the entities of golem.reputation.rental.v1?",
+      "answer": 1
+    },
+    {
+      "id": "rental-failed-top-provider",
+      "kind": "text",
+      "question": "In golem.reputation.rental.v1, which provider has the most rentals that ended as start_failed? Answer with the provider value.",
+      "answer": "0x2ae049e4e208cffb5f14701dca997f5bb790630c"
+    },
+    {
+      "id": "rental-failed-providers",
+      "kind": "int",
+      "question": "In golem.reputation.rental.v1, how many different providers have at least one rental that ended as start_failed?",
+      "answer": 418
+    },
+    {
+      "id": "rental-providers",
+      "kind": "int",
+      "question": "How many different providers appear in golem.reputation.rental.v1?",
+      "answer": 1028
+    },
+    {
+      "id": "rental-provider-total",
+      "kind": "int",
+      "question": "In golem.reputation.rental.v1, how many rentals does provider 0x795912406a437d8e7bd8027f36c2b1be7ab839db have in total?",
+      "answer": 175
+    },
+    {
+      "id": "rental-provider-planned",
+      "kind": "int",
+      "question": "In golem.reputation.rental.v1, how many rentals of provider 0x795912406a437d8e7bd8027f36c2b1be7ab839db ended as planned?",
+      "answer": 0
+    },
+    {
+      "id": "rental-glm-sum",
+      "kind": "dec",
+      "tol": 0.002,
+      "question": "In golem.reputation.rental.v1, what is the sum of glm_first_hour over all rentals? Round to 3 decimal places.",
+      "answer": 2727.708
+    },
+    {
+      "id": "rental-glm-avg",
+      "kind": "dec",
+      "tol": 0.0002,
+      "question": "In golem.reputation.rental.v1, what is the average glm_first_hour over all rentals that have one? Round to 4 decimal places.",
+      "answer": 0.1162
+    },
+    {
+      "id": "rental-glm-max",
+      "kind": "dec",
+      "tol": 1e-9,
+      "question": "In golem.reputation.rental.v1, what is the largest glm_first_hour?",
+      "answer": 1.23
+    },
+    {
+      "id": "rental-glm-top-provider",
+      "kind": "text",
+      "question": "In golem.reputation.rental.v1, which provider has the highest total glm_first_hour summed over its rentals? Answer with the provider value.",
+      "answer": "0x795912406a437d8e7bd8027f36c2b1be7ab839db"
+    },
+    {
+      "id": "rental-failed-vcpus-avg",
+      "kind": "dec",
+      "tol": 0.02,
+      "question": "In golem.reputation.rental.v1, what is the average vcpus of rentals that ended as start_failed? Round to 2 decimal places.",
+      "answer": 6.06
+    },
+    {
+      "id": "rental-vcpus-32",
+      "kind": "int",
+      "question": "In golem.reputation.rental.v1, how many rentals have vcpus of 32 or more?",
+      "answer": 2685
+    },
+    {
+      "id": "rental-glm-over-half",
+      "kind": "int",
+      "question": "In golem.reputation.rental.v1, how many rentals have glm_first_hour greater than 0.5?",
+      "answer": 160
+    },
+    {
+      "id": "rental-no-gflops",
+      "kind": "int",
+      "question": "In golem.reputation.rental.v1, how many rentals have no gflops_all attribute at all?",
+      "answer": 11322
+    },
+    {
+      "id": "rental-ended-min",
+      "kind": "int",
+      "question": "In golem.reputation.rental.v1, what is the smallest ended_at value?",
+      "answer": 1796577628
+    },
+    {
+      "id": "rental-ended-range",
+      "kind": "int",
+      "question": "In golem.reputation.rental.v1, how many rentals have ended_at from 1796677444 to 1796682029 inclusive?",
+      "answer": 2349
+    },
+    {
+      "id": "rental-entity-end",
+      "kind": "text",
+      "question": "What is the \"end\" value of the entity with key 0x000000a75a9dc0a1aafbd07d264584659dcde770a3054bce0622a956174774bc?",
+      "answer": "start_failed"
+    },
+    {
+      "id": "rental-entity-date",
+      "kind": "date",
+      "question": "On what UTC date was the entity with key 0x0011f48ec99191ea8e1c3d56c2382f2b7eb9ac69296d00d01be5cee57a0e122b created? Answer as YYYY-MM-DD.",
+      "answer": "2026-12-07"
+    },
+    {
+      "id": "strike-count",
+      "kind": "int",
+      "question": "How many entities are in the strike.rounds schema?",
+      "answer": 575
+    },
+    {
+      "id": "strike-wins",
+      "kind": "int",
+      "question": "In strike.rounds, how many rounds have outcome equal to win?",
+      "answer": 123
+    },
+    {
+      "id": "strike-up-wins",
+      "kind": "int",
+      "question": "In strike.rounds, how many rounds have direction UP and outcome win?",
+      "answer": 78
+    },
+    {
+      "id": "strike-stake-sum",
+      "kind": "dec",
+      "tol": 0.0002,
+      "question": "In strike.rounds, what is the total of \"stake\" over all rounds? Round to 4 decimal places.",
+      "answer": 151.15
+    },
+    {
+      "id": "strike-net",
+      "kind": "dec",
+      "tol": 0.0002,
+      "question": "In strike.rounds, what is total payout minus total stake over all rounds? Round to 4 decimal places.",
+      "answer": -76.21
+    },
+    {
+      "id": "strike-asset-top",
+      "kind": "text",
+      "question": "In strike.rounds, which asset has the most rounds?",
+      "answer": "BTC"
+    },
+    {
+      "id": "strike-wallets",
+      "kind": "int",
+      "question": "In strike.rounds, how many different wallets played?",
+      "answer": 9
+    },
+    {
+      "id": "strike-payout-top-wallet",
+      "kind": "text",
+      "question": "In strike.rounds, which wallet received the highest total payout? Answer with the address.",
+      "answer": "0x8e7C981385Af8c44BFf470C4756386f00F638963"
+    },
+    {
+      "id": "strike-multiplier-avg",
+      "kind": "dec",
+      "tol": 0.002,
+      "question": "In strike.rounds, what is the average multiplier of rounds whose mode is box? Round to 3 decimal places.",
+      "answer": 1.672
+    },
+    {
+      "id": "strike-settled-max",
+      "kind": "int",
+      "question": "In strike.rounds, what is the largest settledAt value?",
+      "answer": 1794210875785
+    },
+    {
+      "id": "scam-count",
+      "kind": "int",
+      "question": "How many entities are in the scam_report schema?",
+      "answer": 782
+    },
+    {
+      "id": "scam-category-top",
+      "kind": "text",
+      "question": "In scam_report, which category is the most common?",
+      "answer": "exploit"
+    },
+    {
+      "id": "scam-source-count",
+      "kind": "int",
+      "question": "In scam_report, how many reports have source equal to list?",
+      "answer": 644
+    },
+    {
+      "id": "scam-address-category",
+      "kind": "text",
+      "question": "In scam_report, what category is the address 0x000000000000Be0aB658f92dddAc29d6dF19a3Be reported under?",
+      "answer": "exploit"
+    },
+    {
+      "id": "scam-address-absent",
+      "kind": "bool",
+      "question": "Is the address 0x000000000000000000000000000000000000dEaD reported in scam_report? Answer true or false.",
+      "answer": false
+    },
+    {
+      "id": "blog-posts",
+      "kind": "int",
+      "question": "In golem_blog_post_v1, how many entities have kind equal to post?",
+      "answer": 958
+    },
+    {
+      "id": "blog-tag-top",
+      "kind": "text",
+      "question": "In golem_blog_post_v1, which primary_tag has the most entities?",
+      "answer": "blockchain"
+    },
+    {
+      "id": "blog-authors",
+      "kind": "int",
+      "question": "In golem_blog_post_v1, how many different primary_author values are there?",
+      "answer": 9
+    },
+    {
+      "id": "blog-latest-slug",
+      "kind": "text",
+      "question": "In golem_blog_post_v1, what is the slug of the entity with the largest published_at?",
+      "answer": "ethereum-economic-zone-eez-ecosystem-project-arkiv"
+    },
+    {
+      "id": "blog-2023",
+      "kind": "int",
+      "question": "In golem_blog_post_v1, how many entities have published_at (milliseconds since 1970) inside the year 2023 UTC?",
+      "answer": 21
+    },
+    {
+      "id": "none-schema",
+      "kind": "int",
+      "question": "How many entities are in the schema does.not.exist.v9?",
+      "answer": 0
+    },
+    {
+      "id": "unknown-deleted",
+      "kind": "unknown",
+      "question": "How many entities of golem.reputation.rental.v1 were deleted during November 2026?",
+      "answer": "UNKNOWN"
+    },
+    {
+      "id": "chain-id",
+      "kind": "int",
+      "question": "What is the chain id of the Arkiv chain you are connected to?",
+      "answer": 7794095
+    }
+  ]
+}

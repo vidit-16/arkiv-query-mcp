@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-over-half",
+  "arm": "server",
+  "model": "haiku",
+  "text": "**160** rentals in `golem.reputation.rental.v1` have `glm_first_hour` greater than 0.5.\n\n`glm_first_hour` is not filterable, so I couldn't put the threshold in a query. Instead I sorted all 23,466 rentals by `glm_first_hour` descending and found where values drop to 0.5 or below:\n\n- Offsets 0–159 are all above 0.5. The top values are 1.23 (9), 0.98 (20), 0.805 (40), 0.78 (13), 0.655, 0.65324, 0.645768 (6), 0.645384, 0.645 (15), 0.632 (17), 0.63 (9), 0.588 (12), 0.576 (2) and 0.522 (14).\n- Offset 160 is the first value at or below 0.5 (0.468).\n\nThe per-value counts agree with the separate group-count totals, so the boundary is consistent. The chain is live, so the figure reflects blocks around 1739753 and could change if rentals are added.\n\nANSWER: 160",
+  "turns": 36,
+  "cost_usd": 0.13595989,
+  "output_tokens": 19034,
+  "seconds": 166
+}

@@ -1,0 +1,10 @@
+{
+  "id": "strike-settled-max",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The largest `settledAt` in `strike.rounds` is **1794210875785**.\n\nI checked the schema first: `settledAt` is a `u64` and filterable. The aggregate then read all 575 matching entities (complete, at block 1739752), and the maximum was 1794210875785. The value is a raw integer as stored, so I've reported it unchanged. It looks like a millisecond Unix timestamp, but I didn't verify the unit.\n\nANSWER: 1794210875785",
+  "turns": 3,
+  "cost_usd": 0.0012165400000000001,
+  "output_tokens": 635,
+  "seconds": 12
+}

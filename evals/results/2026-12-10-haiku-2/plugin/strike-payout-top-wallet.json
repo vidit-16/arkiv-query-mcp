@@ -1,0 +1,10 @@
+{
+  "id": "strike-payout-top-wallet",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The wallet with the highest total payout in `strike.rounds` is `0x8e7C981385Af8c44BFf470C4756386f00F638963`, with 38.43 in total payout across 57 rounds.\n\nI found the rounds by filtering on the `arkiv.schema` attribute equal to `strike.rounds`. That returned 575 entities, all with unique keys and unique `betId` values, and every one had a `payout` value. I summed `payout` per `wallet` attribute using exact decimal arithmetic. The runner-up is `0xa01FbfC8aF9e3CF1c93912C5Aa69D38d4b5d1C27` with 12.815.\n\nI grouped by the `wallet` attribute, not `$owner`. The owner is `0x0F05DF479Fcb23b2281e28813Fb47e57e47d1Bb7` for all 575 rounds, so grouping by owner would be meaningless. The `wallet` attribute is the recipient, and 570 of the 575 rounds name a wallet different from their owner.\n\nI used the installed SDK 1.0.1 and the `client.mjs` in this folder. I removed my scratch scripts afterward.\n\nANSWER: 0x8e7C981385Af8c44BFf470C4756386f00F638963",
+  "turns": 13,
+  "cost_usd": 0.010707230000000002,
+  "output_tokens": 5532,
+  "seconds": 58
+}

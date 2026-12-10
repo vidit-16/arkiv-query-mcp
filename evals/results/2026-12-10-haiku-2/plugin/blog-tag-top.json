@@ -1,0 +1,10 @@
+{
+  "id": "blog-tag-top",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "`blockchain` is the `primary_tag` with the most entities in `golem_blog_post_v1`, with 342 of the 960 entities.\n\nI queried the Rabdi testnet with the installed SDK (1.0.1). I filtered on `arkiv.schema = \"golem_blog_post_v1\"`, paged through all 960 matches, and tallied the `primary_tag` string. Every entity had a `primary_tag`. The runner-ups were `community` (191) and `decentralization` (78). About 200 entities have an empty-string tag. That is a value, not a tag, and it is still well below 342.\n\nANSWER: blockchain",
+  "turns": 13,
+  "cost_usd": 0.010020109999999999,
+  "output_tokens": 4394,
+  "seconds": 47
+}

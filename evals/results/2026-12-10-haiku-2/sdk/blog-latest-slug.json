@@ -1,0 +1,10 @@
+{
+  "id": "blog-latest-slug",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The largest `published_at` in `golem_blog_post_v1` belongs to the entity with slug `ethereum-economic-zone-eez-ecosystem-project-arkiv`.\n\nI queried the live Rabdi testnet for all entities tagged `arkiv.schema = golem_blog_post_v1`. The query returned 960 entities, and I fetched all of them by paging, so none were left out. Every one has a `published_at` attribute of type u64. The maximum is 1795522958000 (key `0xa687e3d0…1d7fbd`). The runner-up is `golem-network-security-review-update` at 1790171696000, so the winner is not a tie.\n\nANSWER: ethereum-economic-zone-eez-ecosystem-project-arkiv",
+  "turns": 12,
+  "cost_usd": 0.0090922,
+  "output_tokens": 5403,
+  "seconds": 48
+}

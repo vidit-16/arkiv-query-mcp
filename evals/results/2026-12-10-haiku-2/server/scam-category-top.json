@@ -1,0 +1,10 @@
+{
+  "id": "scam-category-top",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The most common category in `scam_report` is **exploit**, with 334 of 782 reports. The full scan was complete (782 scanned, matching the total count). The other categories are phishing (309), sanctioned (128) and scam (11).\n\nANSWER: exploit",
+  "turns": 4,
+  "cost_usd": 0.00102716,
+  "output_tokens": 431,
+  "seconds": 13
+}

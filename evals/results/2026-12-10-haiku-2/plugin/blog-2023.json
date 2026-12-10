@@ -1,0 +1,10 @@
+{
+  "id": "blog-2023",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "21 entities in `golem_blog_post_v1` have `published_at` inside 2023 UTC.\n\n- **Type tag:** there is no `type` attribute. Entities of this kind carry `arkiv.schema = \"golem_blog_post_v1\"`, and 960 entities match it at block 1744774.\n- **Field type:** all 960 store `published_at` as `u64` milliseconds, and none are missing it.\n- **Window:** 2023 UTC is `[1672531200000, 1704067200000)`.\n- **Cross-check:** a full paged fetch of all 960 counted 21 in the window. A server-side query using `gte`/`lt` with `u64()` bounds also returned 21 (a first attempt with plain bigints returned 0, which I traced to the predicate type, not the data).\n\nThe SDK in use is 1.0.1, within the project's `>=1.0.0 <2` range. I removed my scratch scripts afterward.\n\nANSWER: 21",
+  "turns": 14,
+  "cost_usd": 0.011330699999999999,
+  "output_tokens": 6572,
+  "seconds": 72
+}

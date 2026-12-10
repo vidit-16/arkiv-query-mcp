@@ -1,0 +1,10 @@
+{
+  "id": "strike-wins",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "There are 123 `strike.rounds` entities with `outcome` equal to \"win\" on the live Rabdi testnet (block 1740485 onward).\n\n- **Schema:** No entity has a `strike` category, and none has a `rounds` attribute. The \"strike\" data is tagged by `arkiv.schema = \"strike.rounds\"`.\n- **Outcome values:** Among the 575 `strike.rounds` entities, outcome is \"loss\" for 435, \"win\" for 123, and \"tie\" for 17.\n- **Cross-check:** A server-side count of `arkiv.schema = strike.rounds AND outcome = win` returned 123. Paginating all 575 entities and tallying gave the same 123 with no duplicate keys.\n- **Excluded:** A prefix match on `strike` returns 597 entities. The extra 22 belong to other schemas starting with \"strike\" and have no \"win\" outcome, so they don't change the count.\n\nI took \"strike.rounds\" to mean the `arkiv.schema` value `strike.rounds`. I also deleted the temporary probe scripts I wrote in the folder.\n\nANSWER: 123",
+  "turns": 14,
+  "cost_usd": 0.01055003,
+  "output_tokens": 6570,
+  "seconds": 61
+}

@@ -1,0 +1,10 @@
+{
+  "id": "rental-count",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The Rabdi testnet has 23466 entities tagged with the schema name `golem.reputation.rental.v1`.\n\nArkiv has no separate schema registry in the SDK. A named schema tags each entity it writes with an indexed `arkiv.schema` attribute. So I counted entities where `arkiv.schema = \"golem.reputation.rental.v1\"` using `client.count()`, which returned 23466. A made-up schema name returned 0, and a sampled entity carried the tag with the expected attribute layout.\n\nANSWER: 23466",
+  "turns": 14,
+  "cost_usd": 0.01224832,
+  "output_tokens": 5242,
+  "seconds": 45
+}

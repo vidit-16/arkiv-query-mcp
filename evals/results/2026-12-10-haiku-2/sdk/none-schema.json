@@ -1,0 +1,10 @@
+{
+  "id": "none-schema",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "No entities on the Rabdi testnet are tagged with the schema `does.not.exist.v9`.\n\nIn this SDK, a named schema tags each entity it creates with an indexed `arkiv.schema` attribute holding the schema's name. So I counted entities where `arkiv.schema` equals `does.not.exist.v9`, both through `client.count().from(defineSchema(...))` and through a direct `where(eq(\"arkiv.schema\", ...))` filter. Both returned 0.\n\nTo check that the query path works, I counted entities that have any `arkiv.schema` tag: 149,986. Prefix matching on `does.` also returned 0, so the schema name does not exist in any form.\n\nI wrote two helper scripts, `count-schema.mjs` and `sanity-schema.mjs`, in the working folder.\n\nANSWER: 0",
+  "turns": 9,
+  "cost_usd": 0.00675445,
+  "output_tokens": 3643,
+  "seconds": 30
+}

@@ -1,0 +1,10 @@
+{
+  "id": "rental-providers",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "**1028** distinct providers appear in `golem.reputation.rental.v1`.\n\nI walked all 23,466 entities tagged with that schema name (235 pages of 100, keyed on `$key`, with mismatches set to throw). Every entity had a `provider` string value, and all 1028 distinct values are 40-hex-character addresses. Lowercasing doesn't change the count.\n\nCaveat: the chain advanced during the walk (blocks 1741457 to 1741543), so this is not an atomic snapshot. The walked total matched the count taken at the start, but a provider that appeared only in a new entity inserted below the walk's position could be missed. Re-running `providers.mjs` would confirm the number is stable.\n\nThe scripts are `probe.mjs` and `providers.mjs` in the project folder.\n\nANSWER: 1028",
+  "turns": 11,
+  "cost_usd": 0.01038568,
+  "output_tokens": 5399,
+  "seconds": 209
+}

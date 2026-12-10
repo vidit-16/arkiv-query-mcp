@@ -1,0 +1,10 @@
+{
+  "id": "scam-address-absent",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The address 0x000000000000000000000000000000000000dEaD is not reported in `scam_report` on the live Rabdi testnet.\n\n- **Scope:** I pulled every entity whose `arkiv.schema` is `scam_report`. The chain reports 782, and I fetched all 782 with the SDK's `client.query`.\n- **Client-side check:** I compared each entity's `address` attribute to `0x…dead` case-insensitively. Zero matched.\n- **Server-side check:** `arkiv.schema = str('scam_report') AND address = addr(0x…dEaD)` returned count 0. A filter on `address` alone, across all schemas, also returned 0, so the address does not appear under any schema.\n\nThe SDK was 1.0.1, which is inside the `>=1.0.0 <2` range the skill specifies. I deleted the three scratch scripts I wrote in the project folder.\n\nANSWER: false",
+  "turns": 13,
+  "cost_usd": 0.01109756,
+  "output_tokens": 4522,
+  "seconds": 47
+}

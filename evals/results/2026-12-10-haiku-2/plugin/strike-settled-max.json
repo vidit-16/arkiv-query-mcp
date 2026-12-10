@@ -1,0 +1,10 @@
+{
+  "id": "strike-settled-max",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The largest `settledAt` among `strike.rounds` entities on Rabdi is 1794210875785 (a u64 millisecond timestamp).\n\nHow I got it:\n- There is no `strike` or `rounds` attribute. The entities are identified by `arkiv.schema = \"strike.rounds\"`, which is a tag the schema adds.\n- I paginated through all 575 entities matching that tag. Every one has a `settledAt` attribute of type `u64`, with no missing values and no duplicate keys.\n- The maximum is on entity `0x8146b7ea292b42672e48abed99e30c6fa2bb100a6450382dffb571956689fbd7`. The next highest values are 1794210808785 and 1794210767785.\n- An ascending server-side sort returned 1793715178185 as the minimum, which is consistent with the full scan.\n\nI used the SDK 1.0.1 query builder through `client.mjs`, and removed my scratch script afterwards.\n\nANSWER: 1794210875785",
+  "turns": 11,
+  "cost_usd": 0.008426800000000002,
+  "output_tokens": 4556,
+  "seconds": 48
+}

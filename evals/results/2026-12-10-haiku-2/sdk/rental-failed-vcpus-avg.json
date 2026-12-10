@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed-vcpus-avg",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The average vcpus across rentals that ended as `start_failed` is **6.06**.\n\n- **Schema filter:** `arkiv.schema = \"golem.reputation.rental.v1\"` matches 23,466 entities.\n- **Where the outcome lives:** the `end` attribute holds the ending reason. There is no `start_failed` value in `stage` (which has `started`, `agreement`, `benchmarked`, `worked`), so I used `end`.\n- **Result:** 4,827 rentals have `end = start_failed`. Their `vcpus` values sum to 29,258, giving 29,258 / 4,827 = 6.0613.\n- **Cross-check:** a server-side query filtered on both `arkiv.schema` and `end = start_failed` returned the same count (4,827) and sum (29,258).\n\nThe chain was advancing while I read it, so the full-table pass spanned several blocks. The server-side check ran at block 1740319 and gave the same figures, so the drift didn't affect the result.\n\nThe scratch scripts (`probe*.mjs`, `fetchall.mjs`, `tally.mjs`, `avg.mjs`, `verify.mjs`) and `rows.json` are in the working folder.\n\nANSWER: 6.06",
+  "turns": 15,
+  "cost_usd": 0.01311072,
+  "output_tokens": 8162,
+  "seconds": 170
+}

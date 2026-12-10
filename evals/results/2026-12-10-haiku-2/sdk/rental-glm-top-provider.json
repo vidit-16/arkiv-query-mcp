@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-top-provider",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The provider with the highest total `glm_first_hour` is `0x795912406a437d8e7bd8027f36c2b1be7ab839db`, with a total of 36.4 across 175 rentals. The runner-up is `0xdf3c24586bf8b8c2d4243edae4c127d77e3e5fe1` at 33.072, so there is no tie.\n\nI pulled all 23,466 live entities tagged `golem.reputation.rental.v1` from the Rabdi testnet and summed the `glm_first_hour` attribute per `provider` attribute, using exact decimal arithmetic. Every entity had both fields, all 23,466 rental IDs were distinct, and the attribute values matched the JSON in each entity's `data` blob. The data covers 1,028 providers.\n\nThe query only sees entities that are still live on chain, so expired entities are not included.\n\nThe scratch scripts and the 84 MB `all.json` export are in the project folder.\n\nANSWER: 0x795912406a437d8e7bd8027f36c2b1be7ab839db",
+  "turns": 17,
+  "cost_usd": 0.01400493,
+  "output_tokens": 9387,
+  "seconds": 239
+}

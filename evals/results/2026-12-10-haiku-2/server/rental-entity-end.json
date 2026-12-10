@@ -1,0 +1,10 @@
+{
+  "id": "rental-entity-end",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The entity's `end` attribute is `start_failed`. It is a top-level string attribute on the entity, and the `end` field inside its `data` payload (under `outcome`) matches.\n\nANSWER: start_failed",
+  "turns": 2,
+  "cost_usd": 0.0008881399999999999,
+  "output_tokens": 235,
+  "seconds": 7
+}

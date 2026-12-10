@@ -1,0 +1,10 @@
+{
+  "id": "rental-stage-top",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The most common `stage` value for `golem.reputation.rental.v1` is `started`, with 8,874 of 23,466 entities.\n\nI found the entities by querying `arkiv.schema = str('golem.reputation.rental.v1')`, since a `type` attribute matches nothing. I paged through all 23,466 matches and read each one's `stage`, which is a non-indexed string on every entity. The tally was:\n\n| stage | count |\n|---|---|\n| started | 8,874 |\n| benchmarked | 8,224 |\n| worked | 6,313 |\n| agreement | 55 |\n\nThese sum to the full count, and all 23,466 keys were unique. The chain head moved by about 20 blocks during the read, so a write landing mid-pagination could shift a row. The lead of 650 over \"benchmarked\" is larger than that effect would plausibly be.\n\nThe scratch scripts (`probe*.mjs`, `tally.mjs`) and the results file `tally.json` are in the working folder.\n\nANSWER: started",
+  "turns": 13,
+  "cost_usd": 0.00990004,
+  "output_tokens": 6421,
+  "seconds": 188
+}

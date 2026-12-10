@@ -1,0 +1,10 @@
+{
+  "id": "rental-vcpus-32",
+  "arm": "server",
+  "model": "haiku",
+  "text": "There are **2,685** rentals with `vcpus` of 32 or more.\n\n`vcpus` is not filterable, so I grouped all 23,466 matching rentals by `vcpus` and summed the groups at 32 and above. The scan was complete, and the group counts add up to the 23,466 total.\n\n| vcpus | rentals |\n|---|---|\n| 32 | 2,354 |\n| 36 | 109 |\n| 40 | 33 |\n| 43 | 31 |\n| 45 | 25 |\n| 41 | 24 |\n| 64 | 23 |\n| 47 | 20 |\n| 63 | 19 |\n| 39 | 12 |\n| 62 | 12 |\n| 49 | 9 |\n| 55 | 9 |\n| 56 | 5 |\n\nValues below 32 were excluded, including the 31-vcpu group (43 rentals).\n\nANSWER: 2685",
+  "turns": 4,
+  "cost_usd": 0.0020702100000000003,
+  "output_tokens": 1715,
+  "seconds": 46
+}

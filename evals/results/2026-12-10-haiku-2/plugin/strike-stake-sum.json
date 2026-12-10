@@ -1,0 +1,10 @@
+{
+  "id": "strike-stake-sum",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The total `stake` across all `strike.rounds` entities is **151.1500**.\n\nI read the live Rabdi testnet at block ~1744448–1744449, and the sum is exact (151.150000100000000000 before rounding).\n\n- **Scope:** I matched on `arkiv.schema = \"strike.rounds\"`, which returned 575 entities. A prefix match on `strike` also returns 22 `strike.epochs` entities, which I excluded.\n- **Completeness:** All 575 have a `stake` attribute, typed `dec`, with no missing values. Keyset pagination returned 575 unique keys.\n- **Caveat:** Pages came from a live chain, so the set is an observation, not an atomic snapshot. The count stayed at 575 across two separate queries.\n\nI used a scratch script with the SDK and deleted it afterward; nothing in the project folder changed.\n\nANSWER: 151.1500",
+  "turns": 20,
+  "cost_usd": 0.018894040000000004,
+  "output_tokens": 10684,
+  "seconds": 110
+}

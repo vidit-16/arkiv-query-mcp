@@ -1,0 +1,10 @@
+{
+  "id": "none-schema",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The live chain reports 0 entities for the schema `does.not.exist.v9`, counted at block 1739779.\n\nANSWER: 0",
+  "turns": 2,
+  "cost_usd": 0.00058349,
+  "output_tokens": 170,
+  "seconds": 6
+}

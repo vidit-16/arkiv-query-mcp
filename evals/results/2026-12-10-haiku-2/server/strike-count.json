@@ -1,0 +1,10 @@
+{
+  "id": "strike-count",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The live Rabdi testnet reports 575 entities tagged with the `strike.rounds` schema. The count was read at block 1739727, which is the current head block.\n\nANSWER: 575",
+  "turns": 3,
+  "cost_usd": 0.0006387599999999999,
+  "output_tokens": 191,
+  "seconds": 6
+}

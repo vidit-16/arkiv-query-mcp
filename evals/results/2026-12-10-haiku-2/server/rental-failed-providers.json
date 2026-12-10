@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed-providers",
+  "arm": "server",
+  "model": "haiku",
+  "text": "There are **418** distinct providers with at least one `start_failed` rental in `golem.reputation.rental.v1`.\n\nI counted the `end` attribute equal to `start_failed` across the full scan, which read all 4,827 matches (complete, block 1739639). Grouping those by `provider` gave 418 distinct values. The tool returned only the top 200 groups, so the 418 figure is the server's distinct count over the whole scan, not a count of the rows I displayed. The top provider has 144 such rentals, and the smallest groups have 5.\n\nANSWER: 418",
+  "turns": 6,
+  "cost_usd": 0.00827597,
+  "output_tokens": 1849,
+  "seconds": 51
+}

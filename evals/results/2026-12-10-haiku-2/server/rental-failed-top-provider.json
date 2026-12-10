@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed-top-provider",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The provider with the most `start_failed` rentals is `0x2ae049e4e208cffb5f14701dca997f5bb790630c`, with 144.\n\nI counted on the `end` attribute, because `stage` is never `start_failed` (its values are started, benchmarked, worked and agreement). The scan covered all 4,827 rentals with `end` = `start_failed` (complete, block 1739621). The runner-up is `0xe1e1fffd12c0246c26b70b5b9a358ad807c3325e` with 141. I also checked the full provider list for case-variant duplicates of the leader and found none.\n\nANSWER: 0x2ae049e4e208cffb5f14701dca997f5bb790630c",
+  "turns": 7,
+  "cost_usd": 0.0048452600000000005,
+  "output_tokens": 1706,
+  "seconds": 60
+}

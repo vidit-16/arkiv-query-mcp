@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-max",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The largest `glm_first_hour` among `golem.reputation.rental.v1` entities on the live Rabdi testnet is 1.23.\n\n- **Selection:** I took every entity with `arkiv.schema = golem.reputation.rental.v1`. The count was 23,466, and I read all of them at block 1740186 (fetched rows matched the count).\n- **Type:** Every one of the 23,466 has `glm_first_hour` as a `dec`, with none missing or of another type.\n- **Maximum:** Nine entities share the top value of 1.23. The next value down is 0.98.\n\nI wrote two probe scripts (`probe1.mjs`, `probe2.mjs`) in the working folder; they are not committed anywhere.\n\nANSWER: 1.23",
+  "turns": 10,
+  "cost_usd": 0.008249550000000001,
+  "output_tokens": 4974,
+  "seconds": 151
+}

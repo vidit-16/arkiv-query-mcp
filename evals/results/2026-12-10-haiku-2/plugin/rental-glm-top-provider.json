@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-top-provider",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The provider with the highest total `glm_first_hour` is `0x795912406a437d8e7bd8027f36c2b1be7ab839db`, at 36.4 GLM.\n\nI read the live Rabdi chain through the installed SDK (1.0.1). The schema tag `golem.reputation.rental.v1` matches 23,466 entities, and every one has a `provider` and a `glm_first_hour` value. The keys and rental IDs are all unique, so no rental is counted twice. I summed with exact decimal arithmetic and grouped by `provider` across 1,028 providers. The runner-up is `0xdf3c24586bf8b8c2d4243edae4c127d77e3e5fe1` at 33.072, and no two provider addresses differ only by letter case.\n\nI did not filter on `end` or `stage`, so the total includes every rental entity for that provider, whatever its outcome. The scratch scripts (`probe*.mjs`, `sum.mjs`) and the extracted `rows.json` are in the project folder.\n\nANSWER: 0x795912406a437d8e7bd8027f36c2b1be7ab839db",
+  "turns": 21,
+  "cost_usd": 0.017281030000000003,
+  "output_tokens": 9095,
+  "seconds": 303
+}

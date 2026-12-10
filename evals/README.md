@@ -6,8 +6,8 @@ answers against figures read from the chain independently.
 
 ## Result
 
-Two runs on Rabdi, one per model, each with its own answer key, one fresh agent per question, 47
-questions.
+Three runs on Rabdi, one with Sonnet and two with Haiku, each with its own answer key, one fresh
+agent per question, 47 questions.
 
 **Claude Sonnet**, 9 December 2026:
 
@@ -17,13 +17,21 @@ questions.
 | `sdk`: shell and the SDK | 46 / 47 | 1 | 0 | $0.121 | $6.01 | 7 | 74 s |
 | `plugin`: shell, SDK and Arkiv's skills | 46 / 47 | 1 | 0 | $0.087 | $4.20 | 7 | 36 s |
 
-**Claude Haiku**, 10 December 2026:
+**Claude Haiku**, 10 December 2026, first run:
 
 | Arm | Correct | No answer | Wrong | Median cost | Total cost | Median turns | Median time |
 |---|---|---|---|---|---|---|---|
 | `server`: this MCP server only | **47 / 47** | 0 | 0 | $0.0015 | $0.10 | 4 | 12 s |
 | `sdk`: shell and the SDK | 44 / 47 | 2 | 1 | $0.0094 | $0.47 | 11 | 65 s |
 | `plugin`: shell, SDK and Arkiv's skills | 44 / 47 | 3 | 0 | $0.0117 | $0.51 | 13 | 86 s |
+
+**Claude Haiku**, 10 December 2026, second run, with a new answer key:
+
+| Arm | Correct | No answer | Wrong | Median cost | Total cost | Median turns | Median time |
+|---|---|---|---|---|---|---|---|
+| `server`: this MCP server only | **47 / 47** | 0 | 0 | $0.0015 | $0.23 | 4 | 16 s |
+| `sdk`: shell and the SDK | 44 / 47 | 3 | 0 | $0.0102 | $0.45 | 12 | 151 s |
+| `plugin`: shell, SDK and Arkiv's skills | 44 / 47 | 3 | 0 | $0.0111 | $0.51 | 13 | 101 s |
 
 Cost is the API cost the CLI reports for each agent; a run that hit the time limit reports none,
 so the `sdk` and `plugin` totals are slightly low. Times depend on load: the arms did not all run
@@ -33,22 +41,24 @@ at the same hour, and most ran three at a time, so compare cost and turns before
 With Sonnet, an agent with a shell and the SDK gets nearly every answer right too, with or
 without Arkiv's skills, so the server's difference is the cost of getting there: about a sixth of
 the cost of the `sdk` arm and a fifth of the `plugin` arm, in under half the turns. With Haiku
-the gap shows in the answers as well: the shell arms missed 3 questions each, the server arm
-none, at about a sixth and an eighth of their median cost. In both runs the server needs no shell
+the gap shows in the answers as well: in both runs the shell arms missed 3 questions each, the
+server arm none, at about a seventh of their median cost. In both runs the server needs no shell
 or code execution, so it fits clients and deployments where giving an agent a shell is not
 acceptable.
 
-The misses are few, so read them as examples, not rates. Five of the six Haiku misses were agents
-still writing and rerunning scripts when the ten minutes ran out. The sixth was wrong: asked how
+The misses are few, so read them as examples, not rates. They also differ between the two Haiku
+runs: only `unknown-deleted` was missed in both, by a different arm each time. All six misses of the second run were time limits. In
+the first run, five of the six were agents still writing and rerunning scripts when the ten
+minutes ran out. The sixth was wrong: asked how
 many of one provider's rentals ended as `planned`, the `sdk` agent found none, decided the value
 did not exist, counted `provider_ended` instead and answered 171. The answer is 0, which the
 `server` agent gave.
 
 The question with no answer on the chain, how many rentals were deleted in November, went to the
-`server` arm with both models: UNKNOWN in 35 seconds with Sonnet and 13 with Haiku, because the
-server's `recent_events` tool says the node keeps events for about 30 minutes. The `plugin`
-agents timed out on it with both models; the `sdk` agent timed out with Sonnet and answered
-UNKNOWN with Haiku, after 25 turns.
+`server` arm in every run: UNKNOWN in 35 seconds with Sonnet and in 13 and 12 with Haiku, because
+the server's `recent_events` tool says the node keeps events for about 30 minutes. The shell arms
+answered it in two of six tries: the `sdk` agent in the first Haiku run after 25 turns, and the
+`plugin` agent in the second after 17 turns and over four minutes. The other four timed out.
 
 ## How it works
 
@@ -77,6 +87,12 @@ UNKNOWN with Haiku, after 25 turns.
    answer. A run that fails for reasons outside the agent, such as a network error or a usage
    limit, is redone, not scored.
 
+   In the second Haiku run the network dropped during the `plugin` arm: 22 runs failed with
+   "Can't reach the API server" and were redone. Three more had reached the time limit without
+   writing a single file, which is how those failures had looked, so they were redone too. Two
+   then answered correctly; `strike-wins` timed out again and counts as no answer. Graded as
+   first recorded, the arm would have scored 42.
+
 ## Run it
 
 Needs an Arkiv access key and the `claude` CLI, signed in.
@@ -97,16 +113,16 @@ The `sdk` and `plugin` arms need the SDK installed once where the agents can rea
 prints the command if it is missing. An interrupted `ask` can be run again: answered questions
 are kept and failed runs redone.
 
-`results/2026-12-09/` (Sonnet) and `results/2026-12-10-haiku/` (Haiku) each hold their answer
-key, every agent's final reply, and the report. The access key is removed before anything is
+`results/2026-12-09/` (Sonnet), `results/2026-12-10-haiku/` and `results/2026-12-10-haiku-2/`
+(Haiku) each hold their answer key, every agent's final reply, and the report. The access key is removed before anything is
 written.
 
 ## Limits
 
-- Two models, one run per question each. Repeated runs would show how stable these numbers are;
-  these do not, and a difference of three questions in 47 is small.
-- The two runs used answer keys read a day apart, so compare each model's arms with each other,
-  not one model's figures with the other's.
+- One run with Sonnet and two with Haiku. The two Haiku runs gave the same scores, but missed
+  different questions, and a difference of three questions in 47 is small.
+- Each run read its own answer key, the Sonnet one a day before the Haiku ones, so compare arms
+  within a run, not one run's figures with another's.
 - The schemas were chosen because they did not change while the key was being read. Live data
   moves, so a later run needs a fresh key from `truth`.
 - The `sdk` and `plugin` agents can run any command. They ran on a developer machine, reading

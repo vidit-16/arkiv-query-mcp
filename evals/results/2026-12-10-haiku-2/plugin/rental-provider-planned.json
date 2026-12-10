@@ -1,0 +1,10 @@
+{
+  "id": "rental-provider-planned",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "Provider 0x795912406a437d8e7bd8027f36c2b1be7ab839db has 0 rentals in `golem.reputation.rental.v1` that ended as planned.\n\nHow I got there:\n\n- **Schema tag:** entities carry `arkiv.schema = \"golem.reputation.rental.v1\"`. The schema has 23,466 entities in total.\n- **Outcome field:** each entity has an indexed `end` attribute. The values seen across the schema are `planned` (4,133), `provider_ended` (1,831), `requestor_fault` (7,411), `unresponsive` (1,412) and `start_failed` (4,827). `planned` is the only value that means \"ended as planned\": its sample record has `outcome.end = \"planned\"` with `detail = \"rental_period_end\"`.\n- **This provider:** filtering on `provider` (lowercase, as stored) returns 175 rentals. Their `end` values are `provider_ended` 171, `requestor_fault` 2, `unresponsive` 1 and `start_failed` 1. None is `planned`.\n- **Address case:** the checksummed form of the address returns 0 rentals, so no records are missed by the lowercase match.\n\nI deleted my temporary probe scripts from the project folder; only the original files remain.\n\nANSWER: 0",
+  "turns": 18,
+  "cost_usd": 0.017114940000000006,
+  "output_tokens": 10803,
+  "seconds": 106
+}

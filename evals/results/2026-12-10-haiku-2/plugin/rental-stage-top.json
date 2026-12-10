@@ -1,0 +1,10 @@
+{
+  "id": "rental-stage-top",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The most common `stage` value is **started**, with 8,874 of the 23,466 `golem.reputation.rental.v1` entities. `benchmarked` is second with 8,224.\n\n- **Method:** I counted entities with the `arkiv.schema` tag set to `golem.reputation.rental.v1` (23,466). Then I paged through all of them by `$key`, 100 per page, reading the `stage` attribute on each. All 23,466 rows came back with a `stage` value of type `str`, none missing.\n- **Full tally:** started 8,874, benchmarked 8,224, worked 6,313, agreement 55.\n- **Caveat:** the chain is live. The pages spanned blocks 1741352 to 1741433, so writes during the scan could shift counts slightly. The 650-entity lead of `started` over `benchmarked` is well beyond that.\n\nThe scripts are `probe.mjs` and `tally.mjs` in the project folder.\n\nANSWER: started",
+  "turns": 15,
+  "cost_usd": 0.01241391,
+  "output_tokens": 5901,
+  "seconds": 214
+}

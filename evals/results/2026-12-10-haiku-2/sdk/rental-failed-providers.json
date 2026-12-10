@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed-providers",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The answer is 418. I counted it from every rental entity on the live chain, not from a sample.\n\n**How I got it**\n\n- The `golem.reputation.rental.v1` schema is stored in the `arkiv.schema` attribute. It has 23,466 entities.\n- Each rental has an indexed `end` attribute and a `provider` attribute. I read every entity in pages of 100, sorted by key. That gave 23,466 unique keys with no duplicates and no missing `end` values.\n- `end = start_failed` matches 4,827 rentals. An indexed count query returns the same 4,827.\n- Those 4,827 rentals come from 418 distinct provider addresses. All the addresses are lowercase, so no two differ only by case.\n- On a sample of 30 `start_failed` rentals, the `outcome.end` inside the `data` blob also said `start_failed`, and the blob's provider matched.\n\n**Cleanup:** I created a `scratch` folder in `sdk/` during my first probe and deleted it at the end. I did not check beforehand whether it already existed. It contained only the probe script I wrote, as far as I can tell, but if you had anything in a folder with that name, it is gone.\n\nANSWER: 418",
+  "turns": 14,
+  "cost_usd": 0.012546670000000003,
+  "output_tokens": 8228,
+  "seconds": 217
+}

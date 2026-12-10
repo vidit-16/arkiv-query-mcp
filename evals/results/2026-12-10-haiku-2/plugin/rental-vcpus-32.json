@@ -1,0 +1,10 @@
+{
+  "id": "rental-vcpus-32",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "**2685** rentals have `vcpus` of 32 or more.\n\nI counted by reading every entity tagged `arkiv.schema = golem.reputation.rental.v1` from the live Rabdi testnet and checking each one's `vcpus` value in the client:\n\n- **Entities found:** 23,466. All have a `vcpus` attribute, and all are typed `u64`.\n- **Filtering:** `vcpus` is not indexed in this schema, so the chain couldn't filter on it. I paged through all 23,466 by `$key` (100 per page) and counted in the client.\n- **Values:** 38 distinct values. Those at 32 or above are 32 (2,354), 36 (109), 39 (12), 40 (33), 41 (24), 43 (31), 45 (25), 47 (20), 49 (9), 55 (9), 56 (5), 62 (12), 63 (19) and 64 (23). They sum to 2,685.\n- **Consistency:** No duplicate keys, and no entities were skipped for schema mismatch.\n\nCaveat: the pages were read across blocks 1741697 to 1741778, so this is not a single atomic snapshot. If rentals were added or changed during the scan, the count may be slightly off. Rerunning `count.mjs` in the project folder gives the current figure.\n\nI also left a `probe.mjs` helper in the project folder.\n\nANSWER: 2685",
+  "turns": 11,
+  "cost_usd": 0.010412449999999998,
+  "output_tokens": 4581,
+  "seconds": 194
+}

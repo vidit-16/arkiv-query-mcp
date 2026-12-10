@@ -1,0 +1,10 @@
+{
+  "id": "strike-wallets",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "Nine distinct wallets played in `strike.rounds`, counted from the `wallet` attribute of the 575 entities with that schema tag on the Rabdi testnet.\n\n- **Schema tag:** Entities are tagged in `arkiv.schema`. The tag is `strike.rounds`, not `strike`.\n- **Wallet field:** Each round stores the player's address in the `wallet` attribute. All 575 entities have it, with 575 unique keys.\n- **Distinct count:** 9 addresses, the same after lowercasing. `$owner` and `$creator` are one address for every entity, so they are the app's account, not the players.\n- **Distribution:** The top three wallets account for 551 rounds. The other six have between 1 and 7 rounds each. One of them is `0x1111…1111`, which looks like a placeholder, but it is still a recorded wallet value, so I counted it.\n\nANSWER: 9",
+  "turns": 14,
+  "cost_usd": 0.01130195,
+  "output_tokens": 6654,
+  "seconds": 191
+}

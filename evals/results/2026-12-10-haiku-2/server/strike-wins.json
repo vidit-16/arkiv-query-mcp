@@ -1,0 +1,10 @@
+{
+  "id": "strike-wins",
+  "arm": "server",
+  "model": "haiku",
+  "text": "In `strike.rounds`, 123 rounds have outcome `win`.\n\nThe per-value count was a complete scan of all 575 matching entities at block 1739729: 435 `loss`, 123 `win`, 17 `tie`.\n\nANSWER: 123",
+  "turns": 3,
+  "cost_usd": 0.0009065200000000001,
+  "output_tokens": 360,
+  "seconds": 9
+}

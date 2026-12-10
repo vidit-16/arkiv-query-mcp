@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "There are **4,827** rentals in `golem.reputation.rental.v1` with `end` equal to `start_failed`.\n\nI got this from the live Rabdi testnet in two independent ways, and both agree:\n- **Filtered count:** a server-side query for `arkiv.schema = \"golem.reputation.rental.v1\"` and `end = \"start_failed\"`, which returned a count of 4827 at block 1741266.\n- **Full scan:** paging through all 23,466 entities in the schema (23,466 unique keys) and counting `end === \"start_failed\"` client-side gave 4,827. That scan ran at a later block (1741326), so the chain had moved on by a few dozen blocks, but the count matched.\n\nThe `end` values are all plain strings: price_rejected 3454, start_failed 4827, requestor_fault 7411, provider_ended 1831, unresponsive 1412, planned 4133, unknown 135, operator_stop 263. The sum is 23,466, so every entity in the schema has one of these values.\n\nThe probe scripts (`probe1.mjs` to `probe3.mjs`) are in the project folder.\n\nANSWER: 4827",
+  "turns": 12,
+  "cost_usd": 0.015309110000000003,
+  "output_tokens": 5697,
+  "seconds": 165
+}

@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-sum",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The sum of `glm_first_hour` over all `golem.reputation.rental.v1` entities is **2727.708**, read live from the Rabdi testnet at block 1741548.\n\n- **Matching entities:** 23,466, found by filtering on `arkiv.schema = golem.reputation.rental.v1`.\n- **Coverage:** all 23,466 have a `glm_first_hour` attribute, all typed `dec`. None were skipped, and there were no duplicate keys.\n- **Exact sum:** 2727.707749104. Rounded to 3 decimal places, that is 2727.708.\n\nI wrote two scratch scripts in the project folder, `probe.mjs` and `sum.mjs`. Delete them if you don't want them there.\n\nANSWER: 2727.708",
+  "turns": 12,
+  "cost_usd": 0.01058242,
+  "output_tokens": 5318,
+  "seconds": 174
+}

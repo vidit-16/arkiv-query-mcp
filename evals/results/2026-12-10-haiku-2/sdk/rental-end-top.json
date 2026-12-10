@@ -1,0 +1,10 @@
+{
+  "id": "rental-end-top",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The most common `end` value for `golem.reputation.rental.v1` is `requestor_fault`, with 7,411 of the 23,466 entities that carry the schema tag.\n\nI paged through every matching entity and tallied the `end` attribute, which is a string on every row with no missing values. A second pass using per-value `count` queries at a single read gave the same numbers, and they summed to the total of 23,466.\n\n| end | count |\n|---|---|\n| requestor_fault | 7411 |\n| start_failed | 4827 |\n| planned | 4133 |\n| price_rejected | 3454 |\n| provider_ended | 1831 |\n| unresponsive | 1412 |\n| operator_stop | 263 |\n| unknown | 135 |\n\nThe chain advanced while I was paging, so the first tally came from several blocks. The per-value counts were taken at blocks 1739901–1739904, and they agree with it.\n\nI left the helper scripts (`probe.mjs`, `probe2.mjs`, `tally.mjs`, `verify.mjs`) in the project folder.\n\nANSWER: requestor_fault",
+  "turns": 12,
+  "cost_usd": 0.009989419999999999,
+  "output_tokens": 5756,
+  "seconds": 178
+}

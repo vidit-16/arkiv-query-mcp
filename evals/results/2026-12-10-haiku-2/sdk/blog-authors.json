@@ -1,0 +1,10 @@
+{
+  "id": "blog-authors",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "There are 9 distinct `primary_author` values among the 960 `golem_blog_post_v1` entities on the Rabdi testnet.\n\nI selected entities whose `arkiv.schema` attribute is `golem_blog_post_v1`, the tag the SDK's named schemas write. I paged through all of them and got 960 entities with 960 unique keys, which matches the node's own count. Every entity has a `str` `primary_author`, and the values are all lowercase, so there are no case-variant duplicates. The values and their counts:\n\n- golem: 643\n- mattias: 136\n- stanislaw: 80\n- costanza: 33\n- mp: 48\n- nicolas: 11\n- phillip: 5\n- lee: 3\n- alexey: 1\n\nI deleted the scratch scripts I wrote to query the chain.\n\nANSWER: 9",
+  "turns": 10,
+  "cost_usd": 0.00750946,
+  "output_tokens": 4226,
+  "seconds": 39
+}

@@ -1,0 +1,10 @@
+{
+  "id": "rental-entity-end",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The entity's `end` attribute is `start_failed`. I read it with `getEntity` from the live Rabdi testnet, and the `data` bytes payload also carries `\"end\":\"start_failed\"` inside its `outcome`, which matches.\n\nANSWER: start_failed",
+  "turns": 7,
+  "cost_usd": 0.005275790000000001,
+  "output_tokens": 1573,
+  "seconds": 17
+}

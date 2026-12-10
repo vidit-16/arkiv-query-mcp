@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed-vcpus-avg",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The average is **6.06** across 4,827 rentals that ended as `start_failed`.\n\n- **Source:** I queried the live Rabdi testnet with `arkiv.schema = str('golem.reputation.rental.v1') AND end = str('start_failed')`, using the top-level `vcpus` attribute (u64). The total is 29,258 vCPUs over 4,827 rentals, so 29,258 / 4,827 = 6.0613…, which rounds to 6.06. Every row had a `vcpus` value and there were no duplicate keys.\n- **Pagination caveat:** The chain was producing new blocks during the 49 pages (0x1a9363 to 0x1a9370). Offset pagination is not an atomic snapshot, and pinned-block and cursor reads failed because old state is not retained. A rental that ended as `start_failed` between page reads could be missed or counted twice, so the figure could shift slightly if the chain changed mid-scan. The duplicate-key check found none.\n- **Field choice:** Each entity also has a `data` bytes blob with its own `outcome.end` and `measured.vcpus` values. I used the top-level `vcpus` attribute, which is what the question points to.\n\nANSWER: 6.06",
+  "turns": 18,
+  "cost_usd": 0.020453660000000002,
+  "output_tokens": 9948,
+  "seconds": 101
+}

@@ -1,0 +1,10 @@
+{
+  "id": "strike-net",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "Across the 575 `strike.rounds` entities, total stake is 151.1500001 and total payout is 74.94, so payout minus stake is -76.2100001, which rounds to -76.2100.\n\nHow I got there:\n- The chain has no entity type field. Entities are tagged by an `arkiv.schema` attribute, and the strike entities use `strike.rounds`. I counted 575 of those.\n- The `strike.*` prefix also matches 22 `strike.epochs` entities. I excluded them, since they aren't rounds.\n- Every `strike.rounds` entity has a `stake` and a `payout` decimal value, with no missing fields and no duplicate keys or bet IDs.\n- I summed with exact scaled integers to avoid floating-point drift. The reads came from block 1740538.\n\nANSWER: -76.2100",
+  "turns": 18,
+  "cost_usd": 0.014349130000000003,
+  "output_tokens": 10207,
+  "seconds": 86
+}

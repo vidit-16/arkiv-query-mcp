@@ -1,0 +1,10 @@
+{
+  "id": "rental-owners",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "Only one owner address holds entities of `golem.reputation.rental.v1` on the Rabdi testnet: `0x770ed82D9145790c0d3e4Dd1876D08c6eFD08Cd4`.\n\n- **Filter:** I queried for entities whose `arkiv.schema` attribute equals `golem.reputation.rental.v1`. The SDK defines that attribute as the tag a named schema writes on its entities, and a sample entity confirmed it holds the type string.\n- **Result:** The chain reports 23,466 matching entities at block 1,739,971. I paged through all of them and read each `$owner`, which gave 23,466 rows and one distinct owner. The owner also created every entity I sampled (`$creator` is the same address).\n- **Caveat:** The count covers only entities carrying that `arkiv.schema` tag. I did not check for entities that might name the type some other way.\n\nI deleted my temporary scripts afterwards.\n\nANSWER: 1",
+  "turns": 16,
+  "cost_usd": 0.012629030000000001,
+  "output_tokens": 6006,
+  "seconds": 170
+}

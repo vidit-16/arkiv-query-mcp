@@ -1,0 +1,10 @@
+{
+  "id": "rental-ended-min",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The smallest `ended_at` in `golem.reputation.rental.v1` is **1796577628**.\n\nThe aggregate scan read all 23,466 matching entities (`complete: true`), and all of them have an `ended_at` value. The minimum is 1796577628 and the maximum is 1796715439, at block 1739695. The value is a Unix timestamp, roughly 2026-12-06 UTC. I did not convert it, since you asked for the bare number.\n\nANSWER: 1796577628",
+  "turns": 4,
+  "cost_usd": 0.0013718100000000002,
+  "output_tokens": 784,
+  "seconds": 45
+}

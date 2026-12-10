@@ -1,0 +1,10 @@
+{
+  "id": "blog-posts",
+  "arm": "server",
+  "model": "haiku",
+  "text": "In `golem_blog_post_v1`, 958 entities have `kind` equal to `post`.\n\nThe count was read from the live chain at block 1739766. A group-by on `kind` over the full schema (960 entities, scan complete) agrees: 958 `post` and 2 `page`.\n\nANSWER: 958",
+  "turns": 4,
+  "cost_usd": 0.00114525,
+  "output_tokens": 544,
+  "seconds": 14
+}

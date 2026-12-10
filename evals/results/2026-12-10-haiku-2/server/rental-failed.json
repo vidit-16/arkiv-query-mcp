@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed",
+  "arm": "server",
+  "model": "haiku",
+  "text": "There are **4827** rentals in `golem.reputation.rental.v1` with `end` equal to `start_failed`.\n\nI read this from the live chain with a count filtered on schema and an exact string match on `end` (the attribute is a filterable `str`). The count was taken at block 1739585. The schema has 23,466 entities in total, so this is about a fifth of them.\n\nANSWER: 4827",
+  "turns": 3,
+  "cost_usd": 0.00370298,
+  "output_tokens": 602,
+  "seconds": 12
+}

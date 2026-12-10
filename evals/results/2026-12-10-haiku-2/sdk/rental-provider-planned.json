@@ -1,0 +1,10 @@
+{
+  "id": "rental-provider-planned",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "Provider 0x795912406a437d8e7bd8027f36c2b1be7ab839db has 175 rentals in golem.reputation.rental.v1, and none of them ended as planned.\n\n- **How I read \"ended as planned\":** the `end` attribute takes the values `planned`, `provider_ended`, `requestor_fault`, `unresponsive`, `start_failed`, `price_rejected`, `operator_stop` and `unknown`. \"Planned\" is the only value that means the rental ran to its planned end, so I counted `end = \"planned\"`.\n- **This provider's rentals by `end`:** `provider_ended` 171, `requestor_fault` 2, `unresponsive` 1, `start_failed` 1. No `planned`.\n- **Checks:**\n  - The provider address is stored lowercase. A checksummed filter returns 0 rows, so casing isn't hiding any.\n  - Across all 4,133 `planned` rentals in the schema, none has this provider, either in the `provider` attribute or in the decoded `data` blob.\n  - All 23,466 schema entities carry a `provider` attribute, so no rental is missing it.\n\nANSWER: 0",
+  "turns": 16,
+  "cost_usd": 0.0129365,
+  "output_tokens": 8125,
+  "seconds": 357
+}

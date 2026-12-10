@@ -1,0 +1,10 @@
+{
+  "id": "strike-multiplier-avg",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The average multiplier of `strike.rounds` entities with mode `box` is **1.672**.\n\nI read the live Rabdi testnet with the SDK. The `strike.rounds` schema has 575 entities: 450 with mode `box` and 125 with mode `binomo`. The `mode` values are exact, with no casing or whitespace variants. The 450 box multipliers sum to 752.29, so the average is 752.29 / 450 = 1.671755…, which rounds to 1.672. A server-side `mode = box` query returned the same 450 entities and the same sum.\n\nI wrote helper scripts (`survey.mjs`, `survey2.mjs`, `rounds.mjs`, `analyze.mjs`, `avg.mjs`) and a `rounds.json` dump into the project folder.\n\nANSWER: 1.672",
+  "turns": 14,
+  "cost_usd": 0.01270252,
+  "output_tokens": 7245,
+  "seconds": 197
+}

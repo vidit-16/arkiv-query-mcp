@@ -1,0 +1,10 @@
+{
+  "id": "rental-providers",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "Across the 23,466 entities in `golem.reputation.rental.v1`, the `provider` attribute takes 1,028 distinct values.\n\nHow I got there:\n- The SDK tags named-schema entities with an `arkiv.schema` attribute, so I filtered on `arkiv.schema = \"golem.reputation.rental.v1\"` using the SDK's typed `eq` helper. The raw string form was rejected by the parser.\n- I paged through all matches (100 per page, ordered by `$key`) and read only the `provider` attribute. Every entity has one, all typed `str`, none missing.\n- Case-folding changes nothing: 1,028 distinct values exact and 1,028 lowercased.\n\nThe chain is live. The head block moved between my two runs (1740053, then 1740171), but the count was 23,466 both times and the page total matched it. The figure is as of block 1740171. I counted the top-level `provider` attribute only; I did not cross-check it against the `provider` field inside the `data` blob, which matched on the sampled rows.\n\nANSWER: 1028",
+  "turns": 13,
+  "cost_usd": 0.011891809999999997,
+  "output_tokens": 6475,
+  "seconds": 388
+}

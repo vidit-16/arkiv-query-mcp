@@ -1,0 +1,10 @@
+{
+  "id": "rental-glm-avg",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The average `glm_first_hour` across `golem.reputation.rental.v1` is **0.1162**.\n\n- **Scan:** The aggregate read all 23,466 entities in the schema (`complete: true`, block 1739648). Sum was 2727.707749104, mean 0.116240848423421119, min 0.004, max 1.23.\n- **\"Has one\" check:** The `exists` filter can't be used because `glm_first_hour` isn't filterable; it returned 0 matches, which is not a real count. Instead I relied on the aggregate's count of 23,466, which equals the total number of rentals. So every rental appears to carry the field, and the average over all rentals is the average over those that have one. The sampled 100 entities also all had it.\n\nANSWER: 0.1162",
+  "turns": 5,
+  "cost_usd": 0.0018328799999999998,
+  "output_tokens": 1275,
+  "seconds": 29
+}

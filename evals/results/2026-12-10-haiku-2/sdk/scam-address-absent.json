@@ -1,0 +1,10 @@
+{
+  "id": "scam-address-absent",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "The address `0x000000000000000000000000000000000000dEaD` is not in `scam_report` on the Arkiv Rabdi testnet.\n\n- **Where the reports live:** `scam_report` is the `arkiv.schema` value on 782 entities. Each has an `address` attribute of type `addr`. All 782 carry that field.\n- **Lookup:** A typed query (`arkiv.schema = scam_report` and `address = addr(0x…dEaD)`) returned 0 entities at block 1740903.\n- **Full scan:** I paged through all 782 scam_report entities (block 1740907) and compared addresses case-insensitively. None matched.\n- **Control:** The same typed query for a known scam_report address (`0x252A8Bd2…3Bce`) returned 1 hit, so the query path works.\n\nThe scripts are in `C:\\Users\\vidit\\AppData\\Local\\Temp\\arkiv-query-eval\\scratch-scam`, outside the project folder.\n\nANSWER: false",
+  "turns": 20,
+  "cost_usd": 0.02388353,
+  "output_tokens": 13113,
+  "seconds": 115
+}

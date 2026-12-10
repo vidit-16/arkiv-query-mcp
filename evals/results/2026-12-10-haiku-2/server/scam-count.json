@@ -1,0 +1,10 @@
+{
+  "id": "scam-count",
+  "arm": "server",
+  "model": "haiku",
+  "text": "The `scam_report` schema has 782 entities on the Rabdi testnet. The count was read at block 1739757, which is the current head block.\n\nANSWER: 782",
+  "turns": 3,
+  "cost_usd": 0.00063794,
+  "output_tokens": 191,
+  "seconds": 6
+}

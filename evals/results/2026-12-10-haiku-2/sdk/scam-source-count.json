@@ -1,0 +1,10 @@
+{
+  "id": "scam-source-count",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "Of the 782 `scam_report` entities, 644 have `source` equal to `list`.\n\nI counted with the node's own count query, which matches on the schema tag `arkiv.schema = \"scam_report\"` and `source = \"list\"`. The combined count is 644, the same as the count of `source = \"list\"` across all entities, so every `list` entity is a `scam_report`. An exact-match check on `\"List\"` returns 0, so the match is case-sensitive and the value is lowercase.\n\nANSWER: 644",
+  "turns": 9,
+  "cost_usd": 0.006714549999999999,
+  "output_tokens": 3852,
+  "seconds": 32
+}

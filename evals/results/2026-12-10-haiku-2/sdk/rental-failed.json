@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed",
+  "arm": "sdk",
+  "model": "haiku",
+  "text": "There are **4,827** rentals in `golem.reputation.rental.v1` with `end` equal to `start_failed`, as read from the live Rabdi testnet.\n\n- **Rental set:** I took \"rentals\" to mean entities whose `arkiv.schema` attribute is `golem.reputation.rental.v1`. That tag matches 23,466 entities.\n- **Filter:** Among those, `end` (a `str` attribute) equal to `start_failed` matches 4,827. Filtering on `end` without the schema tag gives the same 4,827, so every match is a rental entity.\n- **Stability:** I ran the count twice, at blocks 1739814 and 1739817, and got 4,827 both times. The count can still change as new entities are written.\n\nI deleted my temporary probe scripts afterwards. The project folder has no new files.\n\nANSWER: 4827",
+  "turns": 12,
+  "cost_usd": 0.0105053,
+  "output_tokens": 5808,
+  "seconds": 64
+}

@@ -260,7 +260,7 @@ An eval asked 47 questions about live Rabdi data of fresh Claude agents that dif
 | Shell and the SDK | 46 | $0.121, 7 | 44 | $0.0094, 11 |
 | Shell, SDK and Arkiv's plugin skills | 46 | $0.087, 7 | 44 | $0.0117, 13 |
 
-With Sonnet the difference is cost, turns and needing no shell; with Haiku the shell setups also missed answers. Method, every answer and the limits are in [evals](evals/README.md).
+With Sonnet the difference is cost, turns and needing no shell; with Haiku the shell setups also missed answers. A second Haiku run, with a fresh answer key, scored the same: 47, 44 and 44. Method, every answer and the limits are in [evals](evals/README.md).
 
 ## Trust
 

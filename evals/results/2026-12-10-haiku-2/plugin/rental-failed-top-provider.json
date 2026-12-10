@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed-top-provider",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "The provider with the most `start_failed` rentals is `0x2ae049e4e208cffb5f14701dca997f5bb790630c`, with 144. The runner-up is `0xe1e1fffd12c0246c26b70b5b9a358ad807c3325e` with 141.\n\nHow I got it:\n- **Schema and fields:** I filtered on `arkiv.schema = \"golem.reputation.rental.v1\"`. The rental outcome is the `end` attribute, and the provider is the `provider` attribute.\n- **Full scan:** I paginated all 23,466 rental entities, ordered by `$key`. All keys were unique, and the scan found 4,827 entities with `end = \"start_failed\"`.\n- **Verification:** Filtered counts (`arkiv.schema`, `end = start_failed`, `provider = X`) returned 144 and 141 for the top two, matching the scan.\n\nI used the SDK 1.0.1 query builder, with `client.select` for the scan and `client.count` for the verification. I deleted my temporary probe scripts afterward.\n\nANSWER: 0x2ae049e4e208cffb5f14701dca997f5bb790630c",
+  "turns": 15,
+  "cost_usd": 0.011920529999999999,
+  "output_tokens": 5690,
+  "seconds": 171
+}

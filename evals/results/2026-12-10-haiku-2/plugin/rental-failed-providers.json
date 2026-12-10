@@ -1,0 +1,10 @@
+{
+  "id": "rental-failed-providers",
+  "arm": "plugin",
+  "model": "haiku",
+  "text": "There are 418 distinct providers with at least one `start_failed` rental on the live Rabdi testnet.\n\nHow I got there:\n- Rentals are entities tagged `arkiv.schema = golem.reputation.rental.v1`. The rental outcome is the `end` string attribute and the provider is the `provider` string attribute.\n- I paged through every entity matching `arkiv.schema = golem.reputation.rental.v1` AND `end = start_failed`, ordered by `$key`, at 100 rows per page. That returned 4,827 rows, all with unique keys and no skipped entities.\n- Every row had a provider value, and no two provider addresses differed only by case, so the raw and lowercased counts both came to 418.\n\nCaveats: the scan was offset-based over a live chain, so it is not an atomic snapshot. A rental written mid-scan could be missed or counted late. I did not cross-check the 4,827 against the chain's own count query.\n\nANSWER: 418",
+  "turns": 12,
+  "cost_usd": 0.010565399999999999,
+  "output_tokens": 5142,
+  "seconds": 90
+}

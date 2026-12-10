@@ -1,0 +1,10 @@
+{
+  "id": "blog-tag-top",
+  "arm": "server",
+  "model": "haiku",
+  "text": "In `golem_blog_post_v1`, `primary_tag` = **blockchain** has the most entities, with 342 of the 960 matching entities. The scan covered all 960 entities (`complete: true`) at block 1739768, and the per-tag counts sum to 960.\n\nThe runner-up is `community` with 191. There are also 200 entities whose `primary_tag` is an empty string. I didn't count that as a tag, but it doesn't change the answer.\n\nANSWER: blockchain",
+  "turns": 4,
+  "cost_usd": 0.00132335,
+  "output_tokens": 717,
+  "seconds": 14
+}
