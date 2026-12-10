@@ -18,12 +18,12 @@
 //   plugin  the sdk arm, plus the skills of Arkiv's own Claude Code plugin (its hosted MCP
 //           connection is left out, so the run sends that service no traffic)
 // In sdk and plugin every question gets a fresh folder, so no agent sees another's scripts.
-import { spawn } from "node:child_process"
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { dirname, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { makeClient, snapshot } from "./oracle.mjs"
+import { spawnTracked } from "./processes.mjs"
 import { build, SCHEMAS } from "./questions.mjs"
 
 const HERE = dirname(fileURLToPath(import.meta.url))
@@ -177,14 +177,19 @@ function agentEnv() {
 function runAgent(work, args, prompt, model, timeoutMs) {
   return new Promise((done) => {
     const started = Date.now()
-    const child = spawn(
+    // Tracked, so that scripts the agent left running in the background are stopped with it.
+    const { child, stop } = spawnTracked(
       "claude",
       ["-p", "--output-format", "json", "--model", model, "--permission-mode", "dontAsk", "--no-session-persistence", "--setting-sources", "project", ...args],
       { cwd: work, env: agentEnv(), windowsHide: true },
     )
     let out = ""
     let err = ""
-    const timer = setTimeout(() => child.kill(), timeoutMs)
+    let timedOut = false
+    const timer = setTimeout(() => {
+      timedOut = true
+      stop()
+    }, timeoutMs)
     child.stdout.on("data", (chunk) => (out += chunk))
     child.stderr.on("data", (chunk) => (err += chunk))
     child.on("error", (error) => done({ error: String(error), seconds: 0 }))
@@ -205,7 +210,8 @@ function runAgent(work, args, prompt, model, timeoutMs) {
       } catch {
         // Running out of time is the agent's result, graded as no answer; anything else is a fault
         // of the run and is redone.
-        done(code === null ? { text: "", timed_out: true, seconds } : { error: `exit ${code}: ${(err || out).slice(0, 300)}`, seconds })
+        // A killed process exits with no code elsewhere, but with 1 on Windows, so the flag decides.
+        done(timedOut ? { text: "", timed_out: true, seconds } : { error: `exit ${code}: ${(err || out).slice(0, 300)}`, seconds })
       }
     })
     child.stdin.end(prompt)
